@@ -3,6 +3,8 @@
   let productKey = "business_ai";
   if (/gym|fit|calorie|macro|workout/.test(ctx)) {
     productKey = "fitness";
+  } else if (/youtube|watch.?time|transcript|archiver/.test(ctx)) {
+    productKey = "yt_archiver";
   } else if (/saas|churn|ltv|open.?source|docusign|security|vibecode|speed.?to.?lead|invoice|sop|missed.?call|geo|aeo/.test(ctx)) {
     productKey = "open_source_playbook";
   }
@@ -22,6 +24,11 @@
       who: "Small business owners, startup founders, and developers tired of paying $500–$2,500/month in per-user SaaS subscriptions.",
       problem: "Recurring seat-based fees for tools like Zapier, DocuSign, Mailchimp, and Intercom rapidly eat into small-business profit margins.",
       zip: "00 Visual Self-Hosted Architecture HTML Guide, 01 VPS Security & Deployment Manual, 02 7-Tool SaaS vs. Open-Source Savings Matrix (CSV/Excel), 03 Docker Compose Starter File, and 04 Official Open-Source Directory."
+    },
+    yt_archiver: {
+      who: "Researchers, PhD scholars, students, and content creators who archive YouTube tutorials and lectures into Obsidian, Notion, or local folders.",
+      problem: "Cloud AI summarizers charge $10–$20/month, track your browsing history, and still force you to manually copy-paste notes or clean up duplicate downloads.",
+      zip: "00 Illustrated Chrome Install & Custom Folder User Manual (HTML), yt-markdown-archiver-pro/ Chrome Extension (auto-saves .md + timestamped transcripts, blocks duplicates, custom save folder), and Single-User License."
     }
   };
 
@@ -46,8 +53,8 @@
 
         <div style="background:#f1f5f9;border-radius:8px;padding:12px 14px;margin-bottom:16px;font-size:0.84rem;color:#334155;">
           <div style="font-weight:700;color:#0f172a;margin-bottom:4px;">Why Buy This Instead of Searching YouTube for Free?</div>
-          <div>&#10060; <strong>Free YouTube:</strong> Hours of scattered videos, sponsor ads, and starting from a blank page.</div>
-          <div>&#9989; <strong>This ZIP Bundle:</strong> Visual HTML guides, pre-built Excel/CSV trackers, and copy-paste templates ready in 5 minutes.</div>
+          <div>&#10060; <strong>Manual Workflow / SaaS Subscriptions:</strong> Hours of repetitive copy-pasting or $15/mo recurring cloud fees.</div>
+          <div>&#9989; <strong>This ZIP Bundle:</strong> One-time payment, local privacy, illustrated setup manual, and instant execution files.</div>
         </div>
 
         <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
@@ -55,26 +62,22 @@
              style="padding:12px 18px;background:#16a34a;color:#fff;text-decoration:none;border-radius:7px;font-weight:700;font-size:0.95rem;">
              Global Card / PayPal (${item.usd_price} USD) &rarr;
           </a>
-          <a href="${item.razorpay_checkout_url}" target="_blank" rel="noopener"
-             style="padding:12px 18px;background:#2563eb;color:#fff;text-decoration:none;border-radius:7px;font-weight:700;font-size:0.95rem;">
-             India UPI / RuPay / Cards (${item.inr_price} INR) &rarr;
-          </a>
-        </div>
-        <div style="text-align:center;margin-top:14px;font-size:0.78rem;color:#64748b;">
-          <a href="../terms.html" style="color:#64748b;">Terms</a> &bull;
-          <a href="../privacy.html" style="color:#64748b;">Privacy</a> &bull;
-          <a href="../refund.html" style="color:#64748b;">Refund Policy</a> &bull;
-          <a href="../contact.html" style="color:#64748b;">Contact</a>
-        </div>
-      `;
+India UPI / RuPay / Cards (${item.inr_price} INR) →
 
-      const oldCta = document.getElementById("cta-link");
-      if (oldCta) {
-        oldCta.replaceWith(box);
-      } else {
-        (document.querySelector(".card") || document.body).appendChild(box);
-      }
-    })
-    .catch(() => {});
+
+
+Terms •
+Privacy •
+Refund Policy •
+Contact
+
+`;
+const oldCta = document.getElementById("cta-link");
+if (oldCta) {
+oldCta.replaceWith(box);
+} else {
+(document.querySelector(".card") || document.body).appendChild(box);
+}
+})
+.catch(() => {});
 })();
-

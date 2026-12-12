@@ -1,0 +1,63 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>YouTube Research & Watch-Time Savings Calculator</title>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; max-width: 640px; margin: 40px auto; padding: 0 20px; background: #f8fafc; color: #0f172a; }
+    .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 24px; box-shadow: 0 4px 12px rgba(0,0,0,0.04); }
+    h1 { margin-top: 0; font-size: 1.5rem; }
+    label { display: block; font-weight: 600; margin-top: 14px; font-size: 0.92rem; }
+    input { width: 100%; padding: 10px; margin-top: 6px; border: 1px solid #cbd5e1; border-radius: 7px; font-size: 1rem; box-sizing: border-box; }
+    button { width: 100%; margin-top: 18px; padding: 12px; background: #0f172a; color: #fff; border: none; border-radius: 8px; font-size: 1rem; font-weight: 700; cursor: pointer; }
+    button:hover { background: #1e293b; }
+    .res { margin-top: 18px; padding: 14px; border-radius: 8px; background: #f1f5f9; font-size: 0.95rem; display: none; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>YouTube Research &amp; Watch-Time Savings Calculator</h1>
+    <p style="color:#475569;font-size:0.95rem;">Calculate how many hours and dollars you save every month by archiving timestamped Markdown transcripts instead of manually watching and copying notes.</p>
+
+    <label>Research / Tutorial Videos Watched per Week</label>
+    <input type="number" id="vids" value="15" min="1" />
+
+    <label>Average Video Length (minutes)</label>
+    <input type="number" id="mins" value="22" min="1" />
+
+    <label>Manual Note-Taking &amp; Copy-Paste Overhead per Video (minutes)</label>
+    <input type="number" id="notes" value="8" min="0" />
+
+    <label>Your Hourly Value ($ USD / hr)</label>
+    <input type="number" id="rate" value="40" min="1" />
+
+    <button onclick="calcYt()">Calculate Research Time &amp; Cost Saved</button>
+    <div id="result" class="res"></div>
+  </div>
+
+  <script>
+    function calcYt() {
+      const vids  = parseFloat(document.getElementById('vids').value) || 0;
+      const mins  = parseFloat(document.getElementById('mins').value) || 0;
+      const notes = parseFloat(document.getElementById('notes').value) || 0;
+      const rate  = parseFloat(document.getElementById('rate').value) || 0;
+
+      const manualWeeklyMins = vids * (mins + notes);
+      const archivedWeeklyMins = vids * 2.5; // ~2.5 mins to skim structured Markdown + timestamps
+      const savedHoursMonth = ((manualWeeklyMins - archivedWeeklyMins) / 60) * 4.33;
+      const savedValueMonth = savedHoursMonth * rate;
+
+      const out = document.getElementById('result');
+      out.style.display = 'block';
+      out.innerHTML = `<strong style="color:#16a34a;">You Save ${savedHoursMonth.toFixed(1)} Hours/Month ($${Math.round(savedValueMonth).toLocaleString()}/mo in Time Value)</strong>
+      <ul style="margin:8px 0 0 18px;">
+        <li><strong>Manual Watch + Note Time:</strong> ${(manualWeeklyMins / 60).toFixed(1)} hrs/week</li>
+        <li><strong>Structured Markdown Skim Time:</strong> ${(archivedWeeklyMins / 60).toFixed(1)} hrs/week</li>
+        <li><strong>Annual Time Reclaimed:</strong> ${(savedHoursMonth * 12).toFixed(0)} hours/year</li>
+      </ul>`;
+    }
+  </script>
+  <script src="../assets/checkout.js"></script>
+</body>
+</html>

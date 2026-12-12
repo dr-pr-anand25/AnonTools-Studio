@@ -21,6 +21,13 @@
                                                   "inr_price":  "₹1,275",
                                                   "dodo_checkout_url":  "https://test.checkout.dodopayments.com/buy/pdt_0NtvK2T5mz65eTlakL69P?quantity=1",
                                                   "razorpay_checkout_url":  "https://rzp.io"
-                                              }
+                                              },
+                     "yt_archiver":  {
+                                         "title":  "YT Markdown Archiver Pro (Chrome Extension)",
+                                         "usd_price":  "$19",
+                                         "inr_price":  "₹1,615",
+                                         "dodo_checkout_url":  "https://https://dodopayments.com",
+                                         "razorpay_checkout_url":  "https://https://razorpay.com"
+                                     }
                  }
 }
