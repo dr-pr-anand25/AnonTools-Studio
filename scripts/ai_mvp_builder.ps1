@@ -66,3 +66,5 @@ Write-Host "Created $OutFolder\index.html successfully." -ForegroundColor Green
 
 
 
+
+& "E:\GITHUB\Earn-Money-Online\scripts\open_product_catalog.ps1" -Silent

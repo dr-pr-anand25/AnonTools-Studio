@@ -1,4 +1,5 @@
-﻿$RepoDir = @('E:\GITHUB\Earn-Money-Online', 'E:\Earn-Money-Online', 'D:\GITHUB\Earn-Money-Online') |
+﻿param([switch]$Silent)
+$RepoDir = @('E:\GITHUB\Earn-Money-Online', 'E:\Earn-Money-Online', 'D:\GITHUB\Earn-Money-Online') |
     Where-Object { Test-Path $_ } | Select-Object -First 1
 $Cfg = Get-Content -Path (Join-Path $RepoDir "monetization_config.json") -Raw -Encoding UTF8 | ConvertFrom-Json
 $BaseUrl = "https://" + "dr-pr-anand25.github.io/" + "Earn-Money-Online/"
@@ -77,4 +78,5 @@ $($Rows -join "`n")
 
 $OutFile = Join-Path $RepoDir "products_to_sell\_My_Live_Storefront_Catalog.html"
 $OutHtml | Set-Content -Path $OutFile -Encoding UTF8
-Start-Process $OutFile
+if (-not $Silent) { Start-Process $OutFile }
+
