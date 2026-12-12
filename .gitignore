@@ -1,0 +1,4 @@
+﻿
+# Keep paid digital product ZIP bundles & local previews private (never push to public GitHub)
+products_to_sell/*.zip
+products_to_sell/_Customer_Preview/
