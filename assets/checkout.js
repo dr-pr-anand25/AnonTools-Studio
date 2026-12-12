@@ -39,7 +39,17 @@
     }
   };
 
-  fetch("../monetization_config.json")
+  function makeBtn(label, href, bg) {
+    const el = document.createElement("a");
+    el.textContent = label;
+    el.href = href;
+    el.target = "_blank";
+    el.rel = "noopener";
+    el.style.cssText = "display:inline-block;padding:12px 18px;background:" + bg + ";color:#fff;text-decoration:none;border-radius:7px;font-weight:700;font-size:0.95rem;";
+    return el;
+  }
+
+  fetch("../monetization_config.json?v=" + Date.now())
     .then(r => r.json())
     .then(cfg => {
       const item = (cfg.products && cfg.products[productKey]) || cfg.products.business_ai;
@@ -51,30 +61,35 @@
       box.innerHTML = `
         <div style="text-align:center;font-weight:800;font-size:1.12rem;color:#0f172a;margin-bottom:4px;">Optional Pro Toolkit: ${item.title}</div>
         <div style="text-align:center;font-size:0.86rem;color:#475569;margin-bottom:14px;">The calculator above is 100% free forever. Only buy this ZIP bundle if you need the ready-to-use files below:</div>
-
         <div style="background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:15px;margin-bottom:14px;font-size:0.87rem;color:#334155;">
           <div style="margin-bottom:8px;"><strong style="color:#0f172a;">&#128100; Who this is for:</strong> ${info.who}</div>
           <div style="margin-bottom:8px;"><strong style="color:#0f172a;">&#127919; What problem it solves:</strong> ${info.problem}</div>
           <div><strong style="color:#0f172a;">&#128230; Exact files inside the ZIP:</strong> ${info.zip}</div>
         </div>
-
         <div style="background:#f1f5f9;border-radius:8px;padding:12px 14px;margin-bottom:16px;font-size:0.84rem;color:#334155;">
           <div style="font-weight:700;color:#0f172a;margin-bottom:4px;">Why Buy This Instead of Searching YouTube for Free?</div>
           <div>&#10060; <strong>Manual Prep / Scattered Videos:</strong> Hours of repetitive formatting, watching sponsor fluff, or paying $15/mo recurring SaaS fees.</div>
           <div>&#9989; <strong>This ZIP Bundle:</strong> One-time payment, illustrated setup manual, and ready-to-use execution files you deploy in 5 minutes.</div>
         </div>
-
-        <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
-          <a href="${item.dodo_checkout_url}" target="_blank" rel="noopener" style="padding:12px 18px;background:#16a34a;color:#fff;text-decoration:none;border-radius:7px;font-weight:700;font-size:0.95rem;">Global Card / PayPal (${item.usd_price} USD) &rarr;</a>
-          <a href="${item.razorpay_checkout_url}" target="_blank" rel="noopener" style="padding:12px 18px;background:#2563eb;color:#fff;text-decoration:none;border-radius:7px;font-weight:700;font-size:0.95rem;">India UPI / RuPay / Cards (${item.inr_price} INR) &rarr;</a>
-        </div>
-        <div style="text-align:center;margin-top:14px;font-size:0.78rem;color:#64748b;">
-          <a href="../terms.html" style="color:#64748b;">Terms</a> &bull;
-          <a href="../privacy.html" style="color:#64748b;">Privacy</a> &bull;
-          <a href="../refund.html" style="color:#64748b;">Refund Policy</a> &bull;
-          <a href="../contact.html" style="color:#64748b;">Contact</a>
-        </div>
       `;
+
+      const btnRow = document.createElement("div");
+      btnRow.style.cssText = "display:flex;gap:10px;justify-content:center;flex-wrap:wrap;";
+      btnRow.appendChild(makeBtn("Global Card / PayPal (" + item.usd_price + " USD) \u2192", item.dodo_checkout_url, "#16a34a"));
+      btnRow.appendChild(makeBtn("India UPI / RuPay / Cards (" + item.inr_price + " INR) \u2192", item.razorpay_checkout_url, "#2563eb"));
+      box.appendChild(btnRow);
+
+      const footer = document.createElement("div");
+      footer.style.cssText = "text-align:center;margin-top:14px;font-size:0.78rem;color:#64748b;";
+      [["Terms", "../terms.html"], ["Privacy", "../privacy.html"], ["Refund Policy", "../refund.html"], ["Contact", "../contact.html"]].forEach((pair, idx) => {
+        if (idx > 0) footer.appendChild(document.createTextNode(" \u2022 "));
+        const link = document.createElement("a");
+        link.textContent = pair[0];
+        link.href = pair[1];
+        link.style.color = "#64748b";
+        footer.appendChild(link);
+      });
+      box.appendChild(footer);
 
       const oldCta = document.getElementById("cta-link");
       if (oldCta) {
