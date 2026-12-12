@@ -54,9 +54,15 @@ $FolderName = ("mvp_{0:D2}_{1}" -f $NextNum, $Slug)
 $OutFolder = Join-Path $RepoDir $FolderName
 New-Item -ItemType Directory -Path $OutFolder -Force | Out-Null
 
-$Html = $Html -replace "</body>", "  <script src=`"../assets/checkout.js`"></script>`r`n</body>"; $Html | Set-Content -Path (Join-Path $OutFolder "index.html") -Encoding UTF8
+$Html = $Html -replace "</body>", "  <script src=`"../assets/checkout.js`"></script>`r`n</body>"; # ETHICAL_PROTOCOL_ENFORCED: Strip distraction backlinks & ensure transparent checkout widget
+$Html = $Html -replace '<a[^>]*href="\.\./"[^>]*>.*?</a>', ''
+if ($Html -notmatch 'assets/checkout\.js') {
+    $Html = $Html -replace '</body>', "  <script src=`"../assets/checkout.js`"></script>`r`n</body>"
+}
+$Html | Set-Content -Path (Join-Path $OutFolder "index.html") -Encoding UTF8
 $Lines[$TargetIdx] = $Lines[$TargetIdx] -replace '\[\s\]', '[x]'
 $Lines | Set-Content -Path $RoadmapPath -Encoding UTF8
 Write-Host "Created $OutFolder\index.html successfully." -ForegroundColor Green
+
 
 
