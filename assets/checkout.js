@@ -3,7 +3,7 @@
   let productKey = "business_ai";
   if (/gym|fit|calorie|macro|workout/.test(ctx)) {
     productKey = "fitness";
-  } else if (/open.?source|docusign|security|vibecode|speed.?to.?lead|invoice|sop|missed.?call|geo|aeo/.test(ctx)) {
+  } else if (/saas|churn|ltv|open.?source|docusign|security|vibecode|speed.?to.?lead|invoice|sop|missed.?call|geo|aeo/.test(ctx)) {
     productKey = "open_source_playbook";
   }
 
@@ -77,3 +77,4 @@
     })
     .catch(() => {});
 })();
+
