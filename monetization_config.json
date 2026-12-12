@@ -28,6 +28,13 @@
                                          "inr_price":  "₹1,615",
                                          "dodo_checkout_url":  "https://https://dodopayments.com",
                                          "razorpay_checkout_url":  "https://https://razorpay.com"
-                                     }
+                                     },
+                     "syllabus_factory":  {
+                                              "title":  "Syllabus-to-Tutor \u0026 Quiz Website Factory",
+                                              "usd_price":  "$24",
+                                              "inr_price":  "₹2,040",
+                                              "dodo_checkout_url":  "https://https://dodopayments.com",
+                                              "razorpay_checkout_url":  "https://https://razorpay.com"
+                                          }
                  }
 }

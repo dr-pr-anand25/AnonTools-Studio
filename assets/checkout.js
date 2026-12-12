@@ -5,6 +5,8 @@
     productKey = "fitness";
   } else if (/youtube|watch.?time|transcript|archiver/.test(ctx)) {
     productKey = "yt_archiver";
+  } else if (/syllabus|tutor|quiz|lecture|prep/.test(ctx)) {
+    productKey = "syllabus_factory";
   } else if (/saas|churn|ltv|open.?source|docusign|security|vibecode|speed.?to.?lead|invoice|sop|missed.?call|geo|aeo/.test(ctx)) {
     productKey = "open_source_playbook";
   }
@@ -29,6 +31,11 @@
       who: "Researchers, PhD scholars, students, and content creators who archive YouTube tutorials and lectures into Obsidian, Notion, or local folders.",
       problem: "Cloud AI summarizers charge $10–$20/month, track your browsing history, and still force you to manually copy-paste notes or clean up duplicate downloads.",
       zip: "00 Illustrated Chrome Install & Custom Folder User Manual (HTML), yt-markdown-archiver-pro/ Chrome Extension (auto-saves .md + timestamped transcripts, blocks duplicates, custom save folder), and Single-User License."
+    },
+    syllabus_factory: {
+      who: "University professors, coding bootcamp instructors, EdTech creators, and self-paced engineering students.",
+      problem: "Formatting unit-wise tutorials, line-by-line code explanations, and self-test quizzes from a syllabus normally takes 20+ hours of manual prep per course.",
+      zip: "00 Illustrated Architecture & Setup User Manual (HTML), Syllabus-Tutor-Quiz-Factory/ Python Engine (app.py, factory_app.py, generator_engine.py, tutor_core.py), and Single-Educator License."
     }
   };
 
@@ -53,15 +60,11 @@
 
         <div style="background:#f1f5f9;border-radius:8px;padding:12px 14px;margin-bottom:16px;font-size:0.84rem;color:#334155;">
           <div style="font-weight:700;color:#0f172a;margin-bottom:4px;">Why Buy This Instead of Searching YouTube for Free?</div>
-          <div>&#10060; <strong>Manual Workflow / SaaS Subscriptions:</strong> Hours of repetitive copy-pasting or $15/mo recurring cloud fees.</div>
-          <div>&#9989; <strong>This ZIP Bundle:</strong> One-time payment, local privacy, illustrated setup manual, and instant execution files.</div>
-        </div>
+❌ Manual Prep / Generic Tutorials: 20+ hours of formatting notes, annotating code line-by-line, and writing MCQs from scratch.
+✅ This ZIP Bundle: Instant automated website factory, illustrated setup manual, and zero recurring SaaS fees.
+Global Card / PayPal (${item.usd_price} USD) →
 
-        <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
-          <a href="${item.dodo_checkout_url}" target="_blank" rel="noopener"
-             style="padding:12px 18px;background:#16a34a;color:#fff;text-decoration:none;border-radius:7px;font-weight:700;font-size:0.95rem;">
-             Global Card / PayPal (${item.usd_price} USD) &rarr;
-          </a>
+
 India UPI / RuPay / Cards (${item.inr_price} INR) →
 
 
@@ -81,4 +84,3 @@ oldCta.replaceWith(box);
 })
 .catch(() => {});
 })();
-

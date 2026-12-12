@@ -1,0 +1,64 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Course Syllabus &amp; Lecture Prep Time-Savings Calculator</title>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; max-width: 640px; margin: 40px auto; padding: 0 20px; background: #f8fafc; color: #0f172a; }
+    .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 24px; box-shadow: 0 4px 12px rgba(0,0,0,0.04); }
+    h1 { margin-top: 0; font-size: 1.5rem; }
+    label { display: block; font-weight: 600; margin-top: 14px; font-size: 0.92rem; }
+    input { width: 100%; padding: 10px; margin-top: 6px; border: 1px solid #cbd5e1; border-radius: 7px; font-size: 1rem; box-sizing: border-box; }
+    button { width: 100%; margin-top: 18px; padding: 12px; background: #0f172a; color: #fff; border: none; border-radius: 8px; font-size: 1rem; font-weight: 700; cursor: pointer; }
+    button:hover { background: #1e293b; }
+    .res { margin-top: 18px; padding: 14px; border-radius: 8px; background: #f1f5f9; font-size: 0.95rem; display: none; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Course Syllabus &amp; Lecture Prep Time-Savings Calculator</h1>
+    <p style="color:#475569;font-size:0.95rem;">Estimate how many hours of manual note formatting, line-by-line code annotation, and quiz creation you save per semester by automating syllabus-to-portal generation.</p>
+
+    <label>Number of Syllabus Units / Modules</label>
+    <input type="number" id="units" value="5" min="1" />
+
+    <label>Coding Examples &amp; Lab Exercises per Unit</label>
+    <input type="number" id="labs" value="6" min="1" />
+
+    <label>Manual Prep &amp; Quiz Formatting Minutes per Topic</label>
+    <input type="number" id="mins" value="45" min="5" />
+
+    <label>Instructor / Developer Hourly Rate ($ USD / hr)</label>
+    <input type="number" id="rate" value="50" min="1" />
+
+    <button onclick="calcPrep()">Calculate Semester Prep Hours Saved</button>
+    <div id="result" class="res"></div>
+  </div>
+
+  <script>
+    function calcPrep() {
+      const units = parseFloat(document.getElementById('units').value) || 0;
+      const labs  = parseFloat(document.getElementById('labs').value) || 0;
+      const mins  = parseFloat(document.getElementById('mins').value) || 0;
+      const rate  = parseFloat(document.getElementById('rate').value) || 0;
+
+      const totalTopics = units * labs;
+      const manualHours = (totalTopics * mins) / 60;
+      const automatedHours = units * 0.4; // ~25 mins review per unit
+      const savedHours = Math.max(0, manualHours - automatedHours);
+      const savedValue = savedHours * rate;
+
+      const out = document.getElementById('result');
+      out.style.display = 'block';
+      out.innerHTML = `<strong style="color:#16a34a;">You Save ${savedHours.toFixed(1)} Hours/Semester ($${Math.round(savedValue).toLocaleString()} in Prep Time Value)</strong>
+      <ul style="margin:8px 0 0 18px;">
+        <li><strong>Manual Unit Notes + Code Walkthroughs + MCQs:</strong> ${manualHours.toFixed(1)} hrs</li>
+        <li><strong>Automated Syllabus Factory Generation + Review:</strong> ${automatedHours.toFixed(1)} hrs</li>
+        <li><strong>Total Student Portal Modules Generated:</strong> ${totalTopics} annotated coding topics &amp; quizzes</li>
+      </ul>`;
+    }
+  </script>
+  <script src="../assets/checkout.js"></script>
+</body>
+</html>
