@@ -5,7 +5,7 @@
     productKey = "fitness";
   } else if (/youtube|watch.?time|transcript|archiver/.test(ctx)) {
     productKey = "yt_archiver";
-  } else if (/syllabus|tutor|quiz|lecture|prep/.test(ctx)) {
+  } else if (/absentee|parent|school|ivr|attendance/) { productKey = "parent_notifier"; } else if (/syllabus|tutor|quiz|lecture|prep/.test(ctx)) {
     productKey = "syllabus_factory";
   } else if (/saas|churn|ltv|open.?source|docusign|security|vibecode|speed.?to.?lead|invoice|sop|missed.?call|geo|aeo/.test(ctx)) {
     productKey = "open_source_playbook";
@@ -31,6 +31,11 @@
       who: "Researchers, PhD scholars, students, and content creators who archive YouTube tutorials and lectures into Obsidian, Notion, or local folders.",
       problem: "Cloud AI summarizers charge $10-$20/month, track your browsing history, and still force you to manually copy-paste notes or clean up duplicate downloads.",
       zip: "00 Illustrated Chrome Install & Custom Folder User Manual (HTML), yt-markdown-archiver-pro/ Chrome Extension (auto-saves .md + timestamped transcripts, blocks duplicates, custom save folder), and Single-User License."
+    },
+    parent_notifier: {
+      who: "School principals, college department coordinators, coaching institute admins, and attendance officers.",
+      problem: "Manually dialing 30–80 absent students' parents daily wastes hours of staff time, while cloud IVR/SMS gateways charge $100+/month.",
+      zip: "00 Illustrated ADB & Setup User Manual (HTML), ParentAbsentNotifier/ Desktop App + Bundled Android platform-tools (adb.exe), Sample Excel Roster, and Single-Institution License."
     },
     syllabus_factory: {
       who: "University professors, coding bootcamp instructors, EdTech creators, and self-paced engineering students.",
@@ -100,3 +105,4 @@
     })
     .catch(() => {});
 })();
+

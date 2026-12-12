@@ -35,6 +35,13 @@
                                               "inr_price":  "₹2,040",
                                               "dodo_checkout_url":  "https://https://dodopayments.com",
                                               "razorpay_checkout_url":  "https://https://razorpay.com"
-                                          }
+                                          },
+                     "parent_notifier":  {
+                                             "title":  "Automated Parent Absentee Notifier (Desktop + ADB)",
+                                             "usd_price":  "$29",
+                                             "inr_price":  "₹2,465",
+                                             "dodo_checkout_url":  "https://https://dodopayments.com",
+                                             "razorpay_checkout_url":  "https://https://razorpay.com"
+                                         }
                  }
 }

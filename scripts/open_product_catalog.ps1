@@ -21,7 +21,7 @@ Get-ChildItem -Path $RepoDir -Directory -Filter "mvp_*" | Sort-Object Name | For
     # Map folder to product pricing & checkout status in monetization_config.json
     $Key = "business_ai"
     if ($Slug -match 'gym|fit|calorie|macro|workout') { $Key = "fitness" }
-    elseif ($Slug -match 'syllabus|tutor|quiz|prep') { $Key = "syllabus_factory" } elseif ($Slug -match 'youtube|watch|transcript|archiver') { $Key = "yt_archiver" }
+    elseif ($Slug -match 'absentee|parent|school|ivr') { $Key = "parent_notifier" } elseif ($Slug -match 'syllabus|tutor|quiz|prep') { $Key = "syllabus_factory" } elseif ($Slug -match 'youtube|watch|transcript|archiver') { $Key = "yt_archiver" }
     elseif ($Slug -match 'saas|churn|ltv|open|docusign|security') { $Key = "open_source_playbook" }
 
     $Prod = $Cfg.products.$Key
@@ -79,5 +79,6 @@ $($Rows -join "`n")
 $OutFile = Join-Path $RepoDir "products_to_sell\_My_Live_Storefront_Catalog.html"
 $OutHtml | Set-Content -Path $OutFile -Encoding UTF8
 if (-not $Silent) { Start-Process $OutFile }
+
 
 
