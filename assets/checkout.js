@@ -23,13 +23,13 @@
       zip: "00 Visual Client-Closing HTML Guide, 01 15-Minute Discovery Script & Sales Playbook, 02 Copy-Paste Client Proposal Template, 03 Agency Pricing Calculator (CSV/Excel), and 04 Curated AI Agency Tools."
     },
     open_source_playbook: {
-      who: "Small business owners, startup founders, and developers tired of paying $500–$2,500/month in per-user SaaS subscriptions.",
+      who: "Small business owners, startup founders, and developers tired of paying $500-$2,500/month in per-user SaaS subscriptions.",
       problem: "Recurring seat-based fees for tools like Zapier, DocuSign, Mailchimp, and Intercom rapidly eat into small-business profit margins.",
       zip: "00 Visual Self-Hosted Architecture HTML Guide, 01 VPS Security & Deployment Manual, 02 7-Tool SaaS vs. Open-Source Savings Matrix (CSV/Excel), 03 Docker Compose Starter File, and 04 Official Open-Source Directory."
     },
     yt_archiver: {
       who: "Researchers, PhD scholars, students, and content creators who archive YouTube tutorials and lectures into Obsidian, Notion, or local folders.",
-      problem: "Cloud AI summarizers charge $10–$20/month, track your browsing history, and still force you to manually copy-paste notes or clean up duplicate downloads.",
+      problem: "Cloud AI summarizers charge $10-$20/month, track your browsing history, and still force you to manually copy-paste notes or clean up duplicate downloads.",
       zip: "00 Illustrated Chrome Install & Custom Folder User Manual (HTML), yt-markdown-archiver-pro/ Chrome Extension (auto-saves .md + timestamped transcripts, blocks duplicates, custom save folder), and Single-User License."
     },
     syllabus_factory: {
@@ -60,28 +60,28 @@
 
         <div style="background:#f1f5f9;border-radius:8px;padding:12px 14px;margin-bottom:16px;font-size:0.84rem;color:#334155;">
           <div style="font-weight:700;color:#0f172a;margin-bottom:4px;">Why Buy This Instead of Searching YouTube for Free?</div>
-❌ Manual Prep / Generic Tutorials: 20+ hours of formatting notes, annotating code line-by-line, and writing MCQs from scratch.
-✅ This ZIP Bundle: Instant automated website factory, illustrated setup manual, and zero recurring SaaS fees.
-Global Card / PayPal (${item.usd_price} USD) →
+          <div>&#10060; <strong>Manual Prep / Scattered Videos:</strong> Hours of repetitive formatting, watching sponsor fluff, or paying $15/mo recurring SaaS fees.</div>
+          <div>&#9989; <strong>This ZIP Bundle:</strong> One-time payment, illustrated setup manual, and ready-to-use execution files you deploy in 5 minutes.</div>
+        </div>
 
+        <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+          <a href="${item.dodo_checkout_url}" target="_blank" rel="noopener" style="padding:12px 18px;background:#16a34a;color:#fff;text-decoration:none;border-radius:7px;font-weight:700;font-size:0.95rem;">Global Card / PayPal (${item.usd_price} USD) &rarr;</a>
+          <a href="${item.razorpay_checkout_url}" target="_blank" rel="noopener" style="padding:12px 18px;background:#2563eb;color:#fff;text-decoration:none;border-radius:7px;font-weight:700;font-size:0.95rem;">India UPI / RuPay / Cards (${item.inr_price} INR) &rarr;</a>
+        </div>
+        <div style="text-align:center;margin-top:14px;font-size:0.78rem;color:#64748b;">
+          <a href="../terms.html" style="color:#64748b;">Terms</a> &bull;
+          <a href="../privacy.html" style="color:#64748b;">Privacy</a> &bull;
+          <a href="../refund.html" style="color:#64748b;">Refund Policy</a> &bull;
+          <a href="../contact.html" style="color:#64748b;">Contact</a>
+        </div>
+      `;
 
-India UPI / RuPay / Cards (${item.inr_price} INR) →
-
-
-
-Terms •
-Privacy •
-Refund Policy •
-Contact
-
-`;
-const oldCta = document.getElementById("cta-link");
-if (oldCta) {
-oldCta.replaceWith(box);
-} else {
-(document.querySelector(".card") || document.body).appendChild(box);
-}
-})
-.catch(() => {});
+      const oldCta = document.getElementById("cta-link");
+      if (oldCta) {
+        oldCta.replaceWith(box);
+      } else {
+        (document.querySelector(".card") || document.body).appendChild(box);
+      }
+    })
+    .catch(() => {});
 })();
-
