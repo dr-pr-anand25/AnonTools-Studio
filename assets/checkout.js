@@ -85,7 +85,7 @@
     if (oldCta) {
       oldCta.replaceWith(box);
     } else {
-      (document.querySelector(".card") || document.body).appendChild(box);
+      var host = document.querySelector(".wrap, .container") || document.querySelector(".card:not(#out):not(#result)") || document.body; host.appendChild(box);
     }
   }
 
@@ -109,6 +109,7 @@
       (document.querySelector(".card") || document.body).appendChild(warn);
     });
 })();
+
 
 
 
