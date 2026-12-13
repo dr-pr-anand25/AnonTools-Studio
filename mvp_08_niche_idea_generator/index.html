@@ -9,14 +9,14 @@
     .wrap { max-width: 760px; margin: 0 auto; background: #1e293b; border-radius: 14px; padding: 24px; border: 1px solid #334155; }
     h1 { margin-top: 0; font-size: 1.55rem; color: #38bdf8; }
     .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 14px; }
+    .span-2 { grid-column: span 2; }
     label { display: block; font-size: 0.85rem; color: #cbd5e1; margin-bottom: 4px; }
     input, select { width: 100%; box-sizing: border-box; padding: 10px; border-radius: 8px; border: 1px solid #475569; background: #0f172a; color: #fff; font-size: 1rem; }
     .card { background: #0f172a; padding: 16px; border-radius: 10px; border: 1px solid #334155; margin-bottom: 16px; transition: border-color 0.2s ease; }
     .idea-item { padding: 8px 0; border-bottom: 1px solid #1e293b; }
     .idea-item:last-child { border-bottom: none; padding-bottom: 0; }
     .badge-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 3px; }
-    .badge { display: inline-block; font-size: 0.74rem; font-weight: 700; padding: 2px 9px; border-radius: 999px; background: #1e3a8a; color: #93c5fd; cursor: pointer; border: 1px solid #2563eb; }
-    .badge:hover { background: #2563eb; color: #fff; }
+    .badge { display: inline-block; font-size: 0.74rem; font-weight: 700; padding: 2px 9px; border-radius: 999px; background: #1e3a8a; color: #93c5fd; }
     .copy-pill { font-size: 0.72rem; font-weight: 600; padding: 2px 8px; border-radius: 6px; background: #1e293b; color: #cbd5e1; border: 1px solid #475569; cursor: pointer; }
     .copy-pill:hover { background: #334155; color: #fff; }
   </style>
@@ -24,11 +24,11 @@
 <body>
   <div class="wrap">
     <h1>Viral Content &amp; Micro-SaaS Idea Generator</h1>
-    <p style="color:#94a3b8;">Click any format badge to filter, or copy high-converting Shorts hooks, tutorials, and micro-tool ideas.</p>
+    <p style="color:#94a3b8;">Instantly generate Shorts hooks, long-form YouTube tutorials, and monetizable micro-tool ideas for any niche.</p>
     <div class="grid">
-      <div>
+      <div class="span-2">
         <label>Target Niche / Topic</label>
-        <input id="niche" type="text" value="AI & Excel Automation" placeholder="e.g., Quantitative Finance, Fitness" />
+        <input id="niche" type="text" value="AI & Excel Automation" placeholder="e.g., Quantitative Finance, Stock Market Trading" />
       </div>
       <div>
         <label>Target Audience</label>
@@ -37,15 +37,6 @@
           <option value="College Students & Researchers">College Students &amp; Researchers</option>
           <option value="Solo Founders & Creators">Solo Founders &amp; Creators</option>
           <option value="Retail Traders & Investors">Retail Traders &amp; Investors</option>
-        </select>
-      </div>
-      <div>
-        <label>Content / Product Format</label>
-        <select id="fmt">
-          <option value="All Formats" selected>All Formats (Shorts + Video + Tool)</option>
-          <option value="60-Second Faceless Shorts">60-Second Faceless Shorts</option>
-          <option value="Deep-Dive YouTube Tutorial">Deep-Dive YouTube Tutorial</option>
-          <option value="Lead-Magnet Calculator / Micro-Tool">Lead-Magnet Calculator / Micro-Tool</option>
         </select>
       </div>
       <div>
@@ -60,11 +51,6 @@
     <div class="card" id="out"></div>
   </div>
   <script>
-    function toggleFormat(type) {
-      var sel = document.getElementById("fmt");
-      sel.value = (sel.value === type) ? "All Formats" : type;
-      genIdeas();
-    }
     function copyIdea(el, text) {
       navigator.clipboard.writeText(text).then(function() {
         el.textContent = "Copied!";
@@ -74,7 +60,6 @@
     function genIdeas() {
       var niche = (document.getElementById("niche").value || "AI Automation").trim();
       var aud = document.getElementById("aud").value;
-      var fmt = document.getElementById("fmt").value;
       var goal = document.getElementById("goal").value;
 
       var allIdeas = [
@@ -95,17 +80,15 @@
         }
       ];
 
-      var filtered = fmt === "All Formats" ? allIdeas : allIdeas.filter(function(i) { return i.type === fmt; });
       var outEl = document.getElementById("out");
       outEl.style.borderColor = "#22c55e";
       setTimeout(function() { outEl.style.borderColor = "#334155"; }, 350);
 
-      outEl.innerHTML = filtered.map(function(item) {
+      outEl.innerHTML = allIdeas.map(function(item) {
         var fullCopy = (item.title + " - " + item.hook).replace(/'/g, "\\'");
-        var filterLabel = (fmt === item.type) ? item.type + " (Show All \u00D7)" : item.type;
         return '<div class="idea-item">' +
           '<div class="badge-row">' +
-            '<span class="badge" title="Click to filter format" onclick="toggleFormat(\'' + item.type + '\')">' + filterLabel + '</span>' +
+            '<span class="badge">' + item.type + '</span>' +
             '<span class="copy-pill" onclick="copyIdea(this, \'' + fullCopy + '\')">Copy</span>' +
           '</div>' +
           '<div style="font-weight:700; font-size:0.98rem; color:#f8fafc;">' + item.title + '</div>' +
