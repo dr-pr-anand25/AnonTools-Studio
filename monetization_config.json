@@ -72,6 +72,18 @@
                                              "who":  "School principals, college department coordinators, coaching institute admins, and attendance officers.",
                                              "altBad":  "Paying +/month for cloud IVR/SMS gateways or manually dialing parents one by one from paper lists.",
                                              "problem":  "Manually dialing 30-80 absent students\u0027 parents daily wastes hours of staff time, while cloud IVR/SMS gateways charge +/month."
-                                         }
+                                         },
+                     "daily_briefing":  {
+                                            "title":  "Multi-Niche AI Executive Daily Briefing Engine (Python + RSS)",
+                                            "usd_price":  "$29",
+                                            "inr_price":  "₹2,465",
+                                            "dodo_checkout_url":  "https://dodopayments.com",
+                                            "razorpay_checkout_url":  "https://razorpay.com",
+                                            "who":  "Founders, researchers, analysts, and operators who want automated morning Markdown briefings from any industry or website URL.",
+                                            "problem":  "Checking dozens of industry blogs, market feeds, and news sites daily wastes 45+ minutes of focus.",
+                                            "zip":  "00 Visual Manual (HTML), briefing_engine.py (zero-dependency Python multi-niche/custom-URL aggregator), feeds_catalog.json, and License.",
+                                            "altBad":  "Manually opening 20 tabs every morning or paying recurring newsletter SaaS subscriptions.",
+                                            "altGood":  "Self-hosted Python script that compiles clean daily Markdown briefings from any site or industry feed at zero ongoing cost."
+                                        }
                  }
 }

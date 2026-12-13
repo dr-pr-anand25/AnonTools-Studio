@@ -1,0 +1,117 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Multi-Niche & Custom Site Daily Briefing Generator</title>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; max-width: 720px; margin: 40px auto; padding: 0 20px; background: #f8fafc; color: #0f172a; }
+    .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 24px; box-shadow: 0 4px 12px rgba(0,0,0,0.04); }
+    h1 { margin-top: 0; font-size: 1.45rem; }
+    label { display: block; font-weight: 600; margin-top: 14px; font-size: 0.92rem; }
+    select, input { width: 100%; padding: 10px; margin-top: 6px; border: 1px solid #cbd5e1; border-radius: 7px; font-size: 1rem; box-sizing: border-box; }
+    .btn-row { display: flex; gap: 10px; margin-top: 18px; }
+    button { flex: 1; padding: 12px; background: #0f172a; color: #fff; border: none; border-radius: 8px; font-size: 0.98rem; font-weight: 700; cursor: pointer; }
+    button:hover { background: #1e293b; }
+    button.sec { background: #e2e8f0; color: #0f172a; flex: 0.45; }
+    .res { margin-top: 18px; padding: 16px; border-radius: 8px; background: #f1f5f9; font-size: 0.92rem; display: none; }
+    .res a { color: #2563eb; text-decoration: none; font-weight: 600; }
+    .res a:hover { text-decoration: underline; }
+    .hint { font-size: 0.8rem; color: #64748b; margin-top: 4px; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Multi-Niche &amp; Custom Site Daily Briefing Generator</h1>
+    <p style="color:#475569;font-size:0.94rem;">Pick any industry from the dropdown or paste <strong>any website / RSS URL</strong> below to generate an instant 60-second executive briefing.</p>
+
+    <label>1. Choose Industry / Niche</label>
+    <select id="niche" onchange="toggleCustom()">
+      <option value="https://hnrss.org">AI &amp; Machine Learning</option>
+      <option value="https://hnrss.org">Developer &amp; Open-Source Engineering</option>
+      <option value="https://google.com">Stock Market &amp; Quantitative Finance</option>
+      <option value="https://google.com">SaaS, Startups &amp; Growth</option>
+      <option value="https://arxiv.org">Academic AI &amp; CS Research (ArXiv)</option>
+      <option value="https://feedburner.com">Cybersecurity &amp; InfoSec</option>
+      <option value="CUSTOM">Custom Website or RSS Feed URL...</option>
+    </select>
+
+    <label>2. Optional: Paste Any Website URL or RSS Feed URL</label>
+    <input type="url" id="customUrl" placeholder="e.g., https://techcrunch.com or https://example.com" />
+    <div class="hint">Works with direct RSS/Atom feeds OR any website domain (automatically pulls latest indexed stories from that site).</div>
+
+    <div class="btn-row">
+      <button onclick="genBriefing()">Generate Live Briefing</button>
+      <button class="sec" onclick="copyMd()">Copy Markdown</button>
+    </div>
+    <div id="result" class="res"></div>
+  </div>
+
+  <script>
+    let latestMarkdown = "";
+    function toggleCustom() {
+      if (document.getElementById('niche').value === 'CUSTOM') {
+        document.getElementById('customUrl').focus();
+      }
+    }
+
+    async function fetchViaBridge(feedUrl) {
+      const api = `https://rss2json.com{encodeURIComponent(feedUrl)}`;
+      const r = await fetch(api);
+      if (!r.ok) throw new Error("Feed fetch failed");
+      const d = await r.json();
+      if (d.status !== 'ok' || !d.items || !d.items.length) throw new Error("No items");
+      return d.items.slice(0, 6).map(i => ({ title: i.title, link: i.link, pubDate: (i.pubDate || '').slice(0, 10) }));
+    }
+
+    async function genBriefing() {
+      const selectEl = document.getElementById('niche');
+      const label = selectEl.options[selectEl.selectedIndex].text;
+      const custom = document.getElementById('customUrl').value.trim();
+      const out = document.getElementById('result');
+      out.style.display = 'block';
+      out.innerHTML = '<em>Fetching live articles &amp; building your executive briefing...</em>';
+
+      let items = [];
+      let sourceTitle = custom || label;
+
+      try {
+        if (custom) {
+          // 1. Try direct RSS/Atom URL or common /feed suffix first
+          const cleanUrl = custom.startsWith('http') ? custom : 'https://' + custom;
+          const candidates = [cleanUrl, cleanUrl.replace(/\/$/, '') + '/feed', cleanUrl.replace(/\/$/, '') + '/rss'];
+          for (const c of candidates) {
+            try { items = await fetchViaBridge(c); if (items.length) break; } catch (_) {}
+          }
+          // 2. Fallback: Pull latest live stories from that exact domain via Google News site: search
+          if (!items.length) {
+            const domain = new URL(cleanUrl).hostname.replace(/^www\./, '');
+            const siteRss = `https://google.com{encodeURIComponent(domain)}&hl=en-US&gl=US&ceid=US:en`;
+            items = await fetchViaBridge(siteRss);
+            sourceTitle = `Site Digest: ${domain}`;
+          }
+        } else {
+          items = await fetchViaBridge(selectEl.value);
+        }
+
+        const today = new Date().toLocaleDateString('en-US', { weekday: 'long', month: 'short', day: 'numeric', year: 'numeric' });
+        const listHtml = items.map(i => `<li style="margin-bottom:8px;"><a href="${i.link}" target="_blank" rel="noopener">${i.title}</a> <span style="color:#64748b;font-size:0.8rem;">${i.pubDate}</span></li>`).join('');
+        latestMarkdown = `# Daily Briefing: ${sourceTitle} (${today})\n\n` + items.map(i => `- [${i.title}](${i.link})`).join('\n');
+
+        out.innerHTML = `<div style="font-weight:800;color:#0f172a;margin-bottom:4px;">${sourceTitle}</div>
+          <div style="font-size:0.84rem;color:#16a34a;margin-bottom:10px;">Generated ${today} &bull; ${items.length} Top Stories</div>
+          <ul style="margin:0 0 0 18px;padding:0;">${listHtml}</ul>`;
+      } catch (e) {
+        out.innerHTML = '<span style="color:#dc2626;">Could not extract recent stories from that URL. Verify the domain has public articles or an RSS feed.</span>';
+      }
+    }
+
+    function copyMd() {
+      if (!latestMarkdown) return alert("Generate a briefing first!");
+      navigator.clipboard.writeText(latestMarkdown);
+      alert("Executive briefing copied as Markdown!");
+    }
+  </script>
+  <script src="../assets/checkout.js" data-product="daily_briefing"></script>
+</body>
+</html>
