@@ -43,7 +43,8 @@
       const suggestedRetainer = Math.round(netSavings * share);
       const oneTimeSetup = Math.round(suggestedRetainer * 2.5);
       document.getElementById("out").innerHTML =
-        "<div>Client Monthly Net Savings: <span class=\"metric\">$" + Math.round(netSavings).toLocaleString() + "/mo</span></div>" +
+        "<button type="button" id="calcBtn" style="width:100%;margin-top:16px;padding:12px;background:#22c55e;color:#0f172a;border:none;border-radius:8px;font-size:1rem;font-weight:800;cursor:pointer;">Calculate Monthly Savings &amp; Agency Quote</button>
+<div>Client Monthly Net Savings: <span class=\"metric\">$" + Math.round(netSavings).toLocaleString() + "/mo</span></div>" +
         "<div style=\"margin-top:8px;\">Recommended Setup Fee: <strong>$" + oneTimeSetup.toLocaleString() + "</strong> &nbsp;|&nbsp; Monthly Retainer: <strong>$" + suggestedRetainer.toLocaleString() + "/mo</strong></div>";
     }
     document.querySelectorAll("input").forEach(el => el.addEventListener("input", calc));
@@ -53,8 +54,9 @@
     calc();
   </script>
   <script src="../assets/checkout.js?v=20261213f" data-product="business_ai"></script>
-</body>
+<script>document.getElementById("calcBtn")?.addEventListener("click",function(){document.querySelectorAll("input").forEach(function(el){el.dispatchEvent(new Event("input",{bubbles:true}));});});</script></body>
 </html>
+
 
 
 
