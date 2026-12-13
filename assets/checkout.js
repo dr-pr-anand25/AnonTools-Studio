@@ -49,6 +49,17 @@
       btnRow.appendChild(makeBtn("India UPI / RuPay / Cards (" + item.inr_price + " INR) \u2192", item.razorpay_checkout_url, "#2563eb"));
       box.appendChild(btnRow);
 
+      const rows = Array.isArray(item.comparison) ? item.comparison : [
+        ["Core Tool", "Free browser calculator", "Full offline scripts + ready-to-use templates"],
+        ["Deliverables", "Screen results only", "Client-ready exports, SOPs & visual manual"],
+        ["Ownership", "Online web access", "100% local files, zero subscriptions"]
+      ];
+      const cmpWrap = document.createElement("div");
+      cmpWrap.style.cssText = "margin:18px 0 6px 0;text-align:left;";
+      const trHtml = rows.map(r => `<tr><td style="padding:8px;border:1px solid #e2e8f0;font-weight:600;">${r[0]}</td><td style="padding:8px;border:1px solid #e2e8f0;">${r[1]}</td><td style="padding:8px;border:1px solid #e2e8f0;"><strong>${r[2]}</strong></td></tr>`).join("");
+      cmpWrap.innerHTML = `<div style="font-weight:700;font-size:0.95rem;margin-bottom:8px;text-align:center;color:#0f172a;">Free Web Tool vs. Paid Pro ZIP (${item.usd_price} / ${item.inr_price})</div><table style="width:100%;border-collapse:collapse;font-size:0.84rem;background:#fff;"><thead><tr style="background:#f1f5f9;"><th style="padding:8px;border:1px solid #e2e8f0;">Feature</th><th style="padding:8px;border:1px solid #e2e8f0;">Free Web Tool</th><th style="padding:8px;border:1px solid #e2e8f0;color:#16a34a;">Paid Pro ZIP</th></tr></thead><tbody>${trHtml}</tbody></table>`;
+      box.insertBefore(cmpWrap, box.firstChild);
+
       const footer = document.createElement("div");
       footer.style.cssText = "text-align:center;margin-top:14px;font-size:0.78rem;color:#64748b;";
       [["Terms", "../terms.html"], ["Privacy", "../privacy.html"], ["Refund Policy", "../refund.html"], ["Contact", "../contact.html"]].forEach((pair, idx) => {
