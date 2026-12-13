@@ -41,15 +41,18 @@
       var netSavings = Math.max(0, monthlyGross - api);
       var suggestedRetainer = Math.round(netSavings * share);
       var oneTimeSetup = Math.round(suggestedRetainer * 2.5);
+      var outEl = document.getElementById("out"); outEl.style.borderColor = "#22c55e"; setTimeout(function(){ outEl.style.borderColor = "#334155"; }, 350);
       document.getElementById("out").innerHTML =
         '<div>Client Monthly Net Savings: <span class="metric">' + d + Math.round(netSavings).toLocaleString() + '/mo</span></div>' +
         '<div style="margin-top:8px;">Recommended Setup Fee: <strong>' + d + oneTimeSetup.toLocaleString() + '</strong> &nbsp;|&nbsp; Monthly Retainer: <strong>' + d + suggestedRetainer.toLocaleString() + '/mo</strong></div>';
     }
     document.getElementById("calcBtn").addEventListener("click", calc);
     document.querySelectorAll("input").forEach(function(el) { el.addEventListener("input", calc); });
+    var outEl = document.getElementById("out"); outEl.style.borderColor = "#22c55e"; setTimeout(function(){ outEl.style.borderColor = "#334155"; }, 350);
     calc();
   </script>
   <script src="../assets/checkout.js?v=20261213g" data-product="business_ai"></script>
 </body>
 </html>
+
 
