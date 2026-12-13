@@ -55,7 +55,7 @@
         }
       } catch (_) {}
       // Direct CORS-enabled fallback (Hacker News Algolia API)
-      const hnUrl = ["https://hn." + "algolia.com", "/api/v1/search?query=", encodeURIComponent(queryStr.replace(/^site:/, "")), "&tags=story&hitsPerPage=4"].join("");
+      const hnUrl = ["https://hn." + "algolia.com", "/api/v1/search_by_date?query=", encodeURIComponent(queryStr.replace(/^site:/, "")), "&tags=story&hitsPerPage=4"].join("");
       const r2 = await fetch(hnUrl);
       const d2 = await r2.json();
       return (d2.hits || []).filter(h => h.title).slice(0, 4).map(h => ({
@@ -135,4 +135,5 @@
   <script src="../assets/checkout.js" data-product="daily_briefing"></script>
 </body>
 </html>
+
 
