@@ -99,3 +99,8 @@
 
 - [ ] **[daily.dev/tags] ROI & Workflow Estimator (agentic ai, agentic commerce, ai agents, ai coding)** *(Score: 5)*
 - [ ] **[daily.dev/sources] ROI & Workflow Estimator (aicodeking, ailabs 393, dailydoseofds, devopstoolbox)** *(Score: 5)*
+
+
+## Multi-Source Live Harvest (2026-12-13 23:13)
+
+- [ ] **[daily.dev/users] ROI & Workflow Estimator (dailydotdev)** *(Score: 5)*
