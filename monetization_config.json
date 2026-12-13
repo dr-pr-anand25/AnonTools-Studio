@@ -1,4 +1,4 @@
-{
+﻿{
     "studio_name": "AnonTools Studio",
     "products": {
         "fitness": {
@@ -113,7 +113,7 @@
             "altGood": "One-time payment, 100% local privacy, automatic duplicate blocking, and custom folder saving.",
             "who": "Researchers, PhD scholars, students, and content creators who archive YouTube tutorials and lectures into Obsidian, Notion, or local folders.",
             "altBad": "Paying $20/mo for cloud summarizers or manually copy-pasting transcripts and timestamps.",
-            "problem": "Cloud AI summarizers charge -/month, track your browsing history, and still force you to manually copy-paste notes or clean up duplicate downloads.",
+            "problem": "Cloud AI summarizers charge $20/month, track your browsing history, and still force you to manually copy-paste notes or clean up duplicate downloads.",
             "comparison": [
                 [
                     "Transcript Save",
