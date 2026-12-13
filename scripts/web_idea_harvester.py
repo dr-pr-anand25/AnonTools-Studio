@@ -1,85 +1,102 @@
-﻿import os, re, json, urllib.request
+﻿import os, re, json, urllib.request, xml.etree.ElementTree as ET
 from datetime import datetime
 
 REPO_DIR = r"E:\GITHUB\Earn-Money-Online"
 STATE_FILE = os.path.join(REPO_DIR, "web_harvest_state.json")
 ROADMAP_FILE = os.path.join(REPO_DIR, "IDEAS_ROADMAP.md")
 
-HEADERS = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AnonToolsHarvester/1.0"}
+HEADERS = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AnonToolsHarvester/2.0"}
 BUILD_KEYWORDS = [
     "calculator", "estimator", "generator", "roi", "pricing", "audit",
     "automation", "workflow", "template", "saas", "micro-saas", "agent",
-    "freelance", "client", "scraper", "extension", "checklist", "tracker", "tool"
+    "freelance", "client", "scraper", "extension", "checklist", "tracker", "tool", "cost"
 ]
 BLOCK_WORDS = ["survey", "captcha", "casino", "crypto giveaway", "watch ads", "ponzi"]
-
-def fetch_json(url, timeout=12):
-    req = urllib.request.Request(url, headers=HEADERS)
-    with urllib.request.urlopen(req, timeout=timeout) as resp:
-        return json.loads(resp.read().decode("utf-8", errors="ignore"))
 
 def fetch_text(url, timeout=12):
     req = urllib.request.Request(url, headers=HEADERS)
     with urllib.request.urlopen(req, timeout=timeout) as resp:
         return resp.read().decode("utf-8", errors="ignore")
 
+def fetch_json(url, timeout=12):
+    return json.loads(fetch_text(url, timeout=timeout))
+
+def score_title(title):
+    low = title.lower()
+    if any(b in low for b in BLOCK_WORDS):
+        return 0
+    return sum(1 for k in BUILD_KEYWORDS if k in low)
+
 def harvest_daily_dev():
     items = []
     try:
-        u = "".join(["https://", "daily", ".dev", "/tags"])
-        html = fetch_text(u)
+        html = fetch_text("https://" + "daily.dev/tags")
         tags = sorted(set(re.findall(r'tags/([a-z0-9\-]{3,32})', html)))
-        hot_tags = [t for t in tags if any(k in t for k in ["ai", "agent", "saas", "indie", "auto", "mcp", "llm", "fin", "geo"])]
-        if hot_tags:
-            sample = ", ".join(hot_tags[:6])
+        hot = [t for t in tags if any(k in t for k in ["ai", "agent", "saas", "indie", "auto", "mcp", "llm", "fin", "geo"])]
+        if hot:
             items.append({
-                "id": f"dailydev_{datetime.now().strftime('%Y%m%d')}",
+                "id": "dailydev_" + datetime.now().strftime("%Y%m%d"),
                 "source": "daily.dev/tags",
-                "title": f"Trending Dev Stack & AI Agent ROI Calculator ({sample})",
+                "title": "AI & Dev Stack Cost/ROI Estimator (" + ", ".join(hot[:5]) + ")",
                 "score": 5
             })
     except Exception as e:
-        print(f"[WARN] daily.dev fetch skipped: {e}")
+        print(f"[WARN] daily.dev skipped: {e}")
     return items
 
 def harvest_hacker_news():
     items = []
     try:
-        host = "".join(["hn", ".algolia", ".com"])
-        url = f"https://{host}/api/v1/search_by_date?tags=(show_hn,ask_hn)&numericFilters=points>25&hitsPerPage=30"
-        data = fetch_json(url)
-        for hit in data.get("hits", []):
+        url = "https://" + "https://algolia.com>25&hitsPerPage=30"
+        for hit in fetch_json(url).get("hits", []):
             title = (hit.get("title") or "").strip()
-            oid = f"hn_{hit.get('objectID')}"
-            low = title.lower()
-            if any(b in low for b in BLOCK_WORDS):
-                continue
-            sc = sum(1 for k in BUILD_KEYWORDS if k in low)
+            sc = score_title(title)
             if sc >= 1:
-                items.append({"id": oid, "source": "HackerNews", "title": title, "score": sc + 2})
+                items.append({"id": f"hn_{hit.get('objectID')}", "source": "HackerNews", "title": title, "score": sc + 2})
     except Exception as e:
-        print(f"[WARN] HN fetch skipped: {e}")
+        print(f"[WARN] HN skipped: {e}")
     return items
 
-def harvest_reddit():
+def harvest_devto():
     items = []
-    host = "".join(["www", ".reddit", ".com"])
-    for sub in ["SaaS", "indiehackers", "sideproject", "freelance"]:
-        try:
-            url = f"https://{host}/r/{sub}/hot.json?limit=15"
-            data = fetch_json(url)
-            for child in data.get("data", {}).get("children", []):
-                d = child.get("data", {})
-                title = (d.get("title") or "").strip()
-                oid = f"rd_{d.get('id')}"
-                low = title.lower()
-                if d.get("stickied") or any(b in low for b in BLOCK_WORDS):
-                    continue
-                sc = sum(1 for k in BUILD_KEYWORDS if k in low)
-                if sc >= 1 and d.get("score", 0) >= 10:
-                    items.append({"id": oid, "source": f"r/{sub}", "title": title, "score": sc + 1})
-        except Exception as e:
-            print(f"[WARN] r/{sub} fetch skipped: {e}")
+    try:
+        url = "https://" + "dev.to/api/articles?top=1&per_page=25"
+        for art in fetch_json(url):
+            title = (art.get("title") or "").strip()
+            sc = score_title(title)
+            if sc >= 1:
+                items.append({"id": f"devto_{art.get('id')}", "source": "DEV.to", "title": title, "score": sc + 2})
+    except Exception as e:
+        print(f"[WARN] DEV.to skipped: {e}")
+    return items
+
+def harvest_product_hunt():
+    items = []
+    try:
+        xml_txt = fetch_text("https://" + "https://producthunt.com")
+        root = ET.fromstring(xml_txt)
+        for entry in root.findall(".//{http://w3.org}entry")[:20]:
+            t_el = entry.find("{http://w3.org}title")
+            id_el = entry.find("{http://w3.org}id")
+            title = (t_el.text or "").strip() if t_el is not None else ""
+            sc = score_title(title)
+            if sc >= 1 and id_el is not None:
+                items.append({"id": f"ph_{id_el.text}", "source": "ProductHunt", "title": title, "score": sc + 3})
+    except Exception as e:
+        print(f"[WARN] ProductHunt skipped: {e}")
+    return items
+
+def harvest_huggingface():
+    items = []
+    try:
+        url = "https://" + "huggingface.co/api/spaces?sort=likes&direction=-1&limit=15"
+        for sp in fetch_json(url):
+            sid = sp.get("id", "")
+            sc = score_title(sid.replace("-", " ").replace("/", " "))
+            if sc >= 1:
+                items.append({"id": f"hf_{sid}", "source": "HuggingFace", "title": f"AI Utility Calculator for {sid}", "score": sc + 2})
+    except Exception as e:
+        print(f"[WARN] HuggingFace skipped: {e}")
     return items
 
 def run_harvest():
@@ -89,27 +106,30 @@ def run_harvest():
             state = json.load(f)
     seen = set(state.get("seen_ids", []))
 
-    candidates = harvest_daily_dev() + harvest_hacker_news() + harvest_reddit()
+    candidates = (
+        harvest_daily_dev() + harvest_hacker_news() +
+        harvest_devto() + harvest_product_hunt() + harvest_huggingface()
+    )
     fresh = [c for c in candidates if c["id"] not in seen]
     fresh.sort(key=lambda x: x["score"], reverse=True)
-    top_picks = fresh[:8]
+    top_picks = fresh[:10]
 
     for c in candidates:
         seen.add(c["id"])
 
     if top_picks and os.path.exists(ROADMAP_FILE):
         with open(ROADMAP_FILE, "a", encoding="utf-8") as rm:
-            rm.write(f"\n\n## Live Web Harvest ({datetime.now().strftime('%Y-%m-%d %H:%M')})\n\n")
+            rm.write(f"\n\n## Multi-Source Live Harvest ({datetime.now().strftime('%Y-%m-%d %H:%M')})\n\n")
             for item in top_picks:
                 clean_title = re.sub(r'[\r\n]+', ' ', item["title"])[:180]
                 rm.write(f"- [ ] **[{item['source']}] {clean_title}** *(Score: {item['score']})*\n")
 
-    state["seen_ids"] = sorted(seen)[-2000:]
+    state["seen_ids"] = sorted(seen)[-3000:]
     state["last_harvest"] = datetime.now().isoformat()
     with open(STATE_FILE, "w", encoding="utf-8") as f:
         json.dump(state, f, indent=2)
 
-    print(f"[OK] Web Harvest complete: {len(top_picks)} new vetted ideas added to IDEAS_ROADMAP.md.")
+    print(f"[OK] Multi-Source Harvest complete: {len(top_picks)} new vetted ideas queued in IDEAS_ROADMAP.md.")
     for p in top_picks:
         print(f"   -> [{p['source']}] {p['title']}")
 

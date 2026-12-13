@@ -85,3 +85,11 @@
 
 - [ ] **[daily.dev/tags] Trending Dev Stack & AI Agent ROI Calculator (agentic-ai, agentic-commerce, ai-agents, ai-coding, ai-engineering, ai-gateway)** *(Score: 5)*
 - [ ] **[HackerNews] Show HN: Hacker News Power Tools** *(Score: 3)*
+
+
+## Multi-Source Live Harvest (2026-12-13 23:05)
+
+- [ ] **[DEV.to] Are We There Yet? A Pizza Tracker for My Builds.** *(Score: 3)*
+- [ ] **[DEV.to] ASNIPP v2 Development Update #1: The Snipping Tool Alternative With a Memory 🧠📸** *(Score: 3)*
+- [ ] **[DEV.to] Why my QA agent says INVALID when the tests pass, and what it caught** *(Score: 3)*
+- [ ] **[DEV.to] Gemini 4 Live Models and ADK Agents: What Changed?** *(Score: 3)*
