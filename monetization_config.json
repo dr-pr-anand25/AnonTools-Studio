@@ -77,7 +77,7 @@
                                                   "razorpay_checkout_url":  "https://razorpay.com",
                                                   "zip":  "00 Visual Self-Hosted Architecture HTML Guide, 01 VPS Security \u0026 Deployment Manual, 02 7-Tool SaaS vs. Open-Source Savings Matrix (CSV/Excel), 03 Docker Compose Starter File, and 04 Official Open-Source Directory.",
                                                   "altGood":  "Complete 7-tool replacement matrix, VPS security hardening checklist, and ready-to-run Docker stack.",
-                                                  "who":  "SaaS founders, agency owners, and operators looking to reduce recurring SaaS churn \u0026 per-seat subscription costs (,500+/month).",
+                                                  "who":  "SaaS founders, agency owners, and operators looking to reduce recurring SaaS churn \u0026 per-seat subscription costs ($1,500+/month).",
                                                   "altBad":  "paying $1,500+/month in recurring SaaS seat fees or piecing together outdated server tutorials.",
                                                   "problem":  "Knowing your SaaS churn and recurring tool burn is only step one—migrating off expensive per-seat SaaS subscriptions requires battle-tested Docker \u0026 VPS blueprints.",
                                                   "comparison":  [
@@ -241,3 +241,4 @@
                                         }
                  }
 }
+
