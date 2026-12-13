@@ -1,4 +1,4 @@
-﻿{
+{
     "studio_name": "AnonTools Studio",
     "products": {
         "fitness": {
@@ -236,6 +236,40 @@
                     "Delivery",
                     "Temporary browser view",
                     "Auto-saved dated Markdown archive"
+                ]
+            ]
+        },
+        "niche_engine": {
+            "title": "Viral Content & Micro-SaaS Idea Engine Kit",
+            "usd_price": "$19",
+            "inr_price": "₹1,758",
+            "dodo_checkout_url": "https://test.checkout.dodopayments.com/buy/pdt_0Ntzv7P2qyaXDA7ANR5JA?quantity=1",
+            "razorpay_checkout_url": "https://rzp.io/rzp/OPioEkKB",
+            "zip": "00 Visual Content-to-Micro-SaaS Funnel Guide (HTML), 01 50 Viral Shorts Hooks & Tutorial Scripts, 02 30-Day Content Calendar Matrix (CSV), 03 Micro-Tool Landing Template (HTML), and 04 Curated Creator Growth Resources.",
+            "altGood": "50 copy-paste Shorts hooks, 30-day content calendar CSV, and ready-to-deploy calculator HTML starter.",
+            "who": "Creators, solo founders, and developers turning niche YouTube Shorts and tutorials into paid digital toolkits.",
+            "altBad": "Staring at a blank screen for video hooks or spending weeks coding landing pages from scratch.",
+            "problem": "Generating ideas is step one—turning views into buyers requires proven 3-second hooks, tutorial structures, and instant checkout templates.",
+            "comparison": [
+                [
+                    "Idea Output",
+                    "3 live ideas per niche on screen",
+                    "01 50 Viral Shorts Hooks & 8-Min Tutorial Blueprints"
+                ],
+                [
+                    "Publishing Plan",
+                    "No posting schedule",
+                    "02 30-Day Content-to-Checkout Calendar Matrix (CSV)"
+                ],
+                [
+                    "Tool Builder",
+                    "Preview concepts only",
+                    "03 Ready-to-Deploy Micro-Tool Landing Template (HTML)"
+                ],
+                [
+                    "Funnel Playbook",
+                    "Single screen generator",
+                    "00 Visual Funnel Guide + 04 Curated Growth Stack"
                 ]
             ]
         }
