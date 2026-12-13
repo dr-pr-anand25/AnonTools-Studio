@@ -1,4 +1,4 @@
-{
+﻿{
     "studio_name":  "AnonTools Studio",
     "products":  {
                      "fitness":  {
@@ -172,36 +172,36 @@
                                                              ]
                                           },
                      "parent_notifier":  {
-                                             "title":  "Automated Parent Absentee Notifier (Desktop + ADB)",
+                                             "title":  "Multi-Language Automated Parent Absentee Notifier (Desktop + ADB)",
                                              "usd_price":  "$49",
                                              "inr_price":  "₹4,165",
                                              "dodo_checkout_url":  "https://dodopayments.com",
                                              "razorpay_checkout_url":  "https://razorpay.com",
-                                             "zip":  "00 Illustrated ADB \u0026 Setup User Manual (HTML), ParentAbsentNotifier/ Desktop App + Bundled Android platform-tools (adb.exe), Sample Excel Roster, and Single-Institution License.",
+                                             "zip":  "00 Illustrated ADB \u0026 Multi-Language Setup Manual (HTML), ParentAbsentNotifier/ Desktop App + Bundled Android platform-tools (adb.exe), language_voices.json (Telugu, Hindi, Tamil, Kannada, English \u0026 40+ neural voices), Sample Excel Roster, and Single-Institution License.",
                                              "altGood":  "1-click Excel roll-number dialing via your own Android phone, automatic Excel audit logs, and zero monthly fees.",
                                              "who":  "School principals, college department coordinators, coaching institute admins, and attendance officers.",
                                              "altBad":  "Paying $100+/month for cloud IVR/SMS gateways or manually dialing parents one by one from paper lists.",
                                              "problem":  "Manually dialing 30-80 absent students\u0027 parents daily wastes hours of staff time, while cloud IVR/SMS gateways charge $100+/month.",
                                              "comparison":  [
                                                                 [
-                                                                    "SMS Dispatch",
-                                                                    "Browser simulation / preview only",
-                                                                    "Full Desktop App + Bundled Android platform-tools (adb.exe) for real SMS"
+                                                                    "Call \u0026 SMS Dispatch",
+                                                                    "Browser cost estimation only",
+                                                                    "Full Desktop App + Bundled Android ADB for real calls \u0026 SMS"
+                                                                ],
+                                                                [
+                                                                    "Language Support",
+                                                                    "English calculator preview",
+                                                                    "Any Language via 40+ Neural TTS Voices (Hindi, Telugu, Tamil, English \u0026 more)"
                                                                 ],
                                                                 [
                                                                     "Student Roster",
-                                                                    "Single manual entry test",
+                                                                    "Manual single-number input",
                                                                     "Batch absentee processing via Sample Excel Roster (.xlsx/.csv)"
                                                                 ],
                                                                 [
-                                                                    "Setup \u0026 ADB Guide",
-                                                                    "No device pairing instructions",
-                                                                    "00 Illustrated ADB \u0026 USB Debugging Setup User Manual (HTML)"
-                                                                ],
-                                                                [
                                                                     "Operating Cost",
-                                                                    "Online demo only",
-                                                                    "Zero per-SMS API fees (uses your Android SIM) + Institutional License"
+                                                                    "Online savings calculator",
+                                                                    "Zero per-call/SMS cloud IVR fees (uses your Android SIM) + Institutional License"
                                                                 ]
                                                             ]
                                          },

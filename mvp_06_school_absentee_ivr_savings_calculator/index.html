@@ -59,8 +59,21 @@
     }
   </script>
   <script src="../assets/checkout.js?v=20261213g" data-product="parent_notifier"></script>
+<script>
+(function autoCalcMvp6(){
+  var btn = document.querySelector('button');
+  if (!btn) return;
+  btn.style.display = 'none';
+  document.querySelectorAll('input, select').forEach(function(el){
+    el.addEventListener('input', function(){ btn.click(); });
+    el.addEventListener('change', function(){ btn.click(); });
+  });
+  btn.click();
+})();
+</script>
 </body>
 </html>
+
 
 
 
