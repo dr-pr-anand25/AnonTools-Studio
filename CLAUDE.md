@@ -19,3 +19,7 @@
 - NEVER calculate or invent separate INR prices for any product.
 - Always convert the product's USD price directly into INR using the live USD-to-INR exchange rate (Math.round(usd_price * live_rate)).
 
+
+## Mandatory Dual-Remote Sync Rule (GitHub + GitLab)
+- Every code, product, config, or documentation change across all current and future products MUST be committed and pushed to **both GitHub and GitLab** (`git push origin main`).
+- Both `github.com` and `gitlab.com` push URLs MUST remain configured under `origin` and verified during daily autopilot runs.

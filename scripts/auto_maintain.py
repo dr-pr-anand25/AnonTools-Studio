@@ -1,4 +1,4 @@
-﻿import os, re, glob, json, subprocess
+import os, re, glob, json, subprocess
 from datetime import datetime
 
 SRC_DIR = r"E:\Downloads\Youtube_Summaries"
@@ -123,6 +123,9 @@ def enforce_mandatory_rules():
             print(f"[OK] All {len(mvp_dirs)} MVPs passed mandatory layout, table & button checks.")
 
 def git_push_if_changed():
+    remotes = subprocess.run(["git", "remote", "-v"], capture_output=True, text=True).stdout
+    if "github.com" not in remotes or "gitlab.com" not in remotes:
+        print("[WARN] Dual-remote check: ensure both github.com and gitlab.com push URLs are set on origin.")
     status = subprocess.run(["git", "status", "--porcelain"], capture_output=True, text=True).stdout.strip()
     if status:
         subprocess.run(["git", "add", "."], check=False)
