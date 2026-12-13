@@ -35,3 +35,12 @@
 - Always minimize the usage of <select> dropdown boxes and scrollbars/scroll-down buttons across all current and future MVPs (mvp_*).
 - Prefer instant 1-click pill toggles (like mvp_08), direct numeric inputs, and single-screen (100vh) split layouts (ssets/checkout.js).
 - Use <select> dropdowns or scrollable containers very sparingly—only when a long option list makes pills or direct inputs inevitable.
+
+
+## Mandatory Value-Aligned Pricing & Deliverable Depth Rule
+- **Never overprice or underprice arbitrarily:** Set every product's USD price strictly according to the tangible depth, time saved, and immediate ROI of the `.zip` deliverables:
+  - **$9 (Starter Micro-Kit):** Offline tool + 1 visual quickstart/checklist guide.
+  - **$15?$19 (Pro Workflow Kit):** Must include at least **4?5 rich files** (Visual HTML Playbook, 3+ Copy-Paste Templates/Scripts, Spreadsheet/CSV Matrix, Offline HTML Calculator, and Python CLI).
+  - **$29?$39 (Automation / Content Factory):** End-to-end local automation pipeline + multi-file generator + full SOP manual.
+  - **$79+ (B2B / Institutional Suite):** Turnkey operational workflow saving hours/staff costs for schools, agencies, or teams.
+- **Zero Thin Bundles:** Never ship a 1-file or placeholder `.zip` at $19+. Every generated bundle must deliver real, immediately usable templates, data matrices, and scripts worth 10x its price.

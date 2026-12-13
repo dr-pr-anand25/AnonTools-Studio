@@ -200,17 +200,42 @@ def generate_cover_png(out_png, num, title, price_usd):
 
 def build_zip_bundle(out_zip, spec, html_code):
     os.makedirs(VAULT_DIR, exist_ok=True)
-    readme = "# " + spec["display_title"] + " - Pro Bundle\n\nIncludes offline_calculator.html and batch_estimator.py.\n"
+    playbook = (
+        "<!DOCTYPE html><html><body style='font-family:system-ui;max-width:760px;margin:40px auto;line-height:1.6;color:#0f172a'>"
+        "<h1>" + spec["display_title"] + " - Pro Playbook</h1>"
+        "<p><strong>Core Problem Solved:</strong> " + spec["subtitle"] + "</p>"
+        "<h2>3-Step Execution Framework</h2>"
+        "<ol><li><strong>Baseline Audit:</strong> Run your current numbers in <code>03_Offline_Calculator.html</code> to establish your baseline.</li>"
+        "<li><strong>Tiered Packaging:</strong> Use <code>01_Client_Templates_and_SOP.md</code> to present Starter, Growth, and Agency options.</li>"
+        "<li><strong>Batch Modeling:</strong> Run <code>04_Batch_Estimator_CLI.py</code> or open <code>02_Scenario_Matrix.csv</code> to model bulk scenarios offline.</li></ol>"
+        "</body></html>"
+    )
+    templates_md = (
+        "# " + spec["display_title"] + " - Copy-Paste Templates & SOP\n\n"
+        "## 1. Quick Pitch / Executive Summary Template\n"
+        "By optimizing " + spec["input1_label"] + " and " + spec["input2_label"] + ", this workflow unlocks measurable monthly ROI without recurring SaaS overhead.\n\n"
+        "## 2. Three-Tier Offer Structure\n"
+        "- **Tier 1 (" + spec["pills"][0]["label"] + "):** Baseline implementation (1.0x multiplier)\n"
+        "- **Tier 2 (" + spec["pills"][1]["label"] + "):** Accelerated growth workflow (" + str(spec["pills"][1]["mult"]) + "x multiplier)\n"
+        "- **Tier 3 (" + spec["pills"][2]["label"] + "):** Full-scale automation (" + str(spec["pills"][2]["mult"]) + "x multiplier)\n"
+    )
+    csv_rows = ["Tier,Input_1_Volume,Input_2_Rate,Multiplier,Estimated_Monthly_Value"]
+    for p in spec["pills"]:
+        val = round(spec["input1_default"] * spec["input2_default"] * 4.33 * p["mult"], 2)
+        csv_rows.append(f"{p['label']},{spec['input1_default']},{spec['input2_default']},{p['mult']},{val}")
     py_tool = (
-        'print("=== ' + spec["display_title"] + ' ===")\n'
+        'print("=== ' + spec["display_title"] + ' (Offline Batch CLI) ===")\n'
         'v1 = float(input("' + spec["input1_label"] + ': ") or ' + str(spec["input1_default"]) + ')\n'
         'v2 = float(input("' + spec["input2_label"] + ': ") or ' + str(spec["input2_default"]) + ')\n'
-        'print("Monthly Value: $", round(v1 * v2 * 4.33, 2))\n'
+        'for label, mult in ' + repr([(p["label"], p["mult"]) for p in spec["pills"]]) + ':\n'
+        '    print(f"{label}: ${round(v1 * v2 * 4.33 * mult, 2):,}/mo")\n'
     )
     with zipfile.ZipFile(out_zip, "w", zipfile.ZIP_DEFLATED) as zf:
-        zf.writestr("README_QUICKSTART.md", readme)
-        zf.writestr("offline_calculator.html", html_code)
-        zf.writestr("batch_estimator.py", py_tool)
+        zf.writestr("00_Visual_Playbook_Guide.html", playbook)
+        zf.writestr("01_Client_Templates_and_SOP.md", templates_md)
+        zf.writestr("02_Scenario_Matrix.csv", "\n".join(csv_rows) + "\n")
+        zf.writestr("03_Offline_Calculator.html", html_code)
+        zf.writestr("04_Batch_Estimator_CLI.py", py_tool)
 
 def register_in_config(spec, mvp_folder, zip_name, cover_name):
     with open(CONFIG_FILE, "r", encoding="utf-8-sig") as f:
