@@ -45,61 +45,12 @@
     var usdNum = parseFloat(String(item.usd_price || "0").replace(/[^0-9.]/g, "")) || 0;
     return (usdNum > 0 && usdToInr > 0) ? "\u20B9" + Math.round(usdNum * usdToInr).toLocaleString("en-IN") : (item.inr_price || "");
   }
-  function renderBox(item, usdToInr) {
-    injectSplitStyles();
-    item.inr_price = resolveInr(item, usdToInr);
-    item.who = cleanTxt(item.who); item.problem = cleanTxt(item.problem); item.altBad = cleanTxt(item.altBad);
-    var rows = Array.isArray(item.comparison) ? item.comparison : [
-      ["Core Tool", "Free browser calculator", "Full offline scripts + ready-to-use templates"],
-      ["Deliverables", "Screen results only", "Client-ready exports, SOPs & visual manual"],
-      ["Ownership", "Online web access", "100% local files, zero subscriptions"]
-    ];
-    var trHtml = rows.map(function (r) {
-      return '<tr><td style="padding:5px 7px;border:1px solid #e2e8f0;font-weight:600;color:#0f172a;background:#fff;">' + r[0] + '</td>' +
-        '<td style="padding:5px 7px;border:1px solid #e2e8f0;color:#334155;background:#fff;">' + r[1] + '</td>' +
-        '<td style="padding:5px 7px;border:1px solid #e2e8f0;color:#334155;background:#fff;"><strong>' + r[2] + '</strong></td></tr>';
-    }).join("");
-
-    var box = document.createElement("div");
-    box.className = "emo-right-pane";
-    box.style.cssText = "padding:14px 16px;border:1px solid #cbd5e1;border-radius:12px;background:#f8fafc;color:#0f172a;text-align:left;font-family:system-ui,sans-serif;line-height:1.38;";
-    box.innerHTML =
-      '<div style="background:#fff;border:1px solid #e2e8f0;border-radius:8px;padding:9px;margin-bottom:9px;">' +
-        '<div style="font-weight:700;font-size:0.86rem;margin-bottom:5px;text-align:center;color:#0f172a;">Free Web Tool vs. Paid Pro Toolkit (' + item.usd_price + ' / ' + item.inr_price + ')</div>' +
-        '<table style="width:100%;border-collapse:collapse;font-size:0.76rem;line-height:1.3;"><thead><tr style="background:#f1f5f9;">' +
-          '<th style="padding:5px 7px;border:1px solid #e2e8f0;color:#0f172a;text-align:left;">Feature</th>' +
-          '<th style="padding:5px 7px;border:1px solid #e2e8f0;color:#0f172a;text-align:left;">Free Web Tool</th>' +
-          '<th style="padding:5px 7px;border:1px solid #e2e8f0;color:#16a34a;text-align:left;">Paid Pro ZIP</th></tr></thead><tbody>' + trHtml + '</tbody></table></div>' +
-      '<div style="text-align:center;font-weight:800;font-size:0.98rem;color:#0f172a;margin-bottom:2px;">Optional Pro Toolkit: ' + item.title + '</div>' +
-      '<div style="text-align:center;font-size:0.76rem;color:#475569;margin-bottom:8px;">The web tool on the left is 100% free forever. Unlock the full offline ZIP bundle below:</div>' +
-      '<div style="background:#fff;border:1px solid #e2e8f0;border-radius:8px;padding:9px 11px;margin-bottom:8px;font-size:0.78rem;color:#334155;">' +
-        '<div style="margin-bottom:4px;"><strong style="color:#0f172a;">👤 For:</strong> ' + item.who + '</div>' +
-        '<div style="margin-bottom:4px;"><strong style="color:#0f172a;">🎯 Solves:</strong> ' + item.problem + '</div>' +
-        '<div><strong style="color:#0f172a;">📦 Inside ZIP:</strong> ' + item.zip + '</div></div>' +
-      '<div style="background:#f1f5f9;border-radius:8px;padding:8px 10px;margin-bottom:10px;font-size:0.76rem;color:#334155;">' +
-        '<div>❌ <strong>Without Toolkit:</strong> ' + item.altBad + '</div>' +
-        '<div style="margin-top:3px;">✅ <strong>With Pro ZIP:</strong> ' + item.altGood + '</div></div>';
-
-    var btnRow = document.createElement("div");
-    btnRow.style.cssText = "display:flex;gap:8px;justify-content:center;flex-wrap:wrap;";
-    btnRow.appendChild(makeBtn("Global Card / PayPal (" + item.usd_price + " USD) \u2192", item.dodo_checkout_url, "#16a34a"));
-    btnRow.appendChild(makeBtn("India UPI / RuPay (" + item.inr_price + " INR) \u2192", item.razorpay_checkout_url, "#2563eb"));
-    box.appendChild(btnRow);
-
-    var footer = document.createElement("div");
-    footer.style.cssText = "text-align:center;margin-top:8px;font-size:0.72rem;color:#64748b;";
-    [["Terms", "../terms.html"], ["Privacy", "../privacy.html"], ["Refund Policy", "../refund.html"], ["Contact", "../contact.html"]].forEach(function (lk, idx) {
-      if (idx > 0) footer.appendChild(document.createTextNode(" \u2022 "));
-      var a = document.createElement("a"); a.textContent = lk[0]; a.href = lk[1]; a.style.color = "#64748b"; footer.appendChild(a);
-    });
-    box.appendChild(footer);
-
-    var mainTool = document.querySelector(".wrap, .container") || document.querySelector(".card:not(#out):not(#result)");
-    if (mainTool && mainTool.parentNode === document.body) {
-      var shell = document.createElement("div"); shell.className = "emo-split-shell";
-      document.body.insertBefore(shell, mainTool); mainTool.classList.add("emo-left-pane");
-      shell.appendChild(mainTool); shell.appendChild(box);
-    } else { (mainTool || document.body).appendChild(box); }
+  injectSplitStyles();
+  var rightPane = document.createElement("div");
+  rightPane.className = "emo-right-pane";
+  rightPane.style.cssText = "padding:14px 16px;border:1px solid #cbd5e1;border-radius:12px;background:#f8fafc;color:#0f172a;text-align:left;font-family:system-ui,sans-serif;line-height:1.38;";
+  rightPane.innerHTML = '<div style="text-align:center;color:#64748b;font-size:0.85rem;">Loading toolkit options...</div>';
+  
   }
 
   var cfgUrl = new URL("../monetization_config.json?v=" + Date.now(), scriptEl ? scriptEl.src : window.location.href).href;
