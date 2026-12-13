@@ -21,7 +21,14 @@
 
       const box = document.createElement("div");
       box.style.cssText = "margin-top:26px;padding:22px;border:1px solid #cbd5e1;border-radius:12px;background:#f8fafc;text-align:left;font-family:system-ui,sans-serif;line-height:1.55;";
-      box.innerHTML = `
+          const rows = Array.isArray(p.comparison) ? p.comparison : [
+      ["Core Tool", "Free browser calculator", "Full offline scripts + ready-to-use templates"],
+      ["Deliverables", "Screen results only", "Client-ready exports, SOPs & visual manual"],
+      ["Ownership", "Online web access", "100% local files, zero subscriptions"]
+    ];
+    const trHtml = rows.map(r => `<tr><td style="padding:8px;border:1px solid #e2e8f0;font-weight:600;">${r[0]}</td><td style="padding:8px;border:1px solid #e2e8f0;">${r[1]}</td><td style="padding:8px;border:1px solid #e2e8f0;"><strong>${r[2]}</strong></td></tr>`).join("");
+    const cmpHtml = `<div style="background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:18px;margin-bottom:16px;"><h3 style="margin:0 0 10px 0;font-size:1.05rem;text-align:center;">Free Web Tool vs. Paid Pro Toolkit (${p.usd_price} / ${p.inr_price})</h3><table style="width:100%;border-collapse:collapse;font-size:0.86rem;"><thead><tr style="background:#f1f5f9;text-align:left;"><th style="padding:8px;border:1px solid #e2e8f0;">Feature</th><th style="padding:8px;border:1px solid #e2e8f0;">Free Web Tool</th><th style="padding:8px;border:1px solid #e2e8f0;color:#16a34a;">Paid Pro ZIP</th></tr></thead><tbody>${trHtml}</tbody></table></div>`;
+    box.innerHTML = `${cmpHtml}
         <div style="text-align:center;font-weight:800;font-size:1.12rem;color:#0f172a;margin-bottom:4px;">Optional Pro Toolkit: ${item.title}</div>
         <div style="text-align:center;font-size:0.86rem;color:#475569;margin-bottom:14px;">The calculator above is 100% free forever. Only buy this ZIP bundle if you need the ready-to-use files below:</div>
         <div style="background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:15px;margin-bottom:14px;font-size:0.87rem;color:#334155;">
@@ -62,3 +69,4 @@ oldCta.replaceWith(box);
 })
 .catch(() => {});
 })();
+

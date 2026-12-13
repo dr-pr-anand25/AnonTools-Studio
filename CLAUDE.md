@@ -4,3 +4,7 @@
 1. Always run `python scripts/scan_youtube_summaries.py` first to refresh `verified_youtube_ideas.md` from `E:\Downloads\Youtube_Summaries`.
 2. Apply `.claude/skills/realistic-monetization-vetter/SKILL.md` to ruthlessly filter out clickbait, scams, and low-ROI ideas—keep ONLY genuinely viable, technically buildable online income systems.
 3. Organize vetted ideas into `IDEAS_ROADMAP.md` (ranked by realistic ROI, build time, and India payout compatibility) and build working MVP folders (`mvp_01_...`, `mvp_02_...`) with complete code and launch checklists.
+
+## Mandatory Product Page Rule: Free vs. Paid Comparison Table
+- Every product landing page (mvp_*) MUST display a side-by-side **Free Web Tool vs. Paid Pro ZIP Toolkit** comparison table immediately above the checkout card, driven dynamically via ssets/checkout.js and monetization_config.json.
+
