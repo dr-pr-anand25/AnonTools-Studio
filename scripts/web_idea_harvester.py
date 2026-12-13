@@ -34,6 +34,7 @@ def harvest_daily_dev():
         ("/tags", r'tags/([a-z0-9\-]{3,32})', "daily.dev/tags"),
         ("/sources", r'sources/([a-z0-9\-]{3,40})', "daily.dev/sources"),
         ("/users", r'@([a-z0-9_\-]{3,35})', "daily.dev/users"),
+        ("/marketplace", r'marketplace/([a-z0-9\-]{3,45})', "daily.dev/marketplace"),
         ("/explore", r'posts/([a-z0-9\-]{6,60})', "daily.dev/explore"),
     ]
     stamp = datetime.now().strftime("%Y%m%d")
