@@ -30,3 +30,8 @@
 - Keep input controls, padding, and comparison rows compact so users immediately see the payment options without scrolling.
 - Left pane (.emo-left-pane) MUST include a compact single-line cross-link at the bottom pointing to the root hub page (../) for discovering all other projects without causing vertical overflow.
 
+
+## Mandatory Minimal Dropdown & Zero-Scroll UI Rule
+- Always minimize the usage of <select> dropdown boxes and scrollbars/scroll-down buttons across all current and future MVPs (mvp_*).
+- Prefer instant 1-click pill toggles (like mvp_08), direct numeric inputs, and single-screen (100vh) split layouts (ssets/checkout.js).
+- Use <select> dropdowns or scrollable containers very sparingly—only when a long option list makes pills or direct inputs inevitable.
