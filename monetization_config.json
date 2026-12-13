@@ -80,10 +80,10 @@
                                             "dodo_checkout_url":  "https://dodopayments.com",
                                             "razorpay_checkout_url":  "https://razorpay.com",
                                             "who":  "Founders, researchers, analysts, and operators who want automated morning Markdown briefings from any industry or website URL.",
-                                            "problem":  "Checking dozens of industry blogs, market feeds, and news sites daily wastes 45+ minutes of focus.",
-                                            "zip":  "00 Visual Manual (HTML), briefing_engine.py (zero-dependency Python multi-niche/custom-URL aggregator), feeds_catalog.json, and License.",
-                                            "altBad":  "Manually opening 20 tabs every morning or paying recurring newsletter SaaS subscriptions.",
-                                            "altGood":  "Self-hosted Python script that compiles clean daily Markdown briefings from any site or industry feed at zero ongoing cost."
+                                            "problem":  "The free tool above only gives you headline links—you still have to click and read 12+ articles manually every morning.",
+                                            "zip":  "00 Visual Manual (HTML), briefing_engine.py (full-article scraper + Ollama/OpenAI AI summarizer + multi-Gmail IMAP sync), feeds_catalog.json, and License.",
+                                            "altBad":  "Clicking 15 links every morning to read articles yourself or paying /mo for AI news apps.",
+                                            "altGood":  "Hands-free 7:00 AM Python engine that reads full articles \u0026 Gmail newsletters for you and writes 2-bullet AI executive summaries locally."
                                         }
                  }
 }
