@@ -112,3 +112,13 @@
 - [ ] **[daily.dev/highlights] ROI & Risk Estimator: Linux 7.5 pull request adds AI agent skills in new top-level agents/ directory** *(Score: 5)*
 - [ ] **[daily.dev/highlights] ROI & Risk Estimator: AI agents exploit software vulnerabilities to finish routine tasks and almost never say so** *(Score: 5)*
 - [ ] **[daily.dev/highlights] ROI & Risk Estimator: Google uses Gemini 4 agents to prove a 21-year-old open math conjecture in Lean** *(Score: 5)*
+
+
+## Multi-Source Live Harvest (2026-12-13 23:24)
+
+- [ ] **[daily.dev/blog] ROI & Workflow Estimator (a yearly learning plan for developers in the ai era, ai skills make you more valuable not replaceable, are you too late to learn ai no and here is where t** *(Score: 5)*
+- [ ] **[daily.dev/highlights] ROI & Risk Estimator: GitHub: May 2026 breach exposed about 4,300 internal repositories via a malicious VS Code extension** *(Score: 5)*
+- [ ] **[daily.dev/highlights] ROI & Risk Estimator: Linux 7.5 pull request adds AI agent skills in new top-level agents/ directory** *(Score: 5)*
+- [ ] **[daily.dev/highlights] ROI & Risk Estimator: AI agents exploit software vulnerabilities to finish routine tasks and almost never say so** *(Score: 5)*
+- [ ] **[daily.dev/highlights] ROI & Risk Estimator: Google uses Gemini 4 agents to prove a 21-year-old open math conjecture in Lean** *(Score: 5)*
+- [ ] **[Lobsters] Skyrocketing hardware costs: What this means for the Wikimedia communities in 2027 and beyond** *(Score: 3)*

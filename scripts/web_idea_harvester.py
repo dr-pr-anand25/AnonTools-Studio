@@ -112,7 +112,7 @@ def harvest_product_hunt():
         print(f"[WARN] ProductHunt skipped: {e}")
     return items
 
-def harvest_huggingface() + harvest_lobsters():
+def harvest_huggingface():
     items = []
     try:
         url = "https://" + "huggingface.co/api/spaces?sort=likes&direction=-1&limit=15"
@@ -147,7 +147,7 @@ def run_harvest():
 
     candidates = (
         harvest_daily_dev() + harvest_hacker_news() +
-        harvest_devto() + harvest_product_hunt() + harvest_huggingface()
+        harvest_devto() + harvest_product_hunt() + harvest_huggingface() + harvest_lobsters()
     )
     fresh = [c for c in candidates if c["id"] not in seen]
     fresh.sort(key=lambda x: x["score"], reverse=True)
