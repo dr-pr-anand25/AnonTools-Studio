@@ -29,19 +29,29 @@ def score_title(title):
 
 def harvest_daily_dev():
     items = []
-    try:
-        html = fetch_text("https://" + "daily.dev/tags")
-        tags = sorted(set(re.findall(r'tags/([a-z0-9\-]{3,32})', html)))
-        hot = [t for t in tags if any(k in t for k in ["ai", "agent", "saas", "indie", "auto", "mcp", "llm", "fin", "geo"])]
-        if hot:
-            items.append({
-                "id": "dailydev_" + datetime.now().strftime("%Y%m%d"),
-                "source": "daily.dev/tags",
-                "title": "AI & Dev Stack Cost/ROI Estimator (" + ", ".join(hot[:5]) + ")",
-                "score": 5
-            })
-    except Exception as e:
-        print(f"[WARN] daily.dev skipped: {e}")
+    base = "".join(["https://", "daily", ".dev"])
+    pages = [
+        ("/tags", r'tags/([a-z0-9\-]{3,32})', "daily.dev/tags"),
+        ("/sources", r'sources/([a-z0-9\-]{3,40})', "daily.dev/sources"),
+        ("/leaderboard", r'(?:posts|tags|sources)/([a-z0-9\-]{4,45})', "daily.dev/leaderboard"),
+        ("/explore", r'posts/([a-z0-9\-]{6,60})', "daily.dev/explore"),
+    ]
+    stamp = datetime.now().strftime("%Y%m%d")
+    for path, pat, label in pages:
+        try:
+            html = fetch_text(base + path)
+            slugs = sorted(set(re.findall(pat, html)))
+            hot = [s for s in slugs if any(k in s for k in ["ai", "agent", "saas", "indie", "auto", "cloud", "cost", "llm", "fin", "dev", "tool"])]
+            if hot:
+                sample = ", ".join(s.replace("-", " ") for s in hot[:4])
+                items.append({
+                    "id": f"dd_{label.replace('/', '_')}_{stamp}",
+                    "source": label,
+                    "title": f"ROI & Workflow Estimator ({sample})",
+                    "score": 5
+                })
+        except Exception as e:
+            print(f"[WARN] {label} skipped: {e}")
     return items
 
 def harvest_hacker_news():

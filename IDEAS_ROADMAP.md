@@ -93,3 +93,9 @@
 - [ ] **[DEV.to] ASNIPP v2 Development Update #1: The Snipping Tool Alternative With a Memory 🧠📸** *(Score: 3)*
 - [ ] **[DEV.to] Why my QA agent says INVALID when the tests pass, and what it caught** *(Score: 3)*
 - [ ] **[DEV.to] Gemini 4 Live Models and ADK Agents: What Changed?** *(Score: 3)*
+
+
+## Multi-Source Live Harvest (2026-12-13 23:10)
+
+- [ ] **[daily.dev/tags] ROI & Workflow Estimator (agentic ai, agentic commerce, ai agents, ai coding)** *(Score: 5)*
+- [ ] **[daily.dev/sources] ROI & Workflow Estimator (aicodeking, ailabs 393, dailydoseofds, devopstoolbox)** *(Score: 5)*
