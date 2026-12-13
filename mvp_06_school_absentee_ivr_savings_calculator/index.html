@@ -10,8 +10,6 @@
     h1 { margin-top: 0; font-size: 1.5rem; }
     label { display: block; font-weight: 600; margin-top: 14px; font-size: 0.92rem; }
     input { width: 100%; padding: 10px; margin-top: 6px; border: 1px solid #cbd5e1; border-radius: 7px; font-size: 1rem; box-sizing: border-box; }
-    button { width: 100%; margin-top: 18px; padding: 12px; background: #0f172a; color: #fff; border: none; border-radius: 8px; font-size: 1rem; font-weight: 700; cursor: pointer; }
-    button:hover { background: #1e293b; }
     .res { margin-top: 18px; padding: 14px; border-radius: 8px; background: #f1f5f9; font-size: 0.95rem; display: none; }
   </style>
 </head>
@@ -31,8 +29,6 @@
 
     <label>Cloud IVR / Bulk SMS Gateway Monthly Subscription ($ USD / mo)</label>
     <input type="number" id="ivr" value="120" min="0" />
-
-    <button onclick="calcSchool()">Calculate Annual Staff Hours &amp; IVR Savings</button>
     <div id="result" class="res"></div>
   </div>
 
@@ -58,18 +54,13 @@
       </ul>`;
     }
   </script>
-  <script src="../assets/checkout.js?v=20261213fx" data-product="parent_notifier"></script>
+  <script src="../assets/checkout.js?v=20261213split" data-product="parent_notifier"></script>
 <script>
-(function autoCalcMvp6(){
-  var btn = document.querySelector('button');
-  if (!btn) return;
-  btn.style.display = 'none';
-  document.querySelectorAll('input, select').forEach(function(el){
-    el.addEventListener('input', function(){ btn.click(); });
-    el.addEventListener('change', function(){ btn.click(); });
-  });
-  btn.click();
-})();
+document.querySelectorAll('input, select').forEach(function(el){
+  el.addEventListener('input', calcSchool);
+  el.addEventListener('change', calcSchool);
+});
+calcSchool();
 </script>
 </body>
 </html>

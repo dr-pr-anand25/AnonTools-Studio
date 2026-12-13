@@ -23,3 +23,8 @@
 ## Mandatory Dual-Remote Sync Rule (GitHub + GitLab)
 - Every code, product, config, or documentation change across all current and future products MUST be committed and pushed to **both GitHub and GitLab** (`git push origin main`).
 - Both `github.com` and `gitlab.com` push URLs MUST remain configured under `origin` and verified during daily autopilot runs.
+
+## Mandatory Single-Screen Zero-Scroll Layout Rule
+- Every product landing page (mvp_*) MUST fit entirely within one desktop viewport (100vh, overflow: hidden) with **zero vertical scrollbars**.
+- Render a side-by-side 2-column split layout via ssets/checkout.js: interactive tool on the left pane (.emo-left-pane), Free vs. Paid comparison table + checkout buttons on the right pane (.emo-right-pane).
+- Keep input controls, padding, and comparison rows compact so users immediately see the payment options without scrolling.

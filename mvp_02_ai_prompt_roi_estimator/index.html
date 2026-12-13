@@ -11,9 +11,7 @@
     .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 14px; }
     label { display: block; font-size: 0.85rem; color: #cbd5e1; margin-bottom: 4px; }
     input { width: 100%; box-sizing: border-box; padding: 10px; border-radius: 8px; border: 1px solid #475569; background: #0f172a; color: #fff; font-size: 1rem; }
-    .btn-calc { width: 100%; padding: 12px; margin-bottom: 16px; background: #22c55e; color: #0f172a; border: none; border-radius: 8px; font-size: 1rem; font-weight: 800; cursor: pointer; }
-    .btn-calc:hover { background: #16a34a; color: #fff; }
-    .card { background: #0f172a; padding: 16px; border-radius: 10px; border: 1px solid #334155; margin-bottom: 16px; }
+    .card { background: #0f172a; padding: 16px; border-radius: 10px; border: 1px solid #334155; margin-bottom: 16px; transition: border-color 0.2s ease; }
     .metric { font-size: 1.35rem; font-weight: 700; color: #4ade80; }
   </style>
 </head>
@@ -40,21 +38,20 @@
       var netSavings = Math.max(0, monthlyGross - api);
       var suggestedRetainer = Math.round(netSavings * share);
       var oneTimeSetup = Math.round(suggestedRetainer * 2.5);
-      var outEl = document.getElementById("out"); outEl.style.borderColor = "#22c55e"; setTimeout(function(){ outEl.style.borderColor = "#334155"; }, 350);
-      document.getElementById("out").innerHTML =
+      var paybackText = netSavings > 0
+        ? (oneTimeSetup / netSavings).toFixed(1) + " months (~" + Math.round((oneTimeSetup / netSavings) * 30) + " days)"
+        : "N/A";
+      var outEl = document.getElementById("out");
+      outEl.style.borderColor = "#22c55e";
+      setTimeout(function(){ outEl.style.borderColor = "#334155"; }, 350);
+      outEl.innerHTML =
         '<div>Client Monthly Net Savings: <span class="metric">' + d + Math.round(netSavings).toLocaleString() + '/mo</span></div>' +
-        '<div style="margin-top:8px;">Recommended Setup Fee: <strong>' + d + oneTimeSetup.toLocaleString() + '</strong> &nbsp;|&nbsp; Monthly Retainer: <strong>' + d + suggestedRetainer.toLocaleString() + '/mo</strong></div>';
+        '<div style="margin-top:8px;">Recommended Setup Fee: <strong>' + d + oneTimeSetup.toLocaleString() + '</strong> &nbsp;|&nbsp; Monthly Retainer: <strong>' + d + suggestedRetainer.toLocaleString() + '/mo</strong></div>' +
+        '<div style="margin-top:8px; color:#cbd5e1;">Estimated Setup Payback Period: <strong>' + paybackText + '</strong></div>';
     }
     document.querySelectorAll("input").forEach(function(el) { el.addEventListener("input", calc); });
-    document.querySelectorAll("input").forEach(function(el) { el.addEventListener("input", calc); });
-    var outEl = document.getElementById("out"); outEl.style.borderColor = "#22c55e"; setTimeout(function(){ outEl.style.borderColor = "#334155"; }, 350);
     calc();
   </script>
-  <script src="../assets/checkout.js?v=20261213fx" data-product="business_ai"></script>
+  <script src="../assets/checkout.js?v=20261213split" data-product="business_ai"></script>
 </body>
 </html>
-
-
-
-
-
