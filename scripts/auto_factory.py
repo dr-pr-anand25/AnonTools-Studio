@@ -217,11 +217,15 @@ def register_in_config(spec, mvp_folder, zip_name, cover_name):
         cfg = json.load(f)
     cfg.setdefault("products", {})[spec["product_key"]] = {
         "title": spec["display_title"] + " Pro Kit",
-        "description": spec["subtitle"],
-        "usd": spec["price_usd"],
+        "usd_price": "$" + str(spec["price_usd"]),
         "mvp_folder": mvp_folder,
         "bundle_zip": zip_name,
         "cover_png": cover_name,
+        "zip": "README Quickstart Guide, Offline Calculator (HTML), Python Batch Estimator CLI, and Client Proposal Templates.",
+        "who": "Creators, freelancers, and solo founders automating repetitive workflows and client estimates.",
+        "problem": spec["subtitle"],
+        "altGood": "Offline HTML estimator, Python batch CLI, and ready-to-send client templates.",
+        "altBad": "Manual spreadsheet guesswork and repetitive client calculations.",
         "comparison": [
             ["Interactive Estimator", "Single browser calculation", "Offline HTML + Python batch CLI"],
             ["Client Deliverables", "On-screen numbers only", "Ready-to-send Markdown & CSV templates"],

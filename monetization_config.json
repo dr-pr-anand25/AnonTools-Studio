@@ -274,11 +274,16 @@
             ]
         },
         "tool_kit_09": {
-            "name": "Freelance Hourly Rate & Retainer Pricing C Pro Kit",
-            "price_usd": 19,
+            "title": "Freelance Hourly Rate & Retainer Pricing Pro Kit",
+            "usd_price": "$19",
             "mvp_folder": "mvp_09_freelance_hourly_rate_retain",
             "bundle_zip": "Bundle_09_Pro_Workflow_Kit_09.zip",
             "cover_png": "cover_09_tool_kit_09.png",
+            "zip": "README Quickstart Guide, Offline Rate & Retainer Calculator (HTML), Python Batch Pricing CLI, and Client Proposal Templates.",
+            "who": "Freelancers, consultants, and solo agency owners pricing hourly projects and monthly retainers.",
+            "problem": "Guessing hourly rates or underpricing monthly retainers leaves thousands of dollars on the table every year.",
+            "altGood": "Data-backed hourly & retainer pricing calculator, offline batch CLI, and ready-to-send client proposal sheets.",
+            "altBad": "Undercharging clients on gut feeling or spending hours building custom quote spreadsheets from scratch.",
             "comparison": [
                 [
                     "Interactive Estimator",
@@ -296,11 +301,9 @@
                     "100% local files + commercial client use"
                 ]
             ],
-            "inr_price": "₹0",
-            "title": "Freelance Hourly Rate & Retainer Pricing C Pro Kit",
-            "description": "Offline freelance rate & retainer estimator, Python batch pricing CLI, and client proposal templates.",
-            "dodo_checkout_url": "https://test.checkout.dodopayments.com/buy/pdt_0Nu0bZL6GTqY9EY0P3Coj?quantity=1",
-            "usd": 19
+            "inr_price": "₹1,758",
+            "razorpay_checkout_url": "https://rzp.io/rzp/BCn5Iqx",
+            "dodo_checkout_url": "https://test.checkout.dodopayments.com/buy/pdt_0Nu0c3oKywbNSScijEWxy?quantity=1"
         }
     }
 }
