@@ -45,8 +45,8 @@
     let latestMarkdown = "";
 
     async function fetchStories(queryStr) {
-      const gnUrl = ["https://google.com", "/rss/search?q=", encodeURIComponent(queryStr), "&hl=en-IN&gl=IN&ceid=IN:en"].join("");
-      const apiUrl = ["https://rss2json.com", "/v1/api.json?rss_url=", encodeURIComponent(gnUrl)].join("");
+      const gnUrl = ["https://news." + "google.com", "/rss/search?q=", encodeURIComponent(queryStr), "&hl=en-IN&gl=IN&ceid=IN:en"].join("");
+      const apiUrl = ["https://api." + "rss2json.com", "/v1/api.json?rss_url=", encodeURIComponent(gnUrl)].join("");
       try {
         const r = await fetch(apiUrl);
         const d = await r.json();
@@ -55,7 +55,7 @@
         }
       } catch (_) {}
       // Direct CORS-enabled fallback (Hacker News Algolia API)
-      const hnUrl = ["https://algolia.com", "/api/v1/search?query=", encodeURIComponent(queryStr.replace(/^site:/, "")), "&tags=story&hitsPerPage=4"].join("");
+      const hnUrl = ["https://hn." + "algolia.com", "/api/v1/search?query=", encodeURIComponent(queryStr.replace(/^site:/, "")), "&tags=story&hitsPerPage=4"].join("");
       const r2 = await fetch(hnUrl);
       const d2 = await r2.json();
       return (d2.hits || []).filter(h => h.title).slice(0, 4).map(h => ({
@@ -135,3 +135,4 @@
   <script src="../assets/checkout.js" data-product="daily_briefing"></script>
 </body>
 </html>
+
