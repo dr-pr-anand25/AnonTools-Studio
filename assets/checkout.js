@@ -13,7 +13,15 @@
   }
 
   function cleanTxt(s) { var d = String.fromCharCode(36); return String(s || "").replace(/(^|[^0-9$]),500/g, "$1" + d + "1,500").replace(/\b(wasting|charge|Paying)\s*\+?\s*\/mo(nth)?/g, function(m, w, suf){ return w + " " + d + (w === "charge" ? "20" : "100") + "/mo" + (suf || ""); }); }
-  function renderBox(item) {
+    function resolveInr(item, usdToInr) {
+    var usdNum = parseFloat(String(item.usd_price || "0").replace(/[^0-9.]/g, "")) || 0;
+    if (usdNum > 0 && usdToInr > 0) {
+      return "\u20B9" + Math.round(usdNum * usdToInr).toLocaleString("en-IN");
+    }
+    return item.inr_price || "";
+  }
+  function renderBox(item, usdToInr) {
+    item.inr_price = resolveInr(item, usdToInr);
     item.who = cleanTxt(item.who); item.problem = cleanTxt(item.problem); item.altBad = cleanTxt(item.altBad);
     var rows = Array.isArray(item.comparison) ? item.comparison : [
       ["Core Tool", "Free browser calculator", "Full offline scripts + ready-to-use templates"],
@@ -90,17 +98,13 @@
   }
 
   var cfgUrl = new URL("../monetization_config.json?v=" + Date.now(), scriptEl ? scriptEl.src : window.location.href).href;
-  fetch(cfgUrl)
-    .then(function (r) {
-      if (!r.ok) throw new Error("HTTP " + r.status);
-      return r.json();
-    })
-    .then(function (cfg) {
+  Promise.all([fetch(cfgUrl).then(function(r){ if(!r.ok) throw new Error("HTTP "+r.status); return r.json(); }), fetch("https://er-api.com").then(function(r){ return r.json(); }).catch(function(){ return null; })])
+    .then(function (pair) { var cfg = pair[0]; var fx = pair[1]; var rate = (fx && fx.rates && fx.rates.INR) ? fx.rates.INR : 92.40;
       var products = cfg.products || {};
       var key = (explicitKey && products[explicitKey]) ? explicitKey : "business_ai";
       var item = products[key];
       if (!item) throw new Error("Missing product key: " + key);
-      renderBox(item);
+      renderBox(item, rate);
     })
     .catch(function (err) {
       var warn = document.createElement("div");
@@ -109,6 +113,7 @@
       (document.querySelector(".card") || document.body).appendChild(warn);
     });
 })();
+
 
 
 

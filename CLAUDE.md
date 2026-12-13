@@ -14,3 +14,8 @@
 - API fetchers, text parsers, and multi-step generators (mvp_04–mvp_07) MUST keep an explicit action button.
 
 
+
+## Mandatory Currency Conversion Rule
+- NEVER calculate or invent separate INR prices for any product.
+- Always convert the product's USD price directly into INR using the live USD-to-INR exchange rate (Math.round(usd_price * live_rate)).
+
