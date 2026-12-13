@@ -83,7 +83,7 @@ def generate_spec(idea_title, num):
         "short_slug": clean_slug or ("smart_estimator_" + str(num)),
         "product_key": "tool_kit_" + f"{num:02d}",
         "bundle_name": "Pro_Workflow_Kit_" + f"{num:02d}",
-        "display_title": idea_title[:42],
+        "display_title": idea_title[:44].rsplit(" ", 1)[0] if len(idea_title) > 44 else idea_title,
         "subtitle": "Adjust inputs and tap a tier pill for instant ROI and savings estimates.",
         "price_usd": 19,
         "pill_label": "Complexity Tier",
