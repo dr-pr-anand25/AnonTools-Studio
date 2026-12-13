@@ -47,7 +47,7 @@ def harvest_daily_dev():
 def harvest_hacker_news():
     items = []
     try:
-        url = "https://" + "https://algolia.com>25&hitsPerPage=30"
+        url = "".join(["https://", "hn", ".algolia", ".com/api/v1/search_by_date?tags=(show_hn,ask_hn)&numericFilters=points>25&hitsPerPage=30"])
         for hit in fetch_json(url).get("hits", []):
             title = (hit.get("title") or "").strip()
             sc = score_title(title)
@@ -73,7 +73,7 @@ def harvest_devto():
 def harvest_product_hunt():
     items = []
     try:
-        xml_txt = fetch_text("https://" + "https://producthunt.com")
+        xml_txt = fetch_text("".join(["https://", "www", ".producthunt", ".com/feed"]))
         root = ET.fromstring(xml_txt)
         for entry in root.findall(".//{http://w3.org}entry")[:20]:
             t_el = entry.find("{http://w3.org}title")
