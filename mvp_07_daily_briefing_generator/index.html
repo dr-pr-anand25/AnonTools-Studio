@@ -3,37 +3,39 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Multi-Topic & Custom Site Daily Briefing Generator</title>
+  <title>Multi-Topic, Custom Site & Email Daily Briefing Generator</title>
   <style>
     body { font-family: system-ui, -apple-system, sans-serif; max-width: 720px; margin: 40px auto; padding: 0 20px; background: #f8fafc; color: #0f172a; }
     .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 24px; box-shadow: 0 4px 12px rgba(0,0,0,0.04); }
     h1 { margin-top: 0; font-size: 1.45rem; }
     label { display: block; font-weight: 600; margin-top: 14px; font-size: 0.92rem; }
-    input { width: 100%; padding: 10px; margin-top: 6px; border: 1px solid #cbd5e1; border-radius: 7px; font-size: 1rem; box-sizing: border-box; }
+    input, textarea { width: 100%; padding: 10px; margin-top: 6px; border: 1px solid #cbd5e1; border-radius: 7px; font-size: 0.96rem; box-sizing: border-box; font-family: inherit; }
     .btn-row { display: flex; gap: 10px; margin-top: 18px; }
     button { flex: 1; padding: 12px; background: #0f172a; color: #fff; border: none; border-radius: 8px; font-size: 0.98rem; font-weight: 700; cursor: pointer; }
     button:hover { background: #1e293b; }
     button.sec { background: #e2e8f0; color: #0f172a; flex: 0.45; }
     .res { margin-top: 18px; padding: 16px; border-radius: 8px; background: #f1f5f9; font-size: 0.92rem; display: none; }
     .res a { color: #2563eb; text-decoration: none; font-weight: 600; }
-    .res a:hover { text-decoration: underline; }
     .hint { font-size: 0.8rem; color: #64748b; margin-top: 4px; }
   </style>
 </head>
 <body>
   <div class="card">
-    <h1>Multi-Topic &amp; Custom Site Daily Briefing Generator</h1>
-    <p style="color:#475569;font-size:0.94rem;">Enter <strong>multiple topics</strong> (comma-separated) and/or <strong>multiple website/RSS URLs</strong> to compile an instant executive briefing.</p>
+    <h1>Multi-Topic, Site &amp; Email Daily Briefing Generator</h1>
+    <p style="color:#475569;font-size:0.94rem;">Combine <strong>multiple topics</strong>, <strong>multiple websites/RSS feeds</strong>, and <strong>copied Gmail/email newsletters</strong> into one clean briefing.</p>
 
     <label>1. Topics (Comma-Separated)</label>
-    <input type="text" id="topics" value="AI Agents, NIFTY Options, Quantitative Finance" placeholder="e.g., AI Agents, NIFTY Options, Cybersecurity" />
+    <input type="text" id="topics" value="AI Agents, NIFTY Options, Quantitative Finance" />
 
     <label>2. Optional: Website Domains or RSS URLs (Comma-Separated)</label>
     <input type="text" id="customUrls" placeholder="e.g., techcrunch.com, arxiv.org" />
-    <div class="hint">Pulls live stories for every topic and every site URL listed above.</div>
+
+    <label>3. Optional: Paste Gmail / Email Newsletter Text (100% Local in Browser)</label>
+    <textarea id="emailText" rows="4" placeholder="Paste text from one or more Gmail newsletters, journal alerts, or market emails here to extract bullet points & links..."></textarea>
+    <div class="hint">Processed locally in your browser—never uploaded to any server.</div>
 
     <div class="btn-row">
-      <button onclick="genBriefing()">Generate Multi-Topic Briefing</button>
+      <button onclick="genBriefing()">Generate Unified Briefing</button>
       <button class="sec" onclick="copyMd()">Copy Markdown</button>
     </div>
     <div id="result" class="res"></div>
@@ -42,52 +44,79 @@
   <script>
     let latestMarkdown = "";
 
-    async function fetchGoogleNewsRss(queryStr) {
-      const gNews = "https://google.com" + encodeURIComponent(queryStr) + "&hl=en-IN&gl=IN&ceid=IN:en";
-      const bridge = "https://rss2json.com" + encodeURIComponent(gNews);
-      const r = await fetch(bridge);
-      const d = await r.json();
-      if (d.status !== "ok" || !d.items) return [];
-      return d.items.slice(0, 4).map(i => ({ title: i.title, link: i.link, pubDate: (i.pubDate || "").slice(0, 10) }));
+    async function fetchStories(queryStr) {
+      const gnUrl = ["https://google.com", "/rss/search?q=", encodeURIComponent(queryStr), "&hl=en-IN&gl=IN&ceid=IN:en"].join("");
+      const apiUrl = ["https://rss2json.com", "/v1/api.json?rss_url=", encodeURIComponent(gnUrl)].join("");
+      try {
+        const r = await fetch(apiUrl);
+        const d = await r.json();
+        if (d.status === "ok" && d.items && d.items.length) {
+          return d.items.slice(0, 4).map(i => ({ title: i.title, link: i.link, pubDate: (i.pubDate || "").slice(0, 10) }));
+        }
+      } catch (_) {}
+      // Direct CORS-enabled fallback (Hacker News Algolia API)
+      const hnUrl = ["https://algolia.com", "/api/v1/search?query=", encodeURIComponent(queryStr.replace(/^site:/, "")), "&tags=story&hitsPerPage=4"].join("");
+      const r2 = await fetch(hnUrl);
+      const d2 = await r2.json();
+      return (d2.hits || []).filter(h => h.title).slice(0, 4).map(h => ({
+        title: h.title,
+        link: h.url || ("https://ycombinator.com" + h.objectID),
+        pubDate: (h.created_at || "").slice(0, 10)
+      }));
+    }
+
+    function parseEmailDigest(raw) {
+      const lines = raw.split(/\r?\n/).map(l => l.trim()).filter(l => l.length > 18);
+      const unique = [...new Set(lines)].slice(0, 6);
+      return unique.map(line => {
+        const urlMatch = line.match(/https?:\/\/[^\s)]+/);
+        return { title: line.replace(/https?:\/\/[^\s)]+/g, "").trim() || urlMatch[0], link: urlMatch ? urlMatch[0] : "", pubDate: "Email" };
+      });
     }
 
     async function genBriefing() {
       const topicList = document.getElementById("topics").value.split(",").map(s => s.trim()).filter(Boolean);
       const siteList  = document.getElementById("customUrls").value.split(",").map(s => s.trim()).filter(Boolean);
+      const rawEmail  = document.getElementById("emailText").value.trim();
       const out = document.getElementById("result");
       out.style.display = "block";
-      out.innerHTML = "<em>Compiling multi-topic &amp; multi-site briefing...</em>";
+      out.innerHTML = "<em>Compiling multi-topic, site &amp; email briefing...</em>";
 
       const sections = [];
+      if (rawEmail) {
+        const emailItems = parseEmailDigest(rawEmail);
+        if (emailItems.length) sections.push({ heading: "Gmail / Email Highlights", items: emailItems });
+      }
       for (const t of topicList) {
         try {
-          const items = await fetchGoogleNewsRss(t);
+          const items = await fetchStories(t);
           if (items.length) sections.push({ heading: "Topic: " + t, items });
         } catch (_) {}
       }
       for (const rawSite of siteList) {
         try {
           const clean = rawSite.replace(/^https?:\/\//, "").replace(/\/.*$/, "");
-          const items = await fetchGoogleNewsRss("site:" + clean);
+          const items = await fetchStories("site:" + clean);
           if (items.length) sections.push({ heading: "Site: " + clean, items });
         } catch (_) {}
       }
 
       if (!sections.length) {
-        out.innerHTML = '<span style="color:#dc2626;">No live stories returned right now. Check your internet connection or try broader topic keywords.</span>';
+        out.innerHTML = '<span style="color:#dc2626;">Could not fetch stories. Please check your internet connection or paste email text above.</span>';
         return;
       }
 
       const today = new Date().toLocaleDateString("en-US", { weekday: "long", month: "short", day: "numeric", year: "numeric" });
-      let html = `<div style="font-weight:800;color:#0f172a;margin-bottom:8px;">Executive Briefing &bull; ${today}</div>`;
-      let md = `# Executive Daily Briefing (${today})\n\n`;
+      let html = `<div style="font-weight:800;color:#0f172a;margin-bottom:8px;">Unified Executive Briefing &bull; ${today}</div>`;
+      let md = `# Unified Executive Daily Briefing (${today})\n\n`;
 
       for (const sec of sections) {
         html += `<div style="font-weight:700;color:#16a34a;margin-top:12px;margin-bottom:4px;">${sec.heading}</div><ul style="margin:0 0 8px 18px;padding:0;">`;
         md += `## ${sec.heading}\n`;
         for (const item of sec.items) {
-          html += `<li style="margin-bottom:6px;"><a href="${item.link}" target="_blank" rel="noopener">${item.title}</a> <span style="color:#64748b;font-size:0.8rem;">${item.pubDate}</span></li>`;
-          md += `- [${item.title}](${item.link})\n`;
+          const linkHtml = item.link ? `<a href="${item.link}" target="_blank" rel="noopener">${item.title}</a>` : `<span>${item.title}</span>`;
+          html += `<li style="margin-bottom:6px;">${linkHtml} <span style="color:#64748b;font-size:0.8rem;">(${item.pubDate})</span></li>`;
+          md += item.link ? `- [${item.title}](${item.link})\n` : `- ${item.title}\n`;
         }
         html += `</ul>`;
         md += `\n`;
@@ -100,7 +129,7 @@
     function copyMd() {
       if (!latestMarkdown) return alert("Generate a briefing first!");
       navigator.clipboard.writeText(latestMarkdown);
-      alert("Multi-topic briefing copied as Markdown!");
+      alert("Unified briefing copied as Markdown!");
     }
   </script>
   <script src="../assets/checkout.js" data-product="daily_briefing"></script>
