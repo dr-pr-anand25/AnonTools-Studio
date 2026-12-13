@@ -8,3 +8,8 @@
 ## Mandatory Product Page Rule: Free vs. Paid Comparison Table
 - Every product landing page (mvp_*) MUST display a side-by-side **Free Web Tool vs. Paid Pro ZIP Toolkit** comparison table immediately above the checkout card, driven dynamically via ssets/checkout.js and monetization_config.json.
 
+
+## Mandatory Calculator UX Rule
+- Pure math/formula calculators (mvp_01, mvp_02, mvp_03, and future formula MVPs) MUST auto-calculate immediately on input change with **NO Calculate/Submit button**.
+- API fetchers, text parsers, and multi-step generators (mvp_04–mvp_07) MUST keep an explicit action button.
+

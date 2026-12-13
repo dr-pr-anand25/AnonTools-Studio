@@ -64,8 +64,21 @@
     }
   </script>
   <script src="../assets/checkout.js?v=20261213g" data-product="fitness"></script>
+<script>
+(function autoCalcMvp1(){
+  var btn = document.querySelector('button');
+  if (!btn) return;
+  btn.style.display = 'none';
+  document.querySelectorAll('input, select').forEach(function(el){
+    el.addEventListener('input', function(){ btn.click(); });
+    el.addEventListener('change', function(){ btn.click(); });
+  });
+  btn.click();
+})();
+</script>
 </body>
 </html>
+
 
 
 
