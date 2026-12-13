@@ -77,29 +77,29 @@
                                                   "razorpay_checkout_url":  "https://razorpay.com",
                                                   "zip":  "00 Visual Self-Hosted Architecture HTML Guide, 01 VPS Security \u0026 Deployment Manual, 02 7-Tool SaaS vs. Open-Source Savings Matrix (CSV/Excel), 03 Docker Compose Starter File, and 04 Official Open-Source Directory.",
                                                   "altGood":  "Complete 7-tool replacement matrix, VPS security hardening checklist, and ready-to-run Docker stack.",
-                                                  "who":  "Small business owners, startup founders, and developers tired of paying -,500/month in per-user SaaS subscriptions.",
+                                                  "who":  "SaaS founders, agency owners, and operators looking to reduce recurring SaaS churn \u0026 per-seat subscription costs (,500+/month).",
                                                   "altBad":  "paying $1,500+/month in recurring SaaS seat fees or piecing together outdated server tutorials.",
-                                                  "problem":  "Recurring seat-based fees for tools like Zapier, DocuSign, Mailchimp, and Intercom rapidly eat into small-business profit margins.",
+                                                  "problem":  "Knowing your SaaS churn and recurring tool burn is only step one—migrating off expensive per-seat SaaS subscriptions requires battle-tested Docker \u0026 VPS blueprints.",
                                                   "comparison":  [
                                                                      [
-                                                                         "Savings Math",
-                                                                         "Basic SaaS cost estimate",
+                                                                         "Retention \u0026 Cost Math",
+                                                                         "Single SaaS churn \u0026 lifetime check",
                                                                          "02 7-Tool SaaS vs. Open-Source Savings Matrix (CSV/Excel)"
                                                                      ],
                                                                      [
-                                                                         "Deployment",
-                                                                         "No server configs provided",
+                                                                         "Self-Hosted Stack",
+                                                                         "No deployment files included",
                                                                          "03 Ready-to-run Docker Compose Starter File"
                                                                      ],
                                                                      [
-                                                                         "Security \u0026 Setup",
-                                                                         "High-level overview only",
+                                                                         "Infrastructure Guide",
+                                                                         "High-level calculation only",
                                                                          "00 Visual Architecture HTML Guide + 01 VPS Security Manual"
                                                                      ],
                                                                      [
                                                                          "Vendor Directory",
                                                                          "Manual GitHub searching",
-                                                                         "04 Official Open-Source Directory + zero recurring fees"
+                                                                         "04 Official Open-Source Directory + zero recurring seat fees"
                                                                      ]
                                                                  ]
                                               },
@@ -241,4 +241,3 @@
                                         }
                  }
 }
-
