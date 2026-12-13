@@ -218,7 +218,7 @@ def register_in_config(spec, mvp_folder, zip_name, cover_name):
     cfg.setdefault("products", {})[spec["product_key"]] = {
         "title": spec["display_title"] + " Pro Kit",
         "description": spec["subtitle"],
-        "price_usd": spec["price_usd"],
+        "usd": spec["price_usd"],
         "mvp_folder": mvp_folder,
         "bundle_zip": zip_name,
         "cover_png": cover_name,

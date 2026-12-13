@@ -299,7 +299,8 @@
             "inr_price": "₹0",
             "title": "Freelance Hourly Rate & Retainer Pricing C Pro Kit",
             "description": "Offline freelance rate & retainer estimator, Python batch pricing CLI, and client proposal templates.",
-            "dodo_checkout_url": "https://test.checkout.dodopayments.com/buy/pdt_0Nu0bZL6GTqY9EY0P3Coj?quantity=1"
+            "dodo_checkout_url": "https://test.checkout.dodopayments.com/buy/pdt_0Nu0bZL6GTqY9EY0P3Coj?quantity=1",
+            "usd": 19
         }
     }
 }
