@@ -12,7 +12,9 @@
     return el;
   }
 
+  function cleanTxt(s) { var d = String.fromCharCode(36); return String(s || "").replace(/(^|[^0-9$]),500/g, "$1" + d + "1,500").replace(/\b(wasting|charge|Paying)\s*\+?\s*\/mo(nth)?/g, function(m, w, suf){ return w + " " + d + (w === "charge" ? "20" : "100") + "/mo" + (suf || ""); }); }
   function renderBox(item) {
+    item.who = cleanTxt(item.who); item.problem = cleanTxt(item.problem); item.altBad = cleanTxt(item.altBad);
     var rows = Array.isArray(item.comparison) ? item.comparison : [
       ["Core Tool", "Free browser calculator", "Full offline scripts + ready-to-use templates"],
       ["Deliverables", "Screen results only", "Client-ready exports, SOPs & visual manual"],
@@ -107,4 +109,5 @@
       (document.querySelector(".card") || document.body).appendChild(warn);
     });
 })();
+
 
