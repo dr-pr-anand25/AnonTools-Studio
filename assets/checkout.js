@@ -34,6 +34,11 @@
     shell.className = "emo-split-shell";
     document.body.insertBefore(shell, mainTool);
     mainTool.classList.add("emo-left-pane");
+    var hubNote = document.createElement("div");
+    hubNote.style.cssText = "margin-top:10px;padding-top:8px;border-top:1px solid rgba(148,163,184,0.28);font-size:0.78rem;text-align:center;opacity:0.9;";
+    var hubUrl = new URL("../", scriptEl ? scriptEl.src : window.location.href).href;
+    hubNote.innerHTML = 'For similar other projects, check <a href="' + hubUrl + '" style="color:inherit;font-weight:700;text-decoration:underline;">all free tools &amp; calculators &rarr;</a>';
+    mainTool.appendChild(hubNote);
     shell.appendChild(mainTool);
     shell.appendChild(rightPane);
   } else {

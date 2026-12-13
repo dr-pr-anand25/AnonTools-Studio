@@ -28,3 +28,5 @@
 - Every product landing page (mvp_*) MUST fit entirely within one desktop viewport (100vh, overflow: hidden) with **zero vertical scrollbars**.
 - Render a side-by-side 2-column split layout via ssets/checkout.js: interactive tool on the left pane (.emo-left-pane), Free vs. Paid comparison table + checkout buttons on the right pane (.emo-right-pane).
 - Keep input controls, padding, and comparison rows compact so users immediately see the payment options without scrolling.
+- Left pane (.emo-left-pane) MUST include a compact single-line cross-link at the bottom pointing to the root hub page (../) for discovering all other projects without causing vertical overflow.
+
