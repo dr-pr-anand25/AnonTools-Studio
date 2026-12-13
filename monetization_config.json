@@ -1,4 +1,4 @@
-﻿{
+{
     "studio_name":  "AnonTools Studio",
     "products":  {
                      "fitness":  {
@@ -173,8 +173,8 @@
                                           },
                      "parent_notifier":  {
                                              "title":  "Multi-Language Automated Parent Absentee Notifier (Desktop + ADB)",
-                                             "usd_price":  "$49",
-                                             "inr_price":  "₹4,165",
+                                             "usd_price":  "$79",
+                                             "inr_price":  "₹6,499",
                                              "dodo_checkout_url":  "https://dodopayments.com",
                                              "razorpay_checkout_url":  "https://razorpay.com",
                                              "zip":  "00 Illustrated ADB \u0026 Multi-Language Setup Manual (HTML), ParentAbsentNotifier/ Desktop App + Bundled Android platform-tools (adb.exe), language_voices.json (Telugu, Hindi, Tamil, Kannada, English \u0026 40+ neural voices), Sample Excel Roster, and Single-Institution License.",
