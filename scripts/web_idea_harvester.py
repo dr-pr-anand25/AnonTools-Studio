@@ -36,6 +36,7 @@ def harvest_daily_dev():
         ("/users", r'@([a-z0-9_\-]{3,35})', "daily.dev/users"),
         ("/marketplace", r'marketplace/([a-z0-9\-]{3,45})', "daily.dev/marketplace"),
         ("/explore", r'posts/([a-z0-9\-]{6,60})', "daily.dev/explore"),
+        ("/blog", r'blog/([a-z0-9\-]{6,65})', "daily.dev/blog"),
     ]
     stamp = datetime.now().strftime("%Y%m%d")
     for path, pat, label in pages:
@@ -111,7 +112,7 @@ def harvest_product_hunt():
         print(f"[WARN] ProductHunt skipped: {e}")
     return items
 
-def harvest_huggingface():
+def harvest_huggingface() + harvest_lobsters():
     items = []
     try:
         url = "https://" + "huggingface.co/api/spaces?sort=likes&direction=-1&limit=15"
@@ -122,6 +123,19 @@ def harvest_huggingface():
                 items.append({"id": f"hf_{sid}", "source": "HuggingFace", "title": f"AI Utility Calculator for {sid}", "score": sc + 2})
     except Exception as e:
         print(f"[WARN] HuggingFace skipped: {e}")
+    return items
+
+def harvest_lobsters():
+    items = []
+    try:
+        url = "".join(["https://", "lobste", ".rs/newest.json"])
+        for post in fetch_json(url)[:25]:
+            title = (post.get("title") or "").strip()
+            sc = score_title(title)
+            if sc >= 1:
+                items.append({"id": f"lob_{post.get('short_id')}", "source": "Lobsters", "title": title, "score": sc + 2})
+    except Exception as e:
+        print(f"[WARN] Lobsters skipped: {e}")
     return items
 
 def run_harvest():
