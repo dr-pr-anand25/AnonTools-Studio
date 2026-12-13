@@ -255,6 +255,12 @@ def run_factory():
     build_zip_bundle(os.path.join(VAULT_DIR, zip_name), spec, html_code)
     generate_cover_png(os.path.join(VAULT_DIR, cover_name), num, spec["display_title"], spec["price_usd"])
     register_in_config(spec, mvp_folder, zip_name, cover_name)
+    root_idx = os.path.join(REPO_DIR, "index.html")
+    if os.path.exists(root_idx):
+        rhtml = open(root_idx, encoding="utf-8").read()
+        if mvp_folder not in rhtml and "</div></body></html>" in rhtml:
+            card = '\n    <a class="card" href="./' + mvp_folder + '/"><strong>' + mvp_folder.replace("_", " ").upper() + '</strong><br><small>Launch interactive tool &rarr;</small></a>'
+            open(root_idx, "w", encoding="utf-8").write(rhtml.replace("</div></body></html>", card + "\n</div></body></html>"))
     if os.path.exists(SYNC_SCRIPT):
         subprocess.run(["python", SYNC_SCRIPT], cwd=REPO_DIR, check=False)
     mark_ran_today(mvp_folder)
