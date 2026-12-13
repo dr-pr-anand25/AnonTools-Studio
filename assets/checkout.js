@@ -23,9 +23,9 @@
     for (var i = 0; i < rows.length; i++) {
       var r = rows[i];
       trHtml += '<tr>' +
-        '<td style="padding:8px;border:1px solid #e2e8f0;font-weight:600;">' + r[0] + '</td>' +
-        '<td style="padding:8px;border:1px solid #e2e8f0;">' + r[1] + '</td>' +
-        '<td style="padding:8px;border:1px solid #e2e8f0;"><strong>' + r[2] + '</strong></td>' +
+        '<td style="padding:8px;border:1px solid #e2e8f0;font-weight:600;color:#0f172a;background:#ffffff;">' + r[0] + '</td>' +
+        '<td style="padding:8px;border:1px solid #e2e8f0;color:#334155;background:#ffffff;">' + r[1] + '</td>' +
+        '<td style="padding:8px;border:1px solid #e2e8f0;color:#334155;background:#ffffff;"><strong>' + r[2] + '</strong></td>' +
       '</tr>';
     }
 
@@ -36,8 +36,8 @@
         '</div>' +
         '<table style="width:100%;border-collapse:collapse;font-size:0.84rem;">' +
           '<thead><tr style="background:#f1f5f9;">' +
-            '<th style="padding:8px;border:1px solid #e2e8f0;">Feature</th>' +
-            '<th style="padding:8px;border:1px solid #e2e8f0;">Free Web Tool</th>' +
+            '<th style="padding:8px;border:1px solid #e2e8f0;color:#0f172a;">Feature</th>' +
+            '<th style="padding:8px;border:1px solid #e2e8f0;color:#0f172a;">Free Web Tool</th>' +
             '<th style="padding:8px;border:1px solid #e2e8f0;color:#16a34a;">Paid Pro ZIP</th>' +
           '</tr></thead>' +
           '<tbody>' + trHtml + '</tbody>' +
@@ -107,3 +107,4 @@
       (document.querySelector(".card") || document.body).appendChild(warn);
     });
 })();
+
