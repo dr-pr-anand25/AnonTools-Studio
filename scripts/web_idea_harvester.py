@@ -33,7 +33,7 @@ def harvest_daily_dev():
     pages = [
         ("/tags", r'tags/([a-z0-9\-]{3,32})', "daily.dev/tags"),
         ("/sources", r'sources/([a-z0-9\-]{3,40})', "daily.dev/sources"),
-        ("/leaderboard", r'(?:posts|tags|sources)/([a-z0-9\-]{4,45})', "daily.dev/leaderboard"),
+        ("/users", r'@([a-z0-9_\-]{3,35})', "daily.dev/users")/([a-z0-9\-]{4,45})', "daily.dev/leaderboard"),
         ("/explore", r'posts/([a-z0-9\-]{6,60})', "daily.dev/explore"),
     ]
     stamp = datetime.now().strftime("%Y%m%d")
