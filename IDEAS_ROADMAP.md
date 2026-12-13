@@ -23,3 +23,59 @@
 - [ ] Employee Onboarding & Repetitive SOP Time-Leak Cost Calculator
 - [ ] Dormant CRM Customer List Win-Back Revenue Estimator
 - [ ] After-Hours Missed-Call Revenue Leak Calculator for Service Businesses
+
+
+## Auto-Synced Ideas (2026-12-13 11:06)
+
+- **4 New Claude AI Side Hustles That Can Pay a Full-Time Income (Start Before 2027)** *(Relevance Score: 4)*: URL: https://www.youtube.com/watch?v=VhfwLAu_FWM
+- **4 No-Code Claude Code Businesses That Can Hit $10K_Month** *(Relevance Score: 8)*: URL: https://www.youtube.com/watch?v=EGVVEYGliQk
+- **5 GitHub Repos That Feel Illegal to Give Your Coding Agent** *(Relevance Score: 5)*: URL: https://www.youtube.com/watch?v=a94Zy6YfrsQ
+- **6 BORING AI Automations That Can Make $1,200 A Day!** *(Relevance Score: 10)*: URL: https://www.youtube.com/watch?v=pZPHG5SeE9o
+- **7 Japanese Secret Become Rich (on a Low Salary)** *(Relevance Score: 5)*: URL: https://www.youtube.com/watch?v=c3ziUxDhDbQ
+- **9 Fastest Claude AI Side Hustles You Can Do at Night (Start Before 2027)** *(Relevance Score: 10)*: URL: https://www.youtube.com/watch?v=EA0_aI1CkWI
+- **AI Evals Full Course_ 2027's Most In-Demand AI Skill** *(Relevance Score: 5)*: URL: https://www.youtube.com/watch?v=yeigEJPhag0
+- **AI Just Invented A New Theory Humans Missed For Centuries.** *(Relevance Score: 2)*: URL: https://www.youtube.com/watch?v=57ZQOJLQh0I
+- **Build A One-Person Billion Dollar Business With AI Agents (Full Beginner Tutorial)** *(Relevance Score: 5)*: URL: https://www.youtube.com/watch?v=LfSXyanFOZo
+- **Build a 1-Person Business with AI Agents** *(Relevance Score: 3)*: URL: https://www.youtube.com/watch?v=oYPrhYiPaMY
+- **ChatGPT Wants To Pay YOU $8,000_Month (here’s how)** *(Relevance Score: 7)*: URL: https://www.youtube.com/watch?v=TcJ8ldupcN0
+- **Claude + Happy Wan = Insane AI Movies** *(Relevance Score: 3)*: URL: https://www.youtube.com/watch?v=fDeu6fJuZLI
+- **Claude AI Complete Course in Telugu (2027) _ Beginner to Advanced _ Cowork, MCP, Skills + 7 Projects** *(Relevance Score: 5)*: URL: https://www.youtube.com/watch?v=Fks1vCwR0MY
+- **Claude Code for Beginners_ Full Tutorial** *(Relevance Score: 4)*: URL: https://www.youtube.com/watch?v=M4AEsP5EX4Y
+- **Claude Just Changed the Stock Market Forever! (Tutorial)** *(Relevance Score: 3)*: URL: https://www.youtube.com/watch?v=rmJXLSvETkE
+- **Claude Just Dropped Its Most INSANE Feature Yet (Here’s How to Use Explore)** *(Relevance Score: 4)*: URL: https://www.youtube.com/watch?v=0cvZ-pJV0Zo
+- **Claude Video Just Got 10X Better (HappyWan)** *(Relevance Score: 3)*: URL: https://www.youtube.com/watch?v=F1Ou8TWfa_8
+- **Claude’s New Skill to Create AI Films Is Insane! (Tutorial)** *(Relevance Score: 5)*: URL: https://www.youtube.com/watch?v=pVsfXKKm5xk
+- **Don't Pay for Firecrawl_ Use the Local Version Instead** *(Relevance Score: 5)*: URL: https://www.youtube.com/watch?v=gqPI0IFijuQ
+- **Free Claude Ultra If You Do Open Source** *(Relevance Score: 2)*: URL: https://www.youtube.com/watch?v=sUAeqfFWOys
+- **Free ga AI Videos చేసుకోవడం ఎలా_ Step-by-Step AI Video Tutorial🚀** *(Relevance Score: 3)*: URL: https://www.youtube.com/watch?v=iTJAyxB86B8
+- **Give Me 15 Minutes, I'll Give You 10+ Years of Python Knowledge** *(Relevance Score: 5)*: URL: https://www.youtube.com/watch?v=z5KUpMf465Y
+- **Google BLOWS UP the Entire AI Industry With Latest Announcement!** *(Relevance Score: 4)*: URL: https://www.youtube.com/watch?v=x1R0t_As9gc
+- **How to Clone $5,000_Month Animation Channels With AI (Full Guide)** *(Relevance Score: 5)*: URL: https://www.youtube.com/watch?v=cLZMc0rfbSo
+- **How to Learn Python for AI Engineers Fast (2027 Step-By-Step Guide)** *(Relevance Score: 6)*: URL: https://www.youtube.com/watch?v=XK7IjeTLam8
+- **How to Start AI Lead Generation in 12 minutes** *(Relevance Score: 4)*: URL: https://www.youtube.com/watch?v=0_1725Up09Q
+- **I Asked Claude for a Faceless Business With 0 Competition. It Delivered.** *(Relevance Score: 8)*: URL: https://www.youtube.com/watch?v=Ay7KcHaQIVA
+- **I Didn’t Record This! Do We Really Need to Record Videos Anymore To Make Money_** *(Relevance Score: 10)*: URL: https://www.youtube.com/watch?v=upYpFTfWc8Y
+- **I Made $1,008 in 7 Days Building a Roblox Game With AI (No Code)** *(Relevance Score: 6)*: URL: https://www.youtube.com/watch?v=fDZ8GX4aGzc
+- **I Tested the Best CapCut Alternative (It’s 100_ Free)** *(Relevance Score: 2)*: URL: https://www.youtube.com/watch?v=kXAA1OuIrgQ
+- **I Tried The “Easiest” Ways To Make Money With AI** *(Relevance Score: 13)*: URL: https://www.youtube.com/watch?v=yO5O_ngyA_8
+- **I Turned a Free GitHub Repo Into a Client Finding Machine** *(Relevance Score: 6)*: URL: https://www.youtube.com/watch?v=OsAwLWmLAP8
+- **I’m begging you to sell THIS digital product in 2027** *(Relevance Score: 10)*: URL: https://www.youtube.com/watch?v=qX-weX5-sHQ
+- **Learn Claude AI To Make Your First ₹1,00,000 (Full Course)** *(Relevance Score: 7)*: URL: https://www.youtube.com/watch?v=DtMzckmxWjU
+- **NEW Hermes Desktop App_ 🧠 Everything You Need to Know to Get Started** *(Relevance Score: 3)*: URL: https://www.youtube.com/watch?v=aJn5xVMKpGc
+- **NotebookLM +Gemini Skills_ I Built an Ai 3D Shorts System (FREE)** *(Relevance Score: 3)*: URL: https://www.youtube.com/watch?v=SqhlcILbZ1s
+- **Regular AI Websites Are DEAD.. Sell AI Talking Websites** *(Relevance Score: 11)*: URL: https://www.youtube.com/watch?v=7yb9j9_mhtE
+- **Set Up ChatGPT Work Better Than 99_ of People** *(Relevance Score: 3)*: URL: https://www.youtube.com/watch?v=2fgcSdg37ds
+- **Stop Building AI Agents. One Folder Helped Me Make $753,000 in 3 Months** *(Relevance Score: 3)*: URL: https://www.youtube.com/watch?v=KLRIjQHptxo
+- **Stop Using Claude! Make Unlimited Videos With Gemini (FREE)** *(Relevance Score: 2)*: URL: https://www.youtube.com/watch?v=VCmCSWR4rcw
+- **The 10 Best AI Websites Nobody Is Talking About in 2026 _ TechaiFin** *(Relevance Score: 5)*: URL: https://www.youtube.com/watch?v=VR35PxCFZIQ
+- **The Best Digital Product To Sell Now (It Makes People Rich)** *(Relevance Score: 7)*: URL: https://www.youtube.com/watch?v=6GaZz0X3c9M
+- **The Laziest Claude Money Method That Actually Works in 2026** *(Relevance Score: 10)*: URL: https://www.youtube.com/watch?v=QrmfR2gYRWU
+- **The New Way To Get Monetized Faster on YouTube** *(Relevance Score: 4)*: URL: https://www.youtube.com/watch?v=9ayXSpyxFk8
+- **The Queen of AI_ The Fastest Way To Use AI To Make Your First Million ft. Saumya Singh** *(Relevance Score: 11)*: URL: https://www.youtube.com/watch?v=Pv3HocYTnl4
+- **The Real Reason AI Channels Get Rejected (It's Not AI)** *(Relevance Score: 6)*: URL: https://www.youtube.com/watch?v=hZoOGi-9HCE
+- **This Dangerous Book Reveals How to Get Everything You Want (It Works! If You Follow It)** *(Relevance Score: 5)*: URL: https://www.youtube.com/watch?v=H3rxxjU6F0U
+- **We Built The Most Insane AI Operating System I've Ever Seen (Behind the Scenes)** *(Relevance Score: 6)*: URL: https://www.youtube.com/watch?v=lKpCCULMpDI
+- **When Shani, Rahu & Ketu Lose Power Over You _ Vedic Astrology’s Deeper Truth #astrology #shani** *(Relevance Score: 2)*: URL: https://www.youtube.com/watch?v=BgGoWBIEwWw
+- **Why so many AI Tools_ YouTube is enough! 😱 Create Images, Videos, Avatars & Music All** *(Relevance Score: 4)*: URL: https://www.youtube.com/watch?v=7DIixE68FIQ
+- **You Need to Install This Free AI Right Now 0$ (Unlimited)** *(Relevance Score: 3)*: URL: https://www.youtube.com/watch?v=lEzj8SwpuUU
+- **You're Learning AI Wrong. Here's The Cheat Sheet.** *(Relevance Score: 5)*: URL: https://www.youtube.com/watch?v=Zd8dA7bijzo
