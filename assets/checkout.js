@@ -47,7 +47,7 @@
       '</div>';
 
     var box = document.createElement("div");
-    box.style.cssText = "margin-top:26px;padding:22px;border:1px solid #cbd5e1;border-radius:12px;background:#f8fafc;text-align:left;font-family:system-ui,sans-serif;line-height:1.55;";
+    document.documentElement.style.overflowAnchor = "none"; document.body.style.overflowAnchor = "none"; box.style.cssText = "overflow-anchor:none;margin-top:26px;padding:22px;border:1px solid #cbd5e1;border-radius:12px;background:#f8fafc;text-align:left;font-family:system-ui,sans-serif;line-height:1.55;";
     box.innerHTML = cmpHtml +
       '<div style="text-align:center;font-weight:800;font-size:1.12rem;color:#0f172a;margin-bottom:4px;">Optional Pro Toolkit: ' + item.title + '</div>' +
       '<div style="text-align:center;font-size:0.86rem;color:#475569;margin-bottom:14px;">The calculator above is 100% free forever. Only buy this ZIP bundle if you need the ready-to-use files below:</div>' +
@@ -109,5 +109,6 @@
       (document.querySelector(".card") || document.body).appendChild(warn);
     });
 })();
+
 
 
