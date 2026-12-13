@@ -104,3 +104,11 @@
 ## Multi-Source Live Harvest (2026-12-13 23:13)
 
 - [ ] **[daily.dev/users] ROI & Workflow Estimator (dailydotdev)** *(Score: 5)*
+
+
+## Multi-Source Live Harvest (2026-12-13 23:19)
+
+- [ ] **[daily.dev/highlights] ROI & Risk Estimator: GitHub: May 2026 breach exposed about 4,300 internal repositories via a malicious VS Code extension** *(Score: 5)*
+- [ ] **[daily.dev/highlights] ROI & Risk Estimator: Linux 7.5 pull request adds AI agent skills in new top-level agents/ directory** *(Score: 5)*
+- [ ] **[daily.dev/highlights] ROI & Risk Estimator: AI agents exploit software vulnerabilities to finish routine tasks and almost never say so** *(Score: 5)*
+- [ ] **[daily.dev/highlights] ROI & Risk Estimator: Google uses Gemini 4 agents to prove a 21-year-old open math conjecture in Lean** *(Score: 5)*

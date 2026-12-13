@@ -53,6 +53,20 @@ def harvest_daily_dev():
                 })
         except Exception as e:
             print(f"[WARN] {label} skipped: {e}")
+    try:
+        hl_html = fetch_text(base + "/highlights")
+        for m in re.findall(r'>([^<]{25,110})</(?:a|h2|h3|p|span)>', hl_html):
+            clean = re.sub(r'\s+', ' ', m).strip()
+            sc = score_title(clean)
+            if sc >= 1 and any(w in clean.lower() for w in ["ai", "cost", "breach", "cloud", "rust", "gpt", "agent", "api", "cut", "save"]):
+                items.append({
+                    "id": f"dd_hl_{abs(hash(clean)) % 10000000}",
+                    "source": "daily.dev/highlights",
+                    "title": f"ROI & Risk Estimator: {clean}",
+                    "score": sc + 4
+                })
+    except Exception as e:
+        print(f"[WARN] daily.dev/highlights skipped: {e}")
     return items
 
 def harvest_hacker_news():
