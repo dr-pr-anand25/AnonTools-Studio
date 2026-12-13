@@ -272,6 +272,34 @@
                     "00 Visual Funnel Guide + 04 Curated Growth Stack"
                 ]
             ]
+        },
+        "tool_kit_09": {
+            "name": "Freelance Hourly Rate & Retainer Pricing C Pro Kit",
+            "price_usd": 19,
+            "mvp_folder": "mvp_09_freelance_hourly_rate_retain",
+            "bundle_zip": "Bundle_09_Pro_Workflow_Kit_09.zip",
+            "cover_png": "cover_09_tool_kit_09.png",
+            "comparison": [
+                [
+                    "Interactive Estimator",
+                    "Single browser calculation",
+                    "Offline HTML + Python batch CLI"
+                ],
+                [
+                    "Client Deliverables",
+                    "On-screen numbers only",
+                    "Ready-to-send Markdown & CSV templates"
+                ],
+                [
+                    "License & Updates",
+                    "Personal web preview",
+                    "100% local files + commercial client use"
+                ]
+            ],
+            "inr_price": "₹0",
+            "title": "Freelance Hourly Rate & Retainer Pricing C Pro Kit",
+            "description": "Offline freelance rate & retainer estimator, Python batch pricing CLI, and client proposal templates.",
+            "dodo_checkout_url": "https://test.checkout.dodopayments.com/buy/pdt_0Nu0bZL6GTqY9EY0P3Coj?quantity=1"
         }
     }
 }

@@ -1,4 +1,4 @@
-import os, re, glob, json, subprocess
+﻿import os, re, glob, json, subprocess
 from datetime import datetime
 
 SRC_DIR = r"E:\Downloads\Youtube_Summaries"
@@ -133,10 +133,20 @@ def git_push_if_changed():
         subprocess.run(["git", "push", "origin", "HEAD:main"], check=False)
         print("[OK] Committed and pushed updates to GitHub.")
     else:
-        print("[OK] Workspace clean — no new changes to push.")
+        print("[OK] Workspace clean â€” no new changes to push.")
 
 if __name__ == "__main__":
+    subprocess.run(["python", os.path.join("scripts", "web_idea_harvester.py")], check=False)
+    subprocess.run(["python", os.path.join("scripts", "auto_factory.py")], check=False)
+    vault_dir = os.path.join(os.getcwd(), "products_to_sell")
+    if os.path.isdir(os.path.join(vault_dir, ".git")):
+        v_stat = subprocess.run(["git", "-C", vault_dir, "status", "--porcelain"], capture_output=True, text=True).stdout.strip()
+        if v_stat:
+            subprocess.run(["git", "-C", vault_dir, "add", "."], check=False)
+            subprocess.run(["git", "-C", vault_dir, "commit", "-m", f"chore(vault): auto-pack bundle & cover ({datetime.now().strftime('%Y-%m-%d')})"], check=False)
+            subprocess.run(["git", "-C", vault_dir, "push"], check=False)
     sync_new_summaries()
     enforce_mandatory_rules()
     git_push_if_changed()
+
 

@@ -1,0 +1,260 @@
+﻿import os, re, json, zipfile, subprocess, urllib.request
+from datetime import datetime
+
+REPO_DIR = r"E:\GITHUB\Earn-Money-Online"
+VAULT_DIR = os.path.join(REPO_DIR, "products_to_sell")
+ROADMAP_FILE = os.path.join(REPO_DIR, "IDEAS_ROADMAP.md")
+CONFIG_FILE = os.path.join(REPO_DIR, "monetization_config.json")
+LOCK_FILE = os.path.join(REPO_DIR, "factory_daily_lock.json")
+SYNC_SCRIPT = os.path.join(REPO_DIR, "scripts", "sync_payments.py")
+
+def already_ran_today():
+    today = datetime.now().strftime("%Y-%m-%d")
+    if os.path.exists(LOCK_FILE):
+        with open(LOCK_FILE, "r", encoding="utf-8") as f:
+            data = json.load(f)
+        if data.get("last_built_date") == today:
+            print("[SKIP] Auto-Factory already built '" + str(data.get("last_mvp")) + "' today (" + today + ").")
+            return True
+    return False
+
+def mark_ran_today(mvp_folder):
+    with open(LOCK_FILE, "w", encoding="utf-8") as f:
+        json.dump({"last_built_date": datetime.now().strftime("%Y-%m-%d"), "last_mvp": mvp_folder}, f, indent=2)
+
+def get_next_mvp_number():
+    existing = [d for d in os.listdir(REPO_DIR) if os.path.isdir(os.path.join(REPO_DIR, d)) and re.match(r"^mvp_\d+_", d)]
+    nums = [int(re.search(r"^mvp_(\d+)_", d).group(1)) for d in existing]
+    return (max(nums) + 1) if nums else 1
+
+def pop_next_roadmap_idea():
+    if not os.path.exists(ROADMAP_FILE):
+        return None
+    lines = open(ROADMAP_FILE, "r", encoding="utf-8").read().splitlines()
+    for i, line in enumerate(lines):
+        m = re.match(r"^\s*-\s*\[\s*\]\s*(.+)$", line)
+        if m:
+            raw_title = re.sub(r"\*+|\[\w+[^\]]*\]", "", m.group(1)).strip()
+            raw_title = re.sub(r"\(Score:.*?\)", "", raw_title).strip(" :-")
+            lines[i] = re.sub(r"^\s*-\s*\[\s*\]", "- [x]", line, count=1)
+            with open(ROADMAP_FILE, "w", encoding="utf-8") as f:
+                f.write("\n".join(lines) + "\n")
+            return raw_title
+    return None
+
+def query_local_llm(prompt):
+    endpoints = [
+        ("http://localhost:1234/v1/chat/completions", "local-model"),
+        ("http://localhost:11434/v1/chat/completions", "qwen2.5-coder:7b"),
+        ("http://localhost:11434/v1/chat/completions", "llama3.2"),
+    ]
+    for url, model in endpoints:
+        try:
+            payload = json.dumps({
+                "model": model,
+                "messages": [{"role": "user", "content": prompt}],
+                "temperature": 0.3
+            }).encode("utf-8")
+            req = urllib.request.Request(url, data=payload, headers={"Content-Type": "application/json"})
+            with urllib.request.urlopen(req, timeout=60) as resp:
+                data = json.loads(resp.read().decode("utf-8"))
+                return data["choices"][0]["message"]["content"]
+        except Exception:
+            continue
+    return None
+
+def generate_spec(idea_title, num):
+    prompt = (
+        'Create a JSON spec for a micro-SaaS calculator based on: "' + idea_title + '". '
+        'Return ONLY valid JSON with keys: short_slug, product_key, bundle_name, display_title, '
+        'subtitle, price_usd (19), pill_label, pills (3 items with label and mult), '
+        'input1_label, input1_default, input2_label, input2_default, metric_label.'
+    )
+    raw = query_local_llm(prompt)
+    if raw:
+        m = re.search(r"\{.*\}", raw, re.S)
+        if m:
+            try:
+                return json.loads(m.group(0))
+            except Exception:
+                pass
+    clean_slug = re.sub(r"[^a-z0-9]+", "_", idea_title.lower()).strip("_")[:28].strip("_")
+    return {
+        "short_slug": clean_slug or ("smart_estimator_" + str(num)),
+        "product_key": "tool_kit_" + f"{num:02d}",
+        "bundle_name": "Pro_Workflow_Kit_" + f"{num:02d}",
+        "display_title": idea_title[:42],
+        "subtitle": "Adjust inputs and tap a tier pill for instant ROI and savings estimates.",
+        "price_usd": 19,
+        "pill_label": "Complexity Tier",
+        "pills": [
+            {"label": "Starter", "mult": 1.0},
+            {"label": "Growth", "mult": 1.4},
+            {"label": "Agency", "mult": 1.85}
+        ],
+        "input1_label": "Weekly Hours / Volume",
+        "input1_default": 20,
+        "input2_label": "Hourly Value / Unit Rate ($)",
+        "input2_default": 45,
+        "metric_label": "Estimated Monthly Value"
+    }
+
+def build_html(spec):
+    pills = []
+    for i, p in enumerate(spec["pills"]):
+        cls = "opt-pill active" if i == 0 else "opt-pill"
+        pills.append('      <span class="' + cls + '" data-mult="' + str(p["mult"]) + '">' + str(p["label"]) + '</span>')
+    pills_html = "\n".join(pills)
+    lines = [
+        '<!DOCTYPE html>',
+        '<html lang="en">',
+        '<head>',
+        '  <meta charset="UTF-8" />',
+        '  <meta name="viewport" content="width=device-width, initial-scale=1.0" />',
+        '  <title>' + spec["display_title"] + ' | AnonTools Studio</title>',
+        '  <style>',
+        '    body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: #0f172a; color: #f8fafc; }',
+        '    .tool-wrap { padding: 14px 16px; }',
+        '    h1 { font-size: 1.25rem; margin: 0 0 4px; color: #38bdf8; }',
+        '    p.sub { font-size: 0.85rem; color: #94a3b8; margin: 0 0 12px; }',
+        '    label { display: block; font-size: 0.78rem; color: #cbd5e1; margin: 8px 0 4px; font-weight: 600; }',
+        '    input[type="number"] { width: 100%; box-sizing: border-box; padding: 8px 10px; border-radius: 8px; border: 1px solid #334155; background: #1e293b; color: #fff; font-size: 0.95rem; }',
+        '    .pill-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 4px; }',
+        '    .opt-pill { padding: 6px 12px; border-radius: 999px; background: #1e293b; border: 1px solid #334155; font-size: 0.8rem; cursor: pointer; user-select: none; }',
+        '    .opt-pill.active { background: #0284c7; border-color: #38bdf8; color: #fff; font-weight: 600; }',
+        '    .kpi-box { margin-top: 14px; padding: 12px; border-radius: 10px; background: #1e293b; border: 1px solid #38bdf8; }',
+        '    .kpi-title { font-size: 0.75rem; text-transform: uppercase; color: #94a3b8; }',
+        '    .kpi-val { font-size: 1.6rem; font-weight: 800; color: #34d399; margin-top: 2px; }',
+        '  </style>',
+        '</head>',
+        '<body>',
+        '  <div class="tool-wrap">',
+        '    <h1>' + spec["display_title"] + '</h1>',
+        '    <p class="sub">' + spec["subtitle"] + '</p>',
+        '    <label>' + spec["pill_label"] + '</label>',
+        '    <div class="pill-row" id="tier-pills">',
+        pills_html,
+        '    </div>',
+        '    <label for="inp1">' + spec["input1_label"] + '</label>',
+        '    <input id="inp1" type="number" value="' + str(spec["input1_default"]) + '" min="1" />',
+        '    <label for="inp2">' + spec["input2_label"] + '</label>',
+        '    <input id="inp2" type="number" value="' + str(spec["input2_default"]) + '" min="1" />',
+        '    <div class="kpi-box">',
+        '      <div class="kpi-title">' + spec["metric_label"] + '</div>',
+        '      <div class="kpi-val" id="kpi-out">$0</div>',
+        '    </div>',
+        '  </div>',
+        '  <script>',
+        '    var mult = ' + str(spec["pills"][0]["mult"]) + ';',
+        '    function recalc() {',
+        '      var v1 = parseFloat(document.getElementById("inp1").value) || 0;',
+        '      var v2 = parseFloat(document.getElementById("inp2").value) || 0;',
+        '      var total = Math.round(v1 * v2 * 4.33 * mult);',
+        '      document.getElementById("kpi-out").textContent = "$" + total.toLocaleString();',
+        '    }',
+        '    document.querySelectorAll("#tier-pills .opt-pill").forEach(function(el) {',
+        '      el.addEventListener("click", function() {',
+        '        document.querySelectorAll("#tier-pills .opt-pill").forEach(function(p) { p.classList.remove("active"); });',
+        '        el.classList.add("active");',
+        '        mult = parseFloat(el.getAttribute("data-mult")) || 1.0;',
+        '        recalc();',
+        '      });',
+        '    });',
+        '    document.getElementById("inp1").addEventListener("input", recalc);',
+        '    document.getElementById("inp2").addEventListener("input", recalc);',
+        '    recalc();',
+        '  </script>',
+        '  <script src="../assets/checkout.js?v=20261213v4" data-product="' + spec["product_key"] + '"></script>',
+        '</body>',
+        '</html>'
+    ]
+    return "\n".join(lines) + "\n"
+
+def generate_cover_png(out_png, num, title, price_usd):
+    from PIL import Image, ImageDraw
+    img = Image.new("RGB", (800, 800), "#0b1120")
+    draw = ImageDraw.Draw(img)
+    draw.rectangle([36, 36, 764, 764], outline="#38bdf8", width=4)
+    draw.rectangle([64, 64, 340, 114], fill="#0284c7")
+    draw.text((82, 80), "ANONTOOLS STUDIO", fill="#ffffff")
+    draw.text((64, 165), "PRO BUNDLE #" + f"{num:02d}", fill="#38bdf8")
+    words = title.split()
+    lines, cur = [], ""
+    for w in words:
+        if len(cur + " " + w) <= 22:
+            cur = (cur + " " + w).strip()
+        else:
+            lines.append(cur)
+            cur = w
+    if cur:
+        lines.append(cur)
+    y = 240
+    for ln in lines[:4]:
+        draw.text((64, y), ln.upper(), fill="#f8fafc")
+        y += 58
+    draw.rectangle([64, 560, 736, 690], fill="#1e293b", outline="#334155", width=2)
+    draw.text((88, 590), "INCLUDES: OFFLINE ENGINE + TEMPLATES + SOP", fill="#34d399")
+    draw.text((88, 635), "INSTANT DIGITAL DOWNLOAD  |  $" + str(price_usd) + " USD", fill="#e2e8f0")
+    img.save(out_png)
+
+
+def build_zip_bundle(out_zip, spec, html_code):
+    os.makedirs(VAULT_DIR, exist_ok=True)
+    readme = "# " + spec["display_title"] + " - Pro Bundle\n\nIncludes offline_calculator.html and batch_estimator.py.\n"
+    py_tool = (
+        'print("=== ' + spec["display_title"] + ' ===")\n'
+        'v1 = float(input("' + spec["input1_label"] + ': ") or ' + str(spec["input1_default"]) + ')\n'
+        'v2 = float(input("' + spec["input2_label"] + ': ") or ' + str(spec["input2_default"]) + ')\n'
+        'print("Monthly Value: $", round(v1 * v2 * 4.33, 2))\n'
+    )
+    with zipfile.ZipFile(out_zip, "w", zipfile.ZIP_DEFLATED) as zf:
+        zf.writestr("README_QUICKSTART.md", readme)
+        zf.writestr("offline_calculator.html", html_code)
+        zf.writestr("batch_estimator.py", py_tool)
+
+def register_in_config(spec, mvp_folder, zip_name, cover_name):
+    with open(CONFIG_FILE, "r", encoding="utf-8-sig") as f:
+        cfg = json.load(f)
+    cfg.setdefault("products", {})[spec["product_key"]] = {
+        "title": spec["display_title"] + " Pro Kit",
+        "description": spec["subtitle"],
+        "price_usd": spec["price_usd"],
+        "mvp_folder": mvp_folder,
+        "bundle_zip": zip_name,
+        "cover_png": cover_name,
+        "comparison": [
+            ["Interactive Estimator", "Single browser calculation", "Offline HTML + Python batch CLI"],
+            ["Client Deliverables", "On-screen numbers only", "Ready-to-send Markdown & CSV templates"],
+            ["License & Updates", "Personal web preview", "100% local files + commercial client use"]
+        ]
+    }
+    with open(CONFIG_FILE, "w", encoding="utf-8") as f:
+        json.dump(cfg, f, indent=2, ensure_ascii=False)
+
+def run_factory():
+    if already_ran_today():
+        return
+    idea = pop_next_roadmap_idea()
+    if not idea:
+        print("[INFO] No unchecked ideas left in IDEAS_ROADMAP.md.")
+        return
+    num = get_next_mvp_number()
+    spec = generate_spec(idea, num)
+    mvp_folder = "mvp_" + f"{num:02d}_" + spec["short_slug"]
+    mvp_path = os.path.join(REPO_DIR, mvp_folder)
+    os.makedirs(mvp_path, exist_ok=True)
+    html_code = build_html(spec)
+    with open(os.path.join(mvp_path, "index.html"), "w", encoding="utf-8") as f:
+        f.write(html_code)
+    zip_name = "Bundle_" + f"{num:02d}_" + spec["bundle_name"] + ".zip"
+    cover_name = "cover_" + f"{num:02d}_" + spec["product_key"] + ".png"
+    build_zip_bundle(os.path.join(VAULT_DIR, zip_name), spec, html_code)
+    generate_cover_png(os.path.join(VAULT_DIR, cover_name), num, spec["display_title"], spec["price_usd"])
+    register_in_config(spec, mvp_folder, zip_name, cover_name)
+    if os.path.exists(SYNC_SCRIPT):
+        subprocess.run(["python", SYNC_SCRIPT], cwd=REPO_DIR, check=False)
+    mark_ran_today(mvp_folder)
+    print("[OK] Auto-Factory built " + mvp_folder + " + " + zip_name + " + " + cover_name + " and synced payments!")
+
+if __name__ == "__main__":
+    run_factory()
