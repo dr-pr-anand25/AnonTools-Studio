@@ -1,3 +1,3 @@
-﻿User-agent: *
+User-agent: *
 Allow: /
-Sitemap: https://dr-pr-anand25.github.io/Earn-Money-Online/sitemap.xml
+Sitemap: https://github.io/sitemap.xml
