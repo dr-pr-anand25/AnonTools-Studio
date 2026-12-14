@@ -6,3 +6,8 @@ products_to_sell/_Customer_Preview/
 products_to_sell/_My_Live_Storefront_Catalog.html
 
 .env.payments
+
+products_to_sell/
+__pycache__/
+*.pyc
+
