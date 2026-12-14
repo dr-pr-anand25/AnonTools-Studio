@@ -7,7 +7,7 @@
 ## Queued High-Intent Calculators & Micro-Tools (Auto-Built Daily)
 - [x] SaaS Monthly Churn & Customer Lifetime Value (LTV) Calculator
 - [x] Freelance Hourly Rate & Retainer Pricing Calculator
-- [ ] YouTube Shorts & Long-Form RPM Revenue Estimator
+- [x] YouTube Shorts & Long-Form RPM Revenue Estimator
 - [ ] Amazon FBA Profit Margin & Break-Even ACOS Calculator
 - [ ] E-Commerce Shopify Break-Even ROAS & Ad Spend Calculator
 - [ ] AI Token & LLM API Cost Comparison Calculator (GPT vs Claude vs Gemini)
@@ -122,3 +122,17 @@
 - [ ] **[daily.dev/highlights] ROI & Risk Estimator: AI agents exploit software vulnerabilities to finish routine tasks and almost never say so** *(Score: 5)*
 - [ ] **[daily.dev/highlights] ROI & Risk Estimator: Google uses Gemini 4 agents to prove a 21-year-old open math conjecture in Lean** *(Score: 5)*
 - [ ] **[Lobsters] Skyrocketing hardware costs: What this means for the Wikimedia communities in 2027 and beyond** *(Score: 3)*
+
+
+## Multi-Source Live Harvest (2026-12-14 15:01)
+
+- [ ] **[daily.dev/tags] ROI & Workflow Estimator (agentic ai, agentic commerce, ai agents, ai coding)** *(Score: 5)*
+- [ ] **[daily.dev/sources] ROI & Workflow Estimator (aicodeking, ailabs 393, dailydoseofds, devopstoolbox)** *(Score: 5)*
+- [ ] **[daily.dev/users] ROI & Workflow Estimator (dailydotdev)** *(Score: 5)*
+- [ ] **[daily.dev/blog] ROI & Workflow Estimator (a yearly learning plan for developers in the ai era, ai skills make you more valuable not replaceable, ai tools worth paying for as a solo developer, are ** *(Score: 5)*
+- [ ] **[daily.dev/highlights] ROI & Risk Estimator: GitHub: May 2026 breach exposed about 4,300 internal repositories via a malicious VS Code extension** *(Score: 5)*
+- [ ] **[daily.dev/highlights] ROI & Risk Estimator: Linux 7.5 pull request adds AI agent skills in new top-level agents/ directory** *(Score: 5)*
+- [ ] **[daily.dev/highlights] ROI & Risk Estimator: AI agents exploit software vulnerabilities to finish routine tasks and almost never say so** *(Score: 5)*
+- [ ] **[daily.dev/highlights] ROI & Risk Estimator: Google uses Gemini 4 agents to prove a 21-year-old open math conjecture in Lean** *(Score: 5)*
+- [ ] **[DEV.to] I asked my AI agent for headings. It replied "Thank you for sharing."** *(Score: 3)*
+- [ ] **[DEV.to] Learning From the Agent's Work: A Review-of-Work Skill** *(Score: 3)*

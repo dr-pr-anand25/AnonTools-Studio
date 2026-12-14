@@ -1,309 +1,341 @@
 {
-  "studio_name": "AnonTools Studio",
-  "products": {
-    "fitness": {
-      "title": "90-Day Home Gym Blueprint & Macro Guide",
-      "usd_price": "$9",
-      "inr_price": "₹833",
-      "dodo_checkout_url": "https://test.checkout.dodopayments.com/buy/pdt_0Ntv5afCicHdQBkKs7SwK?quantity=1",
-      "razorpay_checkout_url": "https://rzp.io/rzp/w7B0nlj",
-      "zip": "00 Visual Room-Clearance HTML Guide (SVG diagrams), 01 90-Day Training Manual, 02 12-Week Workout Log (CSV/Excel), 03 Budget Planner (CSV/Excel), and 04 Curated Free Fitness Websites.",
-      "altGood": "Visual SVG clearance diagrams, pre-built Excel/CSV workout trackers, and 3 budget shopping tiers.",
-      "who": "People setting up a home workout space who want to avoid wasting $500+ on racks or barbells that do not fit their room.",
-      "altBad": "Hours of scattered fitness videos, sponsor fluff, and guessing room measurements.",
-      "problem": "Buying gym equipment before checking barbell plate-loading width or pull-up ceiling clearance often leads to unusable gear and costly returns.",
-      "comparison": [
-        [
-          "Room Check",
-          "Single room clearance check",
-          "Visual Room-Clearance HTML Guide with SVG diagrams"
-        ],
-        [
-          "Workout Plan",
-          "No workout routine included",
-          "01 90-Day Training Manual + 12-Week Workout Log (CSV/Excel)"
-        ],
-        [
-          "Equipment Budget",
-          "No cost breakdown",
-          "03 Budget Planner (CSV/Excel) + 3 equipment shopping tiers"
-        ],
-        [
-          "Resource List",
-          "Single calculator page",
-          "04 Curated Free Fitness Websites + offline ownership"
-        ]
-      ]
-    },
-    "business_ai": {
-      "title": "AI Agency & SaaS Proposal + Pricing Toolkit",
-      "usd_price": "$19",
-      "inr_price": "₹1,758",
-      "dodo_checkout_url": "https://test.checkout.dodopayments.com/buy/pdt_0NtvJYgKdKKdLnwDuvnD3?quantity=1",
-      "razorpay_checkout_url": "https://rzp.io/rzp/wgyzvIw",
-      "zip": "00 Visual Client-Closing HTML Guide, 01 15-Minute Discovery Script & Sales Playbook, 02 Copy-Paste Client Proposal Template, 03 Agency Pricing Calculator (CSV/Excel), and 04 Curated AI Agency Tools.",
-      "altGood": "Fill-in-the-blank SOW client proposals, 15-minute discovery scripts, and 80%+ margin pricing tables.",
-      "who": "Freelancers, developers, and AI builders who want to sell AI automation services to businesses without guessing how to price or pitch.",
-      "altBad": "Watching generic agency tutorials and starting every client pitch from a blank document.",
-      "problem": "Builders know how to create AI workflows, but lose deals when clients ask for a formal proposal, ROI justification, or retainer pricing.",
-      "comparison": [
-        [
-          "Quote Output",
-          "Screen ROI & price estimate only",
-          "02 Copy-Paste Client Proposal Template + 03 Pricing Calculator (CSV/Excel)"
-        ],
-        [
-          "Sales Process",
-          "No discovery questions",
-          "01 15-Minute Discovery Script & Client-Closing Sales Playbook"
-        ],
-        [
-          "Visual Pitch",
-          "Plain numbers on screen",
-          "00 Visual Client-Closing HTML Guide ready for Zoom screen-share"
-        ],
-        [
-          "Tool Stack",
-          "Manual vendor research",
-          "04 Curated AI Agency Tools + commercial client-use rights"
-        ]
-      ]
-    },
-    "open_source_playbook": {
-      "title": "Zero-Subscription Open-Source AI Automation Playbook",
-      "usd_price": "$15",
-      "inr_price": "₹1,388",
-      "dodo_checkout_url": "https://test.checkout.dodopayments.com/buy/pdt_0NtvK2T5mz65eTlakL69P?quantity=1",
-      "razorpay_checkout_url": "https://rzp.io/rzp/WD27rHDw",
-      "zip": "00 Visual Self-Hosted Architecture HTML Guide, 01 VPS Security & Deployment Manual, 02 7-Tool SaaS vs. Open-Source Savings Matrix (CSV/Excel), 03 Docker Compose Starter File, and 04 Official Open-Source Directory.",
-      "altGood": "Complete 7-tool replacement matrix, VPS security hardening checklist, and ready-to-run Docker stack.",
-      "who": "SaaS founders, agency owners, and operators looking to reduce recurring SaaS churn & per-seat subscription costs ($1,500+/month).",
-      "altBad": "paying $1,500+/month in recurring SaaS seat fees or piecing together outdated server tutorials.",
-      "problem": "Knowing your SaaS churn and recurring tool burn is only step one—migrating off expensive per-seat SaaS subscriptions requires battle-tested Docker & VPS blueprints.",
-      "comparison": [
-        [
-          "Retention & Cost Math",
-          "Single SaaS churn & lifetime check",
-          "02 7-Tool SaaS vs. Open-Source Savings Matrix (CSV/Excel)"
-        ],
-        [
-          "Self-Hosted Stack",
-          "No deployment files included",
-          "03 Ready-to-run Docker Compose Starter File"
-        ],
-        [
-          "Infrastructure Guide",
-          "High-level calculation only",
-          "00 Visual Architecture HTML Guide + 01 VPS Security Manual"
-        ],
-        [
-          "Curated Websites",
-          "Manual GitHub & web searching",
-          "04 Curated Open-Source Websites Directory + zero seat fees"
-        ]
-      ]
-    },
-    "yt_archiver": {
-      "title": "YT Markdown Archiver Pro (Chrome Extension)",
-      "usd_price": "$19",
-      "inr_price": "₹1,758",
-      "dodo_checkout_url": "https://test.checkout.dodopayments.com/buy/pdt_0NtzVmZQNdqjrkLpatAuV?quantity=1",
-      "razorpay_checkout_url": "https://rzp.io/rzp/KlQhoKLH",
-      "zip": "00 Illustrated Chrome Install & Custom Folder User Manual (HTML), yt-markdown-archiver-pro/ Chrome Extension (auto-saves .md + timestamped transcripts, blocks duplicates, custom save folder), and Single-User License.",
-      "altGood": "One-time payment, 100% local privacy, automatic duplicate blocking, and custom folder saving.",
-      "who": "Researchers, PhD scholars, students, and content creators who archive YouTube tutorials and lectures into Obsidian, Notion, or local folders.",
-      "altBad": "Paying $20/mo for cloud summarizers or manually copy-pasting transcripts and timestamps.",
-      "problem": "Cloud AI summarizers charge $20/month, track your browsing history, and still force you to manually copy-paste notes or clean up duplicate downloads.",
-      "comparison": [
-        [
-          "Transcript Save",
-          "Manual single-video copy/paste",
-          "One-click Chrome Extension auto-saving .md + timestamped transcripts"
-        ],
-        [
-          "File Organization",
-          "Browser clipboard only",
-          "Custom save folder routing + automatic duplicate video blocking"
-        ],
-        [
-          "Setup Guide",
-          "No installation walkthrough",
-          "00 Illustrated Chrome Install & Custom Folder User Manual (HTML)"
-        ],
-        [
-          "Workflow Speed",
-          "3–5 minutes per video manually",
-          "Instant 1-click archiving for Obsidian, Notion & local KBs"
-        ]
-      ]
-    },
-    "syllabus_factory": {
-      "title": "Syllabus-to-Tutor & Quiz Website Factory",
-      "usd_price": "$39",
-      "inr_price": "₹3,609",
-      "dodo_checkout_url": "https://test.checkout.dodopayments.com/buy/pdt_0NtzVmgMzO3oDE0P68wXP?quantity=1",
-      "razorpay_checkout_url": "https://rzp.io/rzp/3Tq9XN0",
-      "zip": "00 Illustrated Architecture & Setup User Manual (HTML), Syllabus-Tutor-Quiz-Factory/ Python Engine (app.py, factory_app.py, generator_engine.py, tutor_core.py), and Single-Educator License.",
-      "altGood": "Automated syllabus-to-portal generator with line-by-line code walkthroughs and self-test quizzes.",
-      "who": "University professors, coding bootcamp instructors, EdTech creators, and self-paced engineering students.",
-      "altBad": "20+ hours of manually typing lecture notes, annotating code line-by-line, and writing MCQs.",
-      "problem": "Formatting unit-wise tutorials, line-by-line code explanations, and self-test quizzes from a syllabus normally takes 20+ hours of manual prep per course.",
-      "comparison": [
-        [
-          "Quiz & Tutor Output",
-          "Single sample preview in browser",
-          "Full Python Engine (app.py, factory_app.py, generator_engine.py, tutor_core.py)"
-        ],
-        [
-          "Course Scale",
-          "One topic snippet at a time",
-          "Generates complete multi-chapter AI Tutor & Quiz websites from any syllabus"
-        ],
-        [
-          "Documentation",
-          "Basic web form instructions",
-          "00 Illustrated Architecture & Setup User Manual (HTML)"
-        ],
-        [
-          "Licensing",
-          "Personal web trial",
-          "Single-Educator License for unlimited course & department generation"
-        ]
-      ]
-    },
-    "parent_notifier": {
-      "title": "Multi-Language Automated Parent Absentee Notifier (Desktop + ADB)",
-      "usd_price": "$79",
-      "inr_price": "₹7,311",
-      "dodo_checkout_url": "https://test.checkout.dodopayments.com/buy/pdt_0NtzVmp5ACJI13zqpo8ab?quantity=1",
-      "razorpay_checkout_url": "https://rzp.io/rzp/rB7l2tCB",
-      "zip": "00 Illustrated ADB & Multi-Language Setup Manual (HTML), ParentAbsentNotifier/ Desktop App + Bundled Android platform-tools (adb.exe), language_voices.json (Telugu, Hindi, Tamil, Kannada, English & 40+ neural voices), Sample Excel Roster, and Single-Institution License.",
-      "altGood": "1-click Excel roll-number dialing via your own Android phone, automatic Excel audit logs, and zero monthly fees.",
-      "who": "School principals, college department coordinators, coaching institute admins, and attendance officers.",
-      "altBad": "Paying $100+/month for cloud IVR/SMS gateways or manually dialing parents one by one from paper lists.",
-      "problem": "Manually dialing 30-80 absent students' parents daily wastes hours of staff time, while cloud IVR/SMS gateways charge $100+/month.",
-      "comparison": [
-        [
-          "Call & SMS Dispatch",
-          "Browser cost estimation only",
-          "Full Desktop App + Bundled Android ADB for real calls & SMS"
-        ],
-        [
-          "Language Support",
-          "English calculator preview",
-          "Any Language via 40+ Neural TTS Voices (Hindi, Telugu, Tamil, English & more)"
-        ],
-        [
-          "Student Roster",
-          "Manual single-number input",
-          "Batch absentee processing via Sample Excel Roster (.xlsx/.csv)"
-        ],
-        [
-          "Operating Cost",
-          "Online savings calculator",
-          "Zero per-call/SMS cloud IVR fees (uses your Android SIM) + Institutional License"
-        ]
-      ]
-    },
-    "daily_briefing": {
-      "title": "Multi-Niche AI Executive Daily Briefing Engine (Python + RSS)",
-      "usd_price": "$29",
-      "inr_price": "₹2,684",
-      "dodo_checkout_url": "https://test.checkout.dodopayments.com/buy/pdt_0NtzVmwA60ZC2SJGckjR0?quantity=1",
-      "razorpay_checkout_url": "https://rzp.io/rzp/Eb2hut0g",
-      "who": "Founders, researchers, analysts, and operators who want automated morning Markdown briefings from any industry or website URL.",
-      "problem": "The free tool above only gives you headline links—you still have to click and read 12+ articles manually every morning.",
-      "zip": "00 Visual User Manual (HTML), briefing_engine.py (Python Engine), feeds_catalog.json, run_briefing.bat (1-Click Launcher), prompt_templates.md (CEO/Finance/AI Prompts), source_presets.csv, and Commercial License.",
-      "altBad": "Clicking 15 links every morning to read articles yourself or paying /mo for AI news apps.",
-      "altGood": "7-file automated briefing suite: Python engine, 1-click launcher, multi-vertical RSS presets, and executive LLM prompts.",
-      "comparison": [
-        [
-          "Article Output",
-          "Headlines & links only (manual reading)",
-          "Full-article scraper + 2-bullet AI summaries"
-        ],
-        [
-          "Schedule",
-          "Manual (open browser & click)",
-          "100% Autopilot at 7:00 AM daily"
-        ],
-        [
-          "Gmail & Email",
-          "Manual copy-paste text box",
-          "Live multi-Gmail / IMAP inbox sync"
-        ],
-        [
-          "Delivery",
-          "Temporary browser view",
-          "Auto-saved dated Markdown archive"
-        ]
-      ]
-    },
-    "niche_engine": {
-      "title": "Viral Content & Micro-SaaS Idea Engine Kit",
-      "usd_price": "$19",
-      "inr_price": "₹1,758",
-      "dodo_checkout_url": "https://test.checkout.dodopayments.com/buy/pdt_0Ntzv7P2qyaXDA7ANR5JA?quantity=1",
-      "razorpay_checkout_url": "https://rzp.io/rzp/OPioEkKB",
-      "zip": "00 Visual Content-to-Micro-SaaS Funnel Guide (HTML), 01 50 Viral Shorts Hooks & Tutorial Scripts, 02 30-Day Content Calendar Matrix (CSV), 03 Micro-Tool Landing Template (HTML), and 04 Curated Creator Growth Resources.",
-      "altGood": "50 copy-paste Shorts hooks, 30-day content calendar CSV, and ready-to-deploy calculator HTML starter.",
-      "who": "Creators, solo founders, and developers turning niche YouTube Shorts and tutorials into paid digital toolkits.",
-      "altBad": "Staring at a blank screen for video hooks or spending weeks coding landing pages from scratch.",
-      "problem": "Generating ideas is step one—turning views into buyers requires proven 3-second hooks, tutorial structures, and instant checkout templates.",
-      "comparison": [
-        [
-          "Idea Output",
-          "3 live ideas per niche on screen",
-          "01 50 Viral Shorts Hooks & 8-Min Tutorial Blueprints"
-        ],
-        [
-          "Publishing Plan",
-          "No posting schedule",
-          "02 30-Day Content-to-Checkout Calendar Matrix (CSV)"
-        ],
-        [
-          "Tool Builder",
-          "Preview concepts only",
-          "03 Ready-to-Deploy Micro-Tool Landing Template (HTML)"
-        ],
-        [
-          "Funnel Playbook",
-          "Single screen generator",
-          "00 Visual Funnel Guide + 04 Curated Growth Stack"
-        ]
-      ]
-    },
-    "tool_kit_09": {
-      "title": "Freelance Hourly Rate & Retainer Pricing Pro Kit",
-      "usd_price": "$19",
-      "mvp_folder": "mvp_09_freelance_hourly_rate_retain",
-      "bundle_zip": "Bundle_09_Pro_Workflow_Kit_09.zip",
-      "cover_png": "cover_09_tool_kit_09.png",
-      "zip": "README Quickstart Guide, Offline Rate & Retainer Calculator (HTML), Python Batch Pricing CLI, and Client Proposal Templates.",
-      "who": "Freelancers, consultants, and solo agency owners pricing hourly projects and monthly retainers.",
-      "problem": "Guessing hourly rates or underpricing monthly retainers leaves thousands of dollars on the table every year.",
-      "altGood": "Data-backed hourly & retainer pricing calculator, offline batch CLI, and ready-to-send client proposal sheets.",
-      "altBad": "Undercharging clients on gut feeling or spending hours building custom quote spreadsheets from scratch.",
-      "comparison": [
-        [
-          "Interactive Estimator",
-          "Single browser calculation",
-          "Offline HTML + Python batch CLI"
-        ],
-        [
-          "Client Deliverables",
-          "On-screen numbers only",
-          "Ready-to-send Markdown & CSV templates"
-        ],
-        [
-          "License & Updates",
-          "Personal web preview",
-          "100% local files + commercial client use"
-        ]
-      ],
-      "inr_price": "₹1,758",
-      "razorpay_checkout_url": "https://rzp.io/rzp/BCn5Iqx",
-      "dodo_checkout_url": "https://test.checkout.dodopayments.com/buy/pdt_0Nu0c3oKywbNSScijEWxy?quantity=1"
+    "studio_name": "AnonTools Studio",
+    "products": {
+        "fitness": {
+            "title": "90-Day Home Gym Blueprint & Macro Guide",
+            "usd_price": "$9",
+            "inr_price": "₹833",
+            "dodo_checkout_url": "https://test.checkout.dodopayments.com/buy/pdt_0Ntv5afCicHdQBkKs7SwK?quantity=1",
+            "razorpay_checkout_url": "https://rzp.io/rzp/w7B0nlj",
+            "zip": "00 Visual Room-Clearance HTML Guide (SVG diagrams), 01 90-Day Training Manual, 02 12-Week Workout Log (CSV/Excel), 03 Budget Planner (CSV/Excel), and 04 Curated Free Fitness Websites.",
+            "altGood": "Visual SVG clearance diagrams, pre-built Excel/CSV workout trackers, and 3 budget shopping tiers.",
+            "who": "People setting up a home workout space who want to avoid wasting $500+ on racks or barbells that do not fit their room.",
+            "altBad": "Hours of scattered fitness videos, sponsor fluff, and guessing room measurements.",
+            "problem": "Buying gym equipment before checking barbell plate-loading width or pull-up ceiling clearance often leads to unusable gear and costly returns.",
+            "comparison": [
+                [
+                    "Room Check",
+                    "Single room clearance check",
+                    "Visual Room-Clearance HTML Guide with SVG diagrams"
+                ],
+                [
+                    "Workout Plan",
+                    "No workout routine included",
+                    "01 90-Day Training Manual + 12-Week Workout Log (CSV/Excel)"
+                ],
+                [
+                    "Equipment Budget",
+                    "No cost breakdown",
+                    "03 Budget Planner (CSV/Excel) + 3 equipment shopping tiers"
+                ],
+                [
+                    "Resource List",
+                    "Single calculator page",
+                    "04 Curated Free Fitness Websites + offline ownership"
+                ]
+            ]
+        },
+        "business_ai": {
+            "title": "AI Agency & SaaS Proposal + Pricing Toolkit",
+            "usd_price": "$19",
+            "inr_price": "₹1,759",
+            "dodo_checkout_url": "https://test.checkout.dodopayments.com/buy/pdt_0NtvJYgKdKKdLnwDuvnD3?quantity=1",
+            "razorpay_checkout_url": "https://rzp.io/rzp/wgyzvIw",
+            "zip": "00 Visual Client-Closing HTML Guide, 01 15-Minute Discovery Script & Sales Playbook, 02 Copy-Paste Client Proposal Template, 03 Agency Pricing Calculator (CSV/Excel), and 04 Curated AI Agency Tools.",
+            "altGood": "Fill-in-the-blank SOW client proposals, 15-minute discovery scripts, and 80%+ margin pricing tables.",
+            "who": "Freelancers, developers, and AI builders who want to sell AI automation services to businesses without guessing how to price or pitch.",
+            "altBad": "Watching generic agency tutorials and starting every client pitch from a blank document.",
+            "problem": "Builders know how to create AI workflows, but lose deals when clients ask for a formal proposal, ROI justification, or retainer pricing.",
+            "comparison": [
+                [
+                    "Quote Output",
+                    "Screen ROI & price estimate only",
+                    "02 Copy-Paste Client Proposal Template + 03 Pricing Calculator (CSV/Excel)"
+                ],
+                [
+                    "Sales Process",
+                    "No discovery questions",
+                    "01 15-Minute Discovery Script & Client-Closing Sales Playbook"
+                ],
+                [
+                    "Visual Pitch",
+                    "Plain numbers on screen",
+                    "00 Visual Client-Closing HTML Guide ready for Zoom screen-share"
+                ],
+                [
+                    "Tool Stack",
+                    "Manual vendor research",
+                    "04 Curated AI Agency Tools + commercial client-use rights"
+                ]
+            ]
+        },
+        "open_source_playbook": {
+            "title": "Zero-Subscription Open-Source AI Automation Playbook",
+            "usd_price": "$15",
+            "inr_price": "₹1,388",
+            "dodo_checkout_url": "https://test.checkout.dodopayments.com/buy/pdt_0NtvK2T5mz65eTlakL69P?quantity=1",
+            "razorpay_checkout_url": "https://rzp.io/rzp/WD27rHDw",
+            "zip": "00 Visual Self-Hosted Architecture HTML Guide, 01 VPS Security & Deployment Manual, 02 7-Tool SaaS vs. Open-Source Savings Matrix (CSV/Excel), 03 Docker Compose Starter File, and 04 Official Open-Source Directory.",
+            "altGood": "Complete 7-tool replacement matrix, VPS security hardening checklist, and ready-to-run Docker stack.",
+            "who": "SaaS founders, agency owners, and operators looking to reduce recurring SaaS churn & per-seat subscription costs ($1,500+/month).",
+            "altBad": "paying $1,500+/month in recurring SaaS seat fees or piecing together outdated server tutorials.",
+            "problem": "Knowing your SaaS churn and recurring tool burn is only step one—migrating off expensive per-seat SaaS subscriptions requires battle-tested Docker & VPS blueprints.",
+            "comparison": [
+                [
+                    "Retention & Cost Math",
+                    "Single SaaS churn & lifetime check",
+                    "02 7-Tool SaaS vs. Open-Source Savings Matrix (CSV/Excel)"
+                ],
+                [
+                    "Self-Hosted Stack",
+                    "No deployment files included",
+                    "03 Ready-to-run Docker Compose Starter File"
+                ],
+                [
+                    "Infrastructure Guide",
+                    "High-level calculation only",
+                    "00 Visual Architecture HTML Guide + 01 VPS Security Manual"
+                ],
+                [
+                    "Curated Websites",
+                    "Manual GitHub & web searching",
+                    "04 Curated Open-Source Websites Directory + zero seat fees"
+                ]
+            ]
+        },
+        "yt_archiver": {
+            "title": "YT Markdown Archiver Pro (Chrome Extension)",
+            "usd_price": "$19",
+            "inr_price": "₹1,759",
+            "dodo_checkout_url": "https://test.checkout.dodopayments.com/buy/pdt_0NtzVmZQNdqjrkLpatAuV?quantity=1",
+            "razorpay_checkout_url": "https://rzp.io/rzp/KlQhoKLH",
+            "zip": "00 Illustrated Chrome Install & Custom Folder User Manual (HTML), yt-markdown-archiver-pro/ Chrome Extension (auto-saves .md + timestamped transcripts, blocks duplicates, custom save folder), and Single-User License.",
+            "altGood": "One-time payment, 100% local privacy, automatic duplicate blocking, and custom folder saving.",
+            "who": "Researchers, PhD scholars, students, and content creators who archive YouTube tutorials and lectures into Obsidian, Notion, or local folders.",
+            "altBad": "Paying $20/mo for cloud summarizers or manually copy-pasting transcripts and timestamps.",
+            "problem": "Cloud AI summarizers charge $20/month, track your browsing history, and still force you to manually copy-paste notes or clean up duplicate downloads.",
+            "comparison": [
+                [
+                    "Transcript Save",
+                    "Manual single-video copy/paste",
+                    "One-click Chrome Extension auto-saving .md + timestamped transcripts"
+                ],
+                [
+                    "File Organization",
+                    "Browser clipboard only",
+                    "Custom save folder routing + automatic duplicate video blocking"
+                ],
+                [
+                    "Setup Guide",
+                    "No installation walkthrough",
+                    "00 Illustrated Chrome Install & Custom Folder User Manual (HTML)"
+                ],
+                [
+                    "Workflow Speed",
+                    "3–5 minutes per video manually",
+                    "Instant 1-click archiving for Obsidian, Notion & local KBs"
+                ]
+            ]
+        },
+        "syllabus_factory": {
+            "title": "Syllabus-to-Tutor & Quiz Website Factory",
+            "usd_price": "$39",
+            "inr_price": "₹3,610",
+            "dodo_checkout_url": "https://test.checkout.dodopayments.com/buy/pdt_0NtzVmgMzO3oDE0P68wXP?quantity=1",
+            "razorpay_checkout_url": "https://rzp.io/rzp/3Tq9XN0",
+            "zip": "00 Illustrated Architecture & Setup User Manual (HTML), Syllabus-Tutor-Quiz-Factory/ Python Engine (app.py, factory_app.py, generator_engine.py, tutor_core.py), and Single-Educator License.",
+            "altGood": "Automated syllabus-to-portal generator with line-by-line code walkthroughs and self-test quizzes.",
+            "who": "University professors, coding bootcamp instructors, EdTech creators, and self-paced engineering students.",
+            "altBad": "20+ hours of manually typing lecture notes, annotating code line-by-line, and writing MCQs.",
+            "problem": "Formatting unit-wise tutorials, line-by-line code explanations, and self-test quizzes from a syllabus normally takes 20+ hours of manual prep per course.",
+            "comparison": [
+                [
+                    "Quiz & Tutor Output",
+                    "Single sample preview in browser",
+                    "Full Python Engine (app.py, factory_app.py, generator_engine.py, tutor_core.py)"
+                ],
+                [
+                    "Course Scale",
+                    "One topic snippet at a time",
+                    "Generates complete multi-chapter AI Tutor & Quiz websites from any syllabus"
+                ],
+                [
+                    "Documentation",
+                    "Basic web form instructions",
+                    "00 Illustrated Architecture & Setup User Manual (HTML)"
+                ],
+                [
+                    "Licensing",
+                    "Personal web trial",
+                    "Single-Educator License for unlimited course & department generation"
+                ]
+            ]
+        },
+        "parent_notifier": {
+            "title": "Multi-Language Automated Parent Absentee Notifier (Desktop + ADB)",
+            "usd_price": "$79",
+            "inr_price": "₹7,312",
+            "dodo_checkout_url": "https://test.checkout.dodopayments.com/buy/pdt_0NtzVmp5ACJI13zqpo8ab?quantity=1",
+            "razorpay_checkout_url": "https://rzp.io/rzp/rB7l2tCB",
+            "zip": "00 Illustrated ADB & Multi-Language Setup Manual (HTML), ParentAbsentNotifier/ Desktop App + Bundled Android platform-tools (adb.exe), language_voices.json (Telugu, Hindi, Tamil, Kannada, English & 40+ neural voices), Sample Excel Roster, and Single-Institution License.",
+            "altGood": "1-click Excel roll-number dialing via your own Android phone, automatic Excel audit logs, and zero monthly fees.",
+            "who": "School principals, college department coordinators, coaching institute admins, and attendance officers.",
+            "altBad": "Paying $100+/month for cloud IVR/SMS gateways or manually dialing parents one by one from paper lists.",
+            "problem": "Manually dialing 30-80 absent students' parents daily wastes hours of staff time, while cloud IVR/SMS gateways charge $100+/month.",
+            "comparison": [
+                [
+                    "Call & SMS Dispatch",
+                    "Browser cost estimation only",
+                    "Full Desktop App + Bundled Android ADB for real calls & SMS"
+                ],
+                [
+                    "Language Support",
+                    "English calculator preview",
+                    "Any Language via 40+ Neural TTS Voices (Hindi, Telugu, Tamil, English & more)"
+                ],
+                [
+                    "Student Roster",
+                    "Manual single-number input",
+                    "Batch absentee processing via Sample Excel Roster (.xlsx/.csv)"
+                ],
+                [
+                    "Operating Cost",
+                    "Online savings calculator",
+                    "Zero per-call/SMS cloud IVR fees (uses your Android SIM) + Institutional License"
+                ]
+            ]
+        },
+        "daily_briefing": {
+            "title": "Multi-Niche AI Executive Daily Briefing Engine (Python + RSS)",
+            "usd_price": "$29",
+            "inr_price": "₹2,684",
+            "dodo_checkout_url": "https://test.checkout.dodopayments.com/buy/pdt_0NtzVmwA60ZC2SJGckjR0?quantity=1",
+            "razorpay_checkout_url": "https://rzp.io/rzp/Eb2hut0g",
+            "who": "Founders, researchers, analysts, and operators who want automated morning Markdown briefings from any industry or website URL.",
+            "problem": "The free tool above only gives you headline links—you still have to click and read 12+ articles manually every morning.",
+            "zip": "00 Visual User Manual (HTML), briefing_engine.py (Python Engine), feeds_catalog.json, run_briefing.bat (1-Click Launcher), prompt_templates.md (CEO/Finance/AI Prompts), source_presets.csv, and Commercial License.",
+            "altBad": "Clicking 15 links every morning to read articles yourself or paying /mo for AI news apps.",
+            "altGood": "7-file automated briefing suite: Python engine, 1-click launcher, multi-vertical RSS presets, and executive LLM prompts.",
+            "comparison": [
+                [
+                    "Article Output",
+                    "Headlines & links only (manual reading)",
+                    "Full-article scraper + 2-bullet AI summaries"
+                ],
+                [
+                    "Schedule",
+                    "Manual (open browser & click)",
+                    "100% Autopilot at 7:00 AM daily"
+                ],
+                [
+                    "Gmail & Email",
+                    "Manual copy-paste text box",
+                    "Live multi-Gmail / IMAP inbox sync"
+                ],
+                [
+                    "Delivery",
+                    "Temporary browser view",
+                    "Auto-saved dated Markdown archive"
+                ]
+            ]
+        },
+        "niche_engine": {
+            "title": "Viral Content & Micro-SaaS Idea Engine Kit",
+            "usd_price": "$19",
+            "inr_price": "₹1,759",
+            "dodo_checkout_url": "https://test.checkout.dodopayments.com/buy/pdt_0Ntzv7P2qyaXDA7ANR5JA?quantity=1",
+            "razorpay_checkout_url": "https://rzp.io/rzp/OPioEkKB",
+            "zip": "00 Visual Content-to-Micro-SaaS Funnel Guide (HTML), 01 50 Viral Shorts Hooks & Tutorial Scripts, 02 30-Day Content Calendar Matrix (CSV), 03 Micro-Tool Landing Template (HTML), and 04 Curated Creator Growth Resources.",
+            "altGood": "50 copy-paste Shorts hooks, 30-day content calendar CSV, and ready-to-deploy calculator HTML starter.",
+            "who": "Creators, solo founders, and developers turning niche YouTube Shorts and tutorials into paid digital toolkits.",
+            "altBad": "Staring at a blank screen for video hooks or spending weeks coding landing pages from scratch.",
+            "problem": "Generating ideas is step one—turning views into buyers requires proven 3-second hooks, tutorial structures, and instant checkout templates.",
+            "comparison": [
+                [
+                    "Idea Output",
+                    "3 live ideas per niche on screen",
+                    "01 50 Viral Shorts Hooks & 8-Min Tutorial Blueprints"
+                ],
+                [
+                    "Publishing Plan",
+                    "No posting schedule",
+                    "02 30-Day Content-to-Checkout Calendar Matrix (CSV)"
+                ],
+                [
+                    "Tool Builder",
+                    "Preview concepts only",
+                    "03 Ready-to-Deploy Micro-Tool Landing Template (HTML)"
+                ],
+                [
+                    "Funnel Playbook",
+                    "Single screen generator",
+                    "00 Visual Funnel Guide + 04 Curated Growth Stack"
+                ]
+            ]
+        },
+        "tool_kit_09": {
+            "title": "Freelance Hourly Rate & Retainer Pricing Pro Kit",
+            "usd_price": "$19",
+            "mvp_folder": "mvp_09_freelance_hourly_rate_retain",
+            "bundle_zip": "Bundle_09_Pro_Workflow_Kit_09.zip",
+            "cover_png": "cover_09_tool_kit_09.png",
+            "zip": "README Quickstart Guide, Offline Rate & Retainer Calculator (HTML), Python Batch Pricing CLI, and Client Proposal Templates.",
+            "who": "Freelancers, consultants, and solo agency owners pricing hourly projects and monthly retainers.",
+            "problem": "Guessing hourly rates or underpricing monthly retainers leaves thousands of dollars on the table every year.",
+            "altGood": "Data-backed hourly & retainer pricing calculator, offline batch CLI, and ready-to-send client proposal sheets.",
+            "altBad": "Undercharging clients on gut feeling or spending hours building custom quote spreadsheets from scratch.",
+            "comparison": [
+                [
+                    "Interactive Estimator",
+                    "Single browser calculation",
+                    "Offline HTML + Python batch CLI"
+                ],
+                [
+                    "Client Deliverables",
+                    "On-screen numbers only",
+                    "Ready-to-send Markdown & CSV templates"
+                ],
+                [
+                    "License & Updates",
+                    "Personal web preview",
+                    "100% local files + commercial client use"
+                ]
+            ],
+            "inr_price": "₹1,759",
+            "razorpay_checkout_url": "https://rzp.io/rzp/BCn5Iqx",
+            "dodo_checkout_url": "https://test.checkout.dodopayments.com/buy/pdt_0Nu0c3oKywbNSScijEWxy?quantity=1"
+        },
+        "tool_kit_10": {
+            "title": "YouTube Shorts & Long-Form RPM Revenue Pro Kit",
+            "usd_price": "$19",
+            "mvp_folder": "mvp_10_youtube_shorts_long_form_rpm",
+            "bundle_zip": "Bundle_10_Pro_Workflow_Kit_10.zip",
+            "cover_png": "cover_10_tool_kit_10.png",
+            "zip": "README Quickstart Guide, Offline Calculator (HTML), Python Batch Estimator CLI, and Client Proposal Templates.",
+            "who": "Creators, freelancers, and solo founders automating repetitive workflows and client estimates.",
+            "problem": "Adjust inputs and tap a tier pill for instant ROI and savings estimates.",
+            "altGood": "Offline HTML estimator, Python batch CLI, and ready-to-send client templates.",
+            "altBad": "Manual spreadsheet guesswork and repetitive client calculations.",
+            "comparison": [
+                [
+                    "Interactive Estimator",
+                    "Single browser calculation",
+                    "Offline HTML + Python batch CLI"
+                ],
+                [
+                    "Client Deliverables",
+                    "On-screen numbers only",
+                    "Ready-to-send Markdown & CSV templates"
+                ],
+                [
+                    "License & Updates",
+                    "Personal web preview",
+                    "100% local files + commercial client use"
+                ]
+            ],
+            "inr_price": "₹1,759",
+            "razorpay_checkout_url": "https://rzp.io/rzp/akx68Y3",
+            "dodo_checkout_url": "https://test.checkout.dodopayments.com/buy/pdt_0Nu3ev87vrZwCizBsPa48?quantity=1"
+        }
     }
-  }
 }
