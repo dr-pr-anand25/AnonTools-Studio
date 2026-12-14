@@ -138,14 +138,14 @@
       ]
     },
     "syllabus_factory": {
-      "title": "Syllabus-to-Tutor & Quiz Website Factory",
+      "title": "Python Syllabus Tutor & Quiz Factory Kit",
       "usd_price": "$39",
       "inr_price": "₹3,610",
       "dodo_checkout_url": "https://test.checkout.dodopayments.com/buy/pdt_0NtzVmgMzO3oDE0P68wXP?quantity=1",
       "razorpay_checkout_url": "https://rzp.io/rzp/3Tq9XN0",
-      "zip": "00 Illustrated Architecture & Setup User Manual (HTML), Syllabus-Tutor-Quiz-Factory/ Python Engine (app.py, factory_app.py, generator_engine.py, tutor_core.py), and Single-Educator License, + 10 Pro AI Prompts Vault & Product FAQ.",
+      "zip": "Python Syllabus-to-Tutor Web App (app.py, factory_app.py, generator_engine.py, tutor_core.py), 1-Click Run-Tutor.bat Launcher, Visual User Manual, + 10 Pro AI Prompts Vault & Product FAQ.",
       "altGood": "Automated syllabus-to-portal generator with line-by-line code walkthroughs and self-test quizzes.",
-      "who": "University professors, coding bootcamp instructors, EdTech creators, and self-paced engineering students.",
+      "who": "Python instructors, coding bootcamp mentors, and CS educators teaching Python programming.",
       "altBad": "20+ hours of manually typing lecture notes, annotating code line-by-line, and writing MCQs.",
       "problem": "Formatting unit-wise tutorials, line-by-line code explanations, and self-test quizzes from a syllabus normally takes 20+ hours of manual prep per course.",
       "comparison": [
