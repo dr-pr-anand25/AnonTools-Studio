@@ -2,7 +2,7 @@
 from datetime import datetime
 
 REPO_DIR = r"E:\GITHUB\Earn-Money-Online"
-BASE_URL = "https://github.io"
+BASE_URL = "https://dr-pr-anand25.github.io/AnonTools-Studio"
 today = datetime.now().strftime("%Y-%m-%d")
 
 mvps = sorted([d for d in os.listdir(REPO_DIR) if d.startswith("mvp_") and os.path.isdir(os.path.join(REPO_DIR, d))])
