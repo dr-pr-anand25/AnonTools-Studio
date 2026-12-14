@@ -44,3 +44,5 @@
   - **$29?$39 (Automation / Content Factory):** End-to-end local automation pipeline + multi-file generator + full SOP manual.
   - **$79+ (B2B / Institutional Suite):** Turnkey operational workflow saving hours/staff costs for schools, agencies, or teams.
 - **Zero Thin Bundles:** Never ship a 1-file or placeholder `.zip` at $19+. Every generated bundle must deliver real, immediately usable templates, data matrices, and scripts worth 10x its price.
+
+- **7-File Bundle Standard:** Every generated product `.zip` must include: (1) Interactive Offline HTML Studio, (2) Bulk CSV Processor `.py`, (3) Sample CSV, (4) 1-Click `.bat` Runner, (5) Visual Playbook HTML, (6) `04_10_Pro_AI_Prompts_Vault.md` with 10 domain-tailored AI prompts, and (7) `05_Product_FAQ_and_Troubleshooting.md`.

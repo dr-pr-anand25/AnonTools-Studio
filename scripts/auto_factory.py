@@ -287,196 +287,122 @@ def generate_cover_png(out_png, num, title, price_usd):
 
 def build_zip_bundle(out_zip, spec, html_code):
     os.makedirs(VAULT_DIR, exist_ok=True)
-    title = spec["display_title"]
+    t = spec["display_title"]
     sub = spec["subtitle"]
-    i1_lbl = spec["input1_label"]
-    i1_def = spec["input1_default"]
-    i2_lbl = spec["input2_label"]
-    i2_def = spec["input2_default"]
-    m_lbl = spec["metric_label"]
+    i1, d1 = spec["input1_label"], spec["input1_default"]
+    i2, d2 = spec["input2_label"], spec["input2_default"]
+    ml = spec["metric_label"]
     p0, p1, p2 = spec["pills"][0], spec["pills"][1], spec["pills"][2]
 
-    # 1. Interactive Offline Web App with Scenario History (localStorage), CSV Export & Print-to-PDF
-    offline_app = f"""<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <title>{title} ? Offline Pro Studio</title>
-  <style>
-    body {{ font-family: system-ui, -apple-system, sans-serif; background: #0f172a; color: #f8fafc; margin: 0; padding: 24px; }}
-    .wrap {{ max-width: 880px; margin: 0 auto; }}
-    .card {{ background: #1e293b; border: 1px solid #334155; border-radius: 12px; padding: 20px; margin-bottom: 18px; }}
-    h1 {{ margin: 0 0 6px; color: #38bdf8; font-size: 1.5rem; }}
-    p.sub {{ color: #94a3b8; margin: 0 0 16px; }}
-    .grid {{ display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }}
-    label {{ display: block; font-size: 0.78rem; color: #cbd5e1; margin-bottom: 4px; font-weight: 600; }}
-    input {{ width: 100%; box-sizing: border-box; padding: 9px 10px; border-radius: 8px; border: 1px solid #475569; background: #0f172a; color: #fff; }}
-    .pills {{ display: flex; gap: 8px; margin: 12px 0; flex-wrap: wrap; }}
-    .pill {{ padding: 7px 14px; border-radius: 999px; background: #0f172a; border: 1px solid #475569; cursor: pointer; font-size: 0.82rem; }}
-    .pill.active {{ background: #0284c7; border-color: #38bdf8; font-weight: 700; }}
-    .kpi {{ font-size: 1.8rem; font-weight: 800; color: #34d399; margin: 10px 0; }}
-    .actions {{ display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }}
-    button {{ padding: 9px 16px; border-radius: 8px; border: none; font-weight: 600; cursor: pointer; }}
-    .btn-save {{ background: #10b981; color: #06281e; }}
-    .btn-csv {{ background: #38bdf8; color: #082f49; }}
-    .btn-print {{ background: #e2e8f0; color: #0f172a; }}
-    table {{ width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 0.85rem; }}
-    th, td {{ border-bottom: 1px solid #334155; padding: 8px; text-align: left; }}
-    th {{ color: #38bdf8; }}
-    @media print {{ body {{ background: #fff; color: #000; }} .card {{ border: 1px solid #ccc; background: #fff; }} .actions, .pills {{ display: none; }} }}
-  </style>
-</head>
-<body>
-  <div class="wrap">
-    <div class="card">
-      <h1>{title} ? Offline Pro Studio</h1>
-      <p class="sub">{sub}</p>
-      <div class="pills" id="pills">
-        <span class="pill active" data-mult="{p0['mult']}" data-name="{p0['label']}">{p0['label']} ({p0['mult']}x)</span>
-        <span class="pill" data-mult="{p1['mult']}" data-name="{p1['label']}">{p1['label']} ({p1['mult']}x)</span>
-        <span class="pill" data-mult="{p2['mult']}" data-name="{p2['label']}">{p2['label']} ({p2['mult']}x)</span>
-      </div>
-      <div class="grid">
-        <div><label>Scenario / Client Label</label><input id="scName" type="text" value="Baseline Scenario" /></div>
-        <div><label>{i1_lbl}</label><input id="v1" type="number" value="{i1_def}" /></div>
-        <div><label>{i2_lbl}</label><input id="v2" type="number" value="{i2_def}" /></div>
-      </div>
-      <div class="kpi" id="kpiOut">$0</div>
-      <div class="actions">
-        <button class="btn-save" onclick="saveRow()">+ Save Scenario to Table</button>
-        <button class="btn-csv" onclick="exportCSV()">Download CSV Report</button>
-        <button class="btn-print" onclick="window.print()">Print / Save PDF Quote</button>
-      </div>
-    </div>
-    <div class="card">
-      <h3 style="margin-top:0;color:#38bdf8;">Saved Scenarios &amp; Client Comparison</h3>
-      <table>
-        <thead><tr><th>Scenario</th><th>Tier</th><th>{i1_lbl}</th><th>{i2_lbl}</th><th>{m_lbl}</th></tr></thead>
-        <tbody id="tblBody"></tbody>
-      </table>
-    </div>
-  </div>
-  <script>
-    var mult = {p0['mult']}, tierName = "{p0['label']}";
-    var storeKey = "anontools_{spec['product_key']}_rows";
-    function currentVal() {{
-      var a = parseFloat(document.getElementById("v1").value) || 0;
-      var b = parseFloat(document.getElementById("v2").value) || 0;
-      return Math.round(a * b * 4.33 * mult);
-    }}
-    function recalc() {{
-      document.getElementById("kpiOut").textContent = "{m_lbl}: $" + currentVal().toLocaleString();
-    }}
-    function renderTable() {{
-      var rows = JSON.parse(localStorage.getItem(storeKey) || "[]");
-      document.getElementById("tblBody").innerHTML = rows.map(function(r) {{
-        return "<tr><td>" + r.name + "</td><td>" + r.tier + "</td><td>" + r.v1 + "</td><td>" + r.v2 + "</td><td><strong>$" + r.val.toLocaleString() + "</strong></td></tr>";
-      }}).join("");
-    }}
-    function saveRow() {{
-      var rows = JSON.parse(localStorage.getItem(storeKey) || "[]");
-      rows.push({{ name: document.getElementById("scName").value || "Scenario", tier: tierName, v1: document.getElementById("v1").value, v2: document.getElementById("v2").value, val: currentVal() }});
-      localStorage.setItem(storeKey, JSON.stringify(rows));
-      renderTable();
-    }}
-    function exportCSV() {{
-      var rows = JSON.parse(localStorage.getItem(storeKey) || "[]");
-      if (!rows.length) {{ saveRow(); rows = JSON.parse(localStorage.getItem(storeKey) || "[]"); }}
-      var csv = "Scenario,Tier,Input_1,Input_2,Calculated_Value\n" + rows.map(r => [r.name, r.tier, r.v1, r.v2, r.val].join(",")).join("\n");
-      var a = document.createElement("a");
-      a.href = URL.createObjectURL(new Blob([csv], {{type: "text/csv"}}));
-      a.download = "{spec['product_key']}_scenarios.csv";
-      a.click();
-    }}
-    document.querySelectorAll("#pills .pill").forEach(function(el) {{
-      el.addEventListener("click", function() {{
-        document.querySelectorAll("#pills .pill").forEach(p => p.classList.remove("active"));
-        el.classList.add("active");
-        mult = parseFloat(el.getAttribute("data-mult")) || 1.0;
-        tierName = el.getAttribute("data-name");
-        recalc();
-      }});
-    }});
-    document.getElementById("v1").addEventListener("input", recalc);
-    document.getElementById("v2").addEventListener("input", recalc);
-    recalc(); renderTable();
-  </script>
-</body>
-</html>"""
-
-    # 2. Real CSV Bulk Processor Script (reads CSV -> outputs Batch_Audit_Results.csv + color-coded HTML report)
-    batch_py = f"""import csv, os, sys
-
-print("=== {title} ? Bulk CSV Batch Processor ===")
-in_csv = sys.argv[1] if len(sys.argv) > 1 else "02_Sample_Bulk_Input.csv"
-if not os.path.exists(in_csv):
-    print(f"[ERROR] Input CSV not found: {{in_csv}}")
-    input("\nPress Enter to exit...")
-    sys.exit(1)
-
-results = []
-with open(in_csv, "r", encoding="utf-8-sig") as f:
-    reader = csv.DictReader(f)
-    for row in reader:
-        item = row.get("Item_or_Client", "Row")
-        v1 = float(row.get("Volume_or_Metric_1", {i1_def}) or 0)
-        v2 = float(row.get("Rate_or_Metric_2", {i2_def}) or 0)
-        base_val = round(v1 * v2 * 4.33 * {p0['mult']}, 2)
-        pro_val = round(v1 * v2 * 4.33 * {p1['mult']}, 2)
-        scale_val = round(v1 * v2 * 4.33 * {p2['mult']}, 2)
-        status = "HIGH ROI" if pro_val >= 1500 else "MODERATE"
-        results.append((item, v1, v2, base_val, pro_val, scale_val, status))
-
-out_csv = "Batch_Audit_Results.csv"
-with open(out_csv, "w", newline="", encoding="utf-8") as f:
-    w = csv.writer(f)
-    w.writerow(["Item_or_Client", "{i1_lbl}", "{i2_lbl}", "{p0['label']}", "{p1['label']}", "{p2['label']}", "Priority_Flag"])
-    w.writerows(results)
-
-out_html = "Batch_Audit_Report.html"
-rows_html = "\n".join([
-    f"<tr><td>{{r[0]}}</td><td>{{r[1]}}</td><td>{{r[2]}}</td><td>${{r[3]:,}}</td><td><strong>${{r[4]:,}}</strong></td><td>${{r[5]:,}}</td><td>{{r[6]}}</td></tr>"
-    for r in results
-])
-with open(out_html, "w", encoding="utf-8") as f:
-    f.write(f"<html><body style='font-family:system-ui;max-width:900px;margin:30px auto'><h2>{title} ? Bulk Audit Report</h2><table border='1' cellpadding='8' cellspacing='0' style='border-collapse:collapse;width:100%'><tr><th>Item / Client</th><th>{i1_lbl}</th><th>{i2_lbl}</th><th>{p0['label']}</th><th>{p1['label']}</th><th>{p2['label']}</th><th>Flag</th></tr>{{rows_html}}</table></body></html>")
-
-print(f"[OK] Processed {{len(results)}} rows from {{in_csv}}!")
-print(f" -> Saved spreadsheet: {{os.path.abspath(out_csv)}}")
-print(f" -> Saved visual report: {{os.path.abspath(out_html)}}")
-input("\nPress Enter to exit...")
-"""
-
-    sample_csv = (
-        "Item_or_Client,Volume_or_Metric_1,Rate_or_Metric_2
-"
-        f"Client_Alpha,{i1_def},{i2_def}
-"
-        f"Client_Beta,{round(i1_def * 1.6, 1)},{round(i2_def * 1.2, 1)}
-"
-        f"Client_Gamma,{round(i1_def * 0.6, 1)},{round(i2_def * 0.9, 1)}
-"
-        f"Enterprise_Delta,{round(i1_def * 3.0, 1)},{round(i2_def * 1.4, 1)}
-"
+    offline_app = (
+        "<!DOCTYPE html><html><head><meta charset='UTF-8'><title>" + t + " - Offline Pro Studio</title>"
+        "<style>body{font-family:system-ui;background:#0f172a;color:#f8fafc;padding:24px}.wrap{max-width:860px;margin:auto}"
+        ".card{background:#1e293b;border:1px solid #334155;border-radius:12px;padding:20px;margin-bottom:16px}"
+        "h1{color:#38bdf8;margin:0 0 6px}input{padding:8px;border-radius:6px;border:1px solid #475569;background:#0f172a;color:#fff;width:100%;box-sizing:border-box}"
+        ".grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}.kpi{font-size:1.7rem;font-weight:800;color:#34d399;margin:12px 0}"
+        "button{padding:9px 14px;border-radius:8px;border:none;font-weight:600;cursor:pointer;margin-right:8px;background:#38bdf8;color:#082f49}"
+        "table{width:100%;border-collapse:collapse;margin-top:12px}th,td{border-bottom:1px solid #334155;padding:8px;text-align:left}</style></head>"
+        "<body><div class='wrap'><div class='card'><h1>" + t + " - Offline Pro Studio</h1><p>" + sub + "</p>"
+        "<div class='grid'><div><label>Scenario</label><input id='sn' value='Client A'></div>"
+        "<div><label>" + i1 + "</label><input id='v1' type='number' value='" + str(d1) + "'></div>"
+        "<div><label>" + i2 + "</label><input id='v2' type='number' value='" + str(d2) + "'></div></div>"
+        "<div class='kpi' id='ko'>$0</div>"
+        "<button onclick='saveRow()'>+ Save Scenario</button><button onclick='expCsv()'>Export CSV</button><button onclick='window.print()'>Print / PDF</button>"
+        "</div><div class='card'><table><thead><tr><th>Scenario</th><th>" + i1 + "</th><th>" + i2 + "</th><th>" + ml + "</th></tr></thead><tbody id='tb'></tbody></table></div></div>"
+        "<script>var k='emo_" + spec["product_key"] + "';"
+        "function val(){return Math.round((parseFloat(v1.value)||0)*(parseFloat(v2.value)||0)*4.33*" + str(p1["mult"]) + ");}"
+        "function upd(){ko.textContent='" + ml + ": $'+val().toLocaleString();}"
+        "function rnd(){var r=JSON.parse(localStorage.getItem(k)||'[]');tb.innerHTML=r.map(x=>'<tr><td>'+x.n+'</td><td>'+x.a+'</td><td>'+x.b+'</td><td>$'+x.v.toLocaleString()+'</td></tr>').join('');}"
+        "function saveRow(){var r=JSON.parse(localStorage.getItem(k)||'[]');r.push({n:sn.value,a:v1.value,b:v2.value,v:val()});localStorage.setItem(k,JSON.stringify(r));rnd();}"
+        "function expCsv(){var r=JSON.parse(localStorage.getItem(k)||'[]');if(!r.length){saveRow();r=JSON.parse(localStorage.getItem(k)||'[]');}"
+        "var c='Scenario,Metric1,Metric2,Result\n'+r.map(x=>[x.n,x.a,x.b,x.v].join(',')).join('\n');var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([c]));a.download='report.csv';a.click();}"
+        "v1.oninput=upd;v2.oninput=upd;upd();rnd();</script></body></html>"
     )
 
+    batch_py = (
+        'import csv, os, sys
+'
+        'in_csv = sys.argv[1] if len(sys.argv) > 1 else "02_Sample_Bulk_Input.csv"
+'
+        'rows = []
+'
+        'with open(in_csv, "r", encoding="utf-8-sig") as f:
+'
+        '    for r in csv.DictReader(f):
+'
+        '        a = float(r.get("Metric_1", ' + str(d1) + ') or 0)
+'
+        '        b = float(r.get("Metric_2", ' + str(d2) + ') or 0)
+'
+        '        rows.append([r.get("Item_Name", "Item"), a, b, round(a*b*4.33*' + str(p0["mult"]) + ', 2), round(a*b*4.33*' + str(p1["mult"]) + ', 2), round(a*b*4.33*' + str(p2["mult"]) + ', 2)])
+'
+        'with open("Batch_Audit_Results.csv", "w", newline="", encoding="utf-8") as f:
+'
+        '    w = csv.writer(f); w.writerow(["Item_Name", "' + i1 + '", "' + i2 + '", "' + p0["label"] + '", "' + p1["label"] + '", "' + p2["label"] + '"]); w.writerows(rows)
+'
+        'print(f"[OK] Audited {len(rows)} rows -> Batch_Audit_Results.csv")
+'
+        'input("\nPress Enter to exit...")
+'
+    )
+
+    sample_csv = f"Item_Name,Metric_1,Metric_2
+Client_Alpha,{d1},{d2}
+Client_Beta,{round(d1*1.5,1)},{round(d2*1.2,1)}
+Client_Gamma,{round(d1*2.5,1)},{round(d2*1.4,1)}
+"
     bat_runner = "@echo off
 python 01_Batch_CSV_Auditor.py 02_Sample_Bulk_Input.csv
 "
+    playbook = f"<!DOCTYPE html><html><body style='font-family:system-ui;max-width:760px;margin:40px auto'><h1>{t} - Quickstart Guide</h1><p>{sub}</p><ol><li>Open <b>00_Interactive_Offline_App.html</b> for offline modeling &amp; PDF quotes.</li><li>Run <b>Run_Batch_Auditor.bat</b> to process bulk CSV files.</li><li>Paste prompts from <b>04_10_Pro_AI_Prompts_Vault.md</b> into ChatGPT, Claude, or Gemini for deep custom analysis.</li></ol></body></html>"
 
-    playbook_html = (
-        f"<!DOCTYPE html><html><body style='font-family:system-ui;max-width:760px;margin:40px auto;line-height:1.6;color:#0f172a'>"
-        f"<h1>{title} ? Quickstart &amp; Execution SOP</h1>"
-        f"<p><strong>1. Interactive Client Modeling:</strong> Open <code>00_Interactive_Offline_App.html</code> in any browser to compare scenarios, export CSVs, or print PDF client quotes offline.</p>"
-f"2. Bulk CSV Auditing (10 to 10,000+ rows): Paste your real data into 02_Sample_Bulk_Input.csv and double-click Run_Batch_Auditor.bat (or run python 01_Batch_CSV_Auditor.py your_file.csv) to generate an instant HTML & CSV audit report."
-f""
-)
+    prompts_md = f"""# {t} ? 10 Sophisticated AI Prompts Vault
+Paste any prompt below into ChatGPT, Claude, or Gemini alongside your numbers from `{i1}` and `{i2}`:
+
+1. **Deep Diagnostic & Bottleneck Audit:** "Act as a senior consultant specializing in {t}. Given {i1} = [VALUE] and {i2} = [VALUE], identify the top 3 hidden cost leaks, rank them by dollar impact, and give a 14-day fix plan."
+2. **Three-Tier Client Proposal Generator:** "Write a persuasive 1-page client proposal for {t} with Starter ({p0['label']}), Growth ({p1['label']}), and Scale ({p2['label']}) tiers, anchoring ROI against the monthly baseline."
+3. **Sensitivity & Worst-Case Stress Test:** "Run a best-case, base-case, and recession stress test for {t} assuming a 25% drop in {i1} and a 15% increase in overhead. Output a markdown table with break-even thresholds."
+4. **Executive Board Summary (150 Words):** "Translate my {ml} projection of $[RESULT] into a crisp 150-word executive memo with 3 bullet KPIs and 1 immediate budget decision."
+5. **SOP & Delegation Checklist:** "Create a step-by-step Standard Operating Procedure so a junior team member can collect {i1} and {i2} weekly, run the CSV batch audit, and flag anomalies."
+6. **Automation & Python Script Customizer:** "Extend `01_Batch_CSV_Auditor.py` to also flag rows where {ml} falls below $[TARGET] and export a separate `urgent_actions.csv` file."
+7. **Objection-Handling Sales Script:** "List the top 5 buyer objections when pitching solutions around {sub}, along with data-backed responses using our {ml} numbers."
+8. **90-Day Optimization Roadmap:** "Build a week-by-week 90-day roadmap to improve {i1} by 30% and {i2} by 20%, specifying weekly milestones and leading indicators."
+9. **Competitor & Pricing Benchmark Matrix:** "Compare DIY spreadsheets, expensive SaaS tools, and our workflow for {t} across setup time, annual cost, privacy, and customization."
+10. **KPI Dashboard & Alert Rules:** "Design a 5-metric KPI dashboard spec for tracking {t} monthly, including green/yellow/red alert thresholds for each metric."
+"""
+
+    faq_md = f"""# {t} ? Frequently Asked Questions (FAQ)
+
+1. **Does `00_Interactive_Offline_App.html` require an internet connection?**
+   No. It runs 100% locally in Chrome, Edge, Firefox, or Safari with zero external servers or subscriptions.
+2. **Where is my saved scenario table stored?**
+   Inside your browser's local storage (`localStorage`), so your rows stay saved on your machine until you clear browser data or export them to CSV.
+3. **How do I audit hundreds of rows at once?**
+   Paste your rows into `02_Sample_Bulk_Input.csv` keeping the header `Item_Name,Metric_1,Metric_2`, then double-click `Run_Batch_Auditor.bat`.
+4. **Why does the Python window say 'Press Enter to exit...'?**
+   So Windows File Explorer keeps the console open long enough for you to read the confirmation output before closing.
+5. **Can I use this toolkit for paying clients in my agency or consulting work?**
+   Yes. Your purchase includes a full commercial-use license for unlimited client projects and internal team workflows.
+6. **Which LLMs work best with `04_10_Pro_AI_Prompts_Vault.md`?**
+   All 10 prompts work out of the box with ChatGPT (GPT-4o/o3), Claude (Sonnet/Opus), Google Gemini, and local Ollama models.
+7. **How do I export a PDF quote for a client?**
+   Open `00_Interactive_Offline_App.html`, click **Print / PDF**, and select **Save as PDF** as the destination printer.
+8. **What Python version is needed for `01_Batch_CSV_Auditor.py`?**
+   Any Python 3.8+ installation using only built-in standard libraries (`csv`, `os`, `sys`)?zero `pip install` needed.
+9. **Can I modify the tier multipliers?**
+   Yes?you can edit the multipliers directly inside `01_Batch_CSV_Auditor.py` or `00_Interactive_Offline_App.html` in any text editor.
+10. **Are there any recurring monthly fees?**
+    None. You pay once and own all 7 files permanently.
+"""
+
 with zipfile.ZipFile(out_zip, "w", zipfile.ZIP_DEFLATED) as zf:
 zf.writestr("00_Interactive_Offline_App.html", offline_app)
 zf.writestr("01_Batch_CSV_Auditor.py", batch_py)
 zf.writestr("02_Sample_Bulk_Input.csv", sample_csv)
 zf.writestr("Run_Batch_Auditor.bat", bat_runner)
-zf.writestr("03_Visual_SOP_and_Playbook.html", playbook_html)
+zf.writestr("03_Visual_SOP_and_Playbook.html", playbook)
+zf.writestr("04_10_Pro_AI_Prompts_Vault.md", prompts_md)
+zf.writestr("05_Product_FAQ_and_Troubleshooting.md", faq_md)
 def register_in_config(spec, mvp_folder, zip_name, cover_name):
     with open(CONFIG_FILE, "r", encoding="utf-8-sig") as f:
         cfg = json.load(f)
