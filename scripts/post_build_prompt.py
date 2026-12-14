@@ -24,6 +24,9 @@ def peek_next_idea():
     return None
 
 def local_llm_online():
+    import shutil
+    if shutil.which('ollama'):
+        return True
     for port in (1234, 11434):
         try:
             with socket.create_connection(("127.0.0.1", port), timeout=0.4):
@@ -57,8 +60,8 @@ def ask_and_build(finished_mvp=None, direct_cli=False):
             return
 
     llm_up = local_llm_online()
-    est_time = "45 to 90 seconds" if llm_up else "15 to 25 seconds"
-    mode_lbl = "Local LLM (LM Studio/Ollama) + Payment Sync + Git Push" if llm_up else "Domain-Smart Engine + Payment Sync + Git Push"
+    est_time = "60 to 120 seconds" if llm_up else "15 to 25 seconds"
+    mode_lbl = "Ollama (qwen2.5-coder:7b) + 5-File Bundle + Payment Sync & Git Push" if llm_up else "Domain-Smart Engine + Payment Sync + Git Push"
 
     msg2 = (
         f"Estimated time needed with your laptop ON:\n"
