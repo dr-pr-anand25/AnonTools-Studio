@@ -1,8 +1,8 @@
 ﻿param([switch]$Silent)
-$RepoDir = @('E:\GITHUB\Earn-Money-Online', 'E:\Earn-Money-Online', 'D:\GITHUB\Earn-Money-Online') |
+$RepoDir = @('E:\GITHUB\AnonTools-Studio', 'E:\AnonTools-Studio', 'D:\GITHUB\AnonTools-Studio') |
     Where-Object { Test-Path $_ } | Select-Object -First 1
 $Cfg = Get-Content -Path (Join-Path $RepoDir "monetization_config.json") -Raw -Encoding UTF8 | ConvertFrom-Json
-$BaseUrl = "https://" + "dr-pr-anand25.github.io/" + "Earn-Money-Online/"
+$BaseUrl = "https://" + "dr-pr-anand25.github.io/" + "AnonTools-Studio/"
 
 $Rows = @()
 # Row 0: Central Hub
