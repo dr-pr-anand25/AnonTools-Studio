@@ -8,7 +8,7 @@
 - [x] SaaS Monthly Churn & Customer Lifetime Value (LTV) Calculator
 - [x] Freelance Hourly Rate & Retainer Pricing Calculator
 - [x] YouTube Shorts & Long-Form RPM Revenue Estimator
-- [ ] Amazon FBA Profit Margin & Break-Even ACOS Calculator
+- [x] Amazon FBA Profit Margin & Break-Even ACOS Calculator
 - [ ] E-Commerce Shopify Break-Even ROAS & Ad Spend Calculator
 - [ ] AI Token & LLM API Cost Comparison Calculator (GPT vs Claude vs Gemini)
 - [ ] Missed-Call Revenue Leak Calculator for Local Clinics & Salons
