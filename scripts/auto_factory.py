@@ -287,43 +287,196 @@ def generate_cover_png(out_png, num, title, price_usd):
 
 def build_zip_bundle(out_zip, spec, html_code):
     os.makedirs(VAULT_DIR, exist_ok=True)
-    playbook = (
-        "<!DOCTYPE html><html><body style='font-family:system-ui;max-width:760px;margin:40px auto;line-height:1.6;color:#0f172a'>"
-        "<h1>" + spec["display_title"] + " - Pro Playbook</h1>"
-        "<p><strong>Core Problem Solved:</strong> " + spec["subtitle"] + "</p>"
-        "<h2>3-Step Execution Framework</h2>"
-        "<ol><li><strong>Baseline Audit:</strong> Run your current numbers in <code>03_Offline_Calculator.html</code> to establish your baseline.</li>"
-        "<li><strong>Tiered Packaging:</strong> Use <code>01_Client_Templates_and_SOP.md</code> to present Starter, Growth, and Agency options.</li>"
-        "<li><strong>Batch Modeling:</strong> Run <code>04_Batch_Estimator_CLI.py</code> or open <code>02_Scenario_Matrix.csv</code> to model bulk scenarios offline.</li></ol>"
-        "</body></html>"
-    )
-    templates_md = (
-        "# " + spec["display_title"] + " - Copy-Paste Templates & SOP\n\n"
-        "## 1. Quick Pitch / Executive Summary Template\n"
-        "By optimizing " + spec["input1_label"] + " and " + spec["input2_label"] + ", this workflow unlocks measurable monthly ROI without recurring SaaS overhead.\n\n"
-        "## 2. Three-Tier Offer Structure\n"
-        "- **Tier 1 (" + spec["pills"][0]["label"] + "):** Baseline implementation (1.0x multiplier)\n"
-        "- **Tier 2 (" + spec["pills"][1]["label"] + "):** Accelerated growth workflow (" + str(spec["pills"][1]["mult"]) + "x multiplier)\n"
-        "- **Tier 3 (" + spec["pills"][2]["label"] + "):** Full-scale automation (" + str(spec["pills"][2]["mult"]) + "x multiplier)\n"
-    )
-    csv_rows = ["Tier,Input_1_Volume,Input_2_Rate,Multiplier,Estimated_Monthly_Value"]
-    for p in spec["pills"]:
-        val = round(spec["input1_default"] * spec["input2_default"] * 4.33 * p["mult"], 2)
-        csv_rows.append(f"{p['label']},{spec['input1_default']},{spec['input2_default']},{p['mult']},{val}")
-    py_tool = (
-        'print("=== ' + spec["display_title"] + ' (Offline Batch CLI) ===")\n'
-        'v1 = float(input("' + spec["input1_label"] + ': ") or ' + str(spec["input1_default"]) + ')\n'
-        'v2 = float(input("' + spec["input2_label"] + ': ") or ' + str(spec["input2_default"]) + ')\n'
-        'for label, mult in ' + repr([(p["label"], p["mult"]) for p in spec["pills"]]) + ':\n'
-        '    print(f"{label}: ${round(v1 * v2 * 4.33 * mult, 2):,}/mo")\n'
-    )
-    with zipfile.ZipFile(out_zip, "w", zipfile.ZIP_DEFLATED) as zf:
-        zf.writestr("00_Visual_Playbook_Guide.html", playbook)
-        zf.writestr("01_Client_Templates_and_SOP.md", templates_md)
-        zf.writestr("02_Scenario_Matrix.csv", "\n".join(csv_rows) + "\n")
-        zf.writestr("03_Offline_Calculator.html", html_code)
-        zf.writestr("04_Batch_Estimator_CLI.py", py_tool + '\ninput("\\nPress Enter to exit...")\n')
+    title = spec["display_title"]
+    sub = spec["subtitle"]
+    i1_lbl = spec["input1_label"]
+    i1_def = spec["input1_default"]
+    i2_lbl = spec["input2_label"]
+    i2_def = spec["input2_default"]
+    m_lbl = spec["metric_label"]
+    p0, p1, p2 = spec["pills"][0], spec["pills"][1], spec["pills"][2]
 
+    # 1. Interactive Offline Web App with Scenario History (localStorage), CSV Export & Print-to-PDF
+    offline_app = f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>{title} ? Offline Pro Studio</title>
+  <style>
+    body {{ font-family: system-ui, -apple-system, sans-serif; background: #0f172a; color: #f8fafc; margin: 0; padding: 24px; }}
+    .wrap {{ max-width: 880px; margin: 0 auto; }}
+    .card {{ background: #1e293b; border: 1px solid #334155; border-radius: 12px; padding: 20px; margin-bottom: 18px; }}
+    h1 {{ margin: 0 0 6px; color: #38bdf8; font-size: 1.5rem; }}
+    p.sub {{ color: #94a3b8; margin: 0 0 16px; }}
+    .grid {{ display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }}
+    label {{ display: block; font-size: 0.78rem; color: #cbd5e1; margin-bottom: 4px; font-weight: 600; }}
+    input {{ width: 100%; box-sizing: border-box; padding: 9px 10px; border-radius: 8px; border: 1px solid #475569; background: #0f172a; color: #fff; }}
+    .pills {{ display: flex; gap: 8px; margin: 12px 0; flex-wrap: wrap; }}
+    .pill {{ padding: 7px 14px; border-radius: 999px; background: #0f172a; border: 1px solid #475569; cursor: pointer; font-size: 0.82rem; }}
+    .pill.active {{ background: #0284c7; border-color: #38bdf8; font-weight: 700; }}
+    .kpi {{ font-size: 1.8rem; font-weight: 800; color: #34d399; margin: 10px 0; }}
+    .actions {{ display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }}
+    button {{ padding: 9px 16px; border-radius: 8px; border: none; font-weight: 600; cursor: pointer; }}
+    .btn-save {{ background: #10b981; color: #06281e; }}
+    .btn-csv {{ background: #38bdf8; color: #082f49; }}
+    .btn-print {{ background: #e2e8f0; color: #0f172a; }}
+    table {{ width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 0.85rem; }}
+    th, td {{ border-bottom: 1px solid #334155; padding: 8px; text-align: left; }}
+    th {{ color: #38bdf8; }}
+    @media print {{ body {{ background: #fff; color: #000; }} .card {{ border: 1px solid #ccc; background: #fff; }} .actions, .pills {{ display: none; }} }}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <h1>{title} ? Offline Pro Studio</h1>
+      <p class="sub">{sub}</p>
+      <div class="pills" id="pills">
+        <span class="pill active" data-mult="{p0['mult']}" data-name="{p0['label']}">{p0['label']} ({p0['mult']}x)</span>
+        <span class="pill" data-mult="{p1['mult']}" data-name="{p1['label']}">{p1['label']} ({p1['mult']}x)</span>
+        <span class="pill" data-mult="{p2['mult']}" data-name="{p2['label']}">{p2['label']} ({p2['mult']}x)</span>
+      </div>
+      <div class="grid">
+        <div><label>Scenario / Client Label</label><input id="scName" type="text" value="Baseline Scenario" /></div>
+        <div><label>{i1_lbl}</label><input id="v1" type="number" value="{i1_def}" /></div>
+        <div><label>{i2_lbl}</label><input id="v2" type="number" value="{i2_def}" /></div>
+      </div>
+      <div class="kpi" id="kpiOut">$0</div>
+      <div class="actions">
+        <button class="btn-save" onclick="saveRow()">+ Save Scenario to Table</button>
+        <button class="btn-csv" onclick="exportCSV()">Download CSV Report</button>
+        <button class="btn-print" onclick="window.print()">Print / Save PDF Quote</button>
+      </div>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0;color:#38bdf8;">Saved Scenarios &amp; Client Comparison</h3>
+      <table>
+        <thead><tr><th>Scenario</th><th>Tier</th><th>{i1_lbl}</th><th>{i2_lbl}</th><th>{m_lbl}</th></tr></thead>
+        <tbody id="tblBody"></tbody>
+      </table>
+    </div>
+  </div>
+  <script>
+    var mult = {p0['mult']}, tierName = "{p0['label']}";
+    var storeKey = "anontools_{spec['product_key']}_rows";
+    function currentVal() {{
+      var a = parseFloat(document.getElementById("v1").value) || 0;
+      var b = parseFloat(document.getElementById("v2").value) || 0;
+      return Math.round(a * b * 4.33 * mult);
+    }}
+    function recalc() {{
+      document.getElementById("kpiOut").textContent = "{m_lbl}: $" + currentVal().toLocaleString();
+    }}
+    function renderTable() {{
+      var rows = JSON.parse(localStorage.getItem(storeKey) || "[]");
+      document.getElementById("tblBody").innerHTML = rows.map(function(r) {{
+        return "<tr><td>" + r.name + "</td><td>" + r.tier + "</td><td>" + r.v1 + "</td><td>" + r.v2 + "</td><td><strong>$" + r.val.toLocaleString() + "</strong></td></tr>";
+      }}).join("");
+    }}
+    function saveRow() {{
+      var rows = JSON.parse(localStorage.getItem(storeKey) || "[]");
+      rows.push({{ name: document.getElementById("scName").value || "Scenario", tier: tierName, v1: document.getElementById("v1").value, v2: document.getElementById("v2").value, val: currentVal() }});
+      localStorage.setItem(storeKey, JSON.stringify(rows));
+      renderTable();
+    }}
+    function exportCSV() {{
+      var rows = JSON.parse(localStorage.getItem(storeKey) || "[]");
+      if (!rows.length) {{ saveRow(); rows = JSON.parse(localStorage.getItem(storeKey) || "[]"); }}
+      var csv = "Scenario,Tier,Input_1,Input_2,Calculated_Value\n" + rows.map(r => [r.name, r.tier, r.v1, r.v2, r.val].join(",")).join("\n");
+      var a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([csv], {{type: "text/csv"}}));
+      a.download = "{spec['product_key']}_scenarios.csv";
+      a.click();
+    }}
+    document.querySelectorAll("#pills .pill").forEach(function(el) {{
+      el.addEventListener("click", function() {{
+        document.querySelectorAll("#pills .pill").forEach(p => p.classList.remove("active"));
+        el.classList.add("active");
+        mult = parseFloat(el.getAttribute("data-mult")) || 1.0;
+        tierName = el.getAttribute("data-name");
+        recalc();
+      }});
+    }});
+    document.getElementById("v1").addEventListener("input", recalc);
+    document.getElementById("v2").addEventListener("input", recalc);
+    recalc(); renderTable();
+  </script>
+</body>
+</html>"""
+
+    # 2. Real CSV Bulk Processor Script (reads CSV -> outputs Batch_Audit_Results.csv + color-coded HTML report)
+    batch_py = f"""import csv, os, sys
+
+print("=== {title} ? Bulk CSV Batch Processor ===")
+in_csv = sys.argv[1] if len(sys.argv) > 1 else "02_Sample_Bulk_Input.csv"
+if not os.path.exists(in_csv):
+    print(f"[ERROR] Input CSV not found: {{in_csv}}")
+    input("\nPress Enter to exit...")
+    sys.exit(1)
+
+results = []
+with open(in_csv, "r", encoding="utf-8-sig") as f:
+    reader = csv.DictReader(f)
+    for row in reader:
+        item = row.get("Item_or_Client", "Row")
+        v1 = float(row.get("Volume_or_Metric_1", {i1_def}) or 0)
+        v2 = float(row.get("Rate_or_Metric_2", {i2_def}) or 0)
+        base_val = round(v1 * v2 * 4.33 * {p0['mult']}, 2)
+        pro_val = round(v1 * v2 * 4.33 * {p1['mult']}, 2)
+        scale_val = round(v1 * v2 * 4.33 * {p2['mult']}, 2)
+        status = "HIGH ROI" if pro_val >= 1500 else "MODERATE"
+        results.append((item, v1, v2, base_val, pro_val, scale_val, status))
+
+out_csv = "Batch_Audit_Results.csv"
+with open(out_csv, "w", newline="", encoding="utf-8") as f:
+    w = csv.writer(f)
+    w.writerow(["Item_or_Client", "{i1_lbl}", "{i2_lbl}", "{p0['label']}", "{p1['label']}", "{p2['label']}", "Priority_Flag"])
+    w.writerows(results)
+
+out_html = "Batch_Audit_Report.html"
+rows_html = "\n".join([
+    f"<tr><td>{{r[0]}}</td><td>{{r[1]}}</td><td>{{r[2]}}</td><td>${{r[3]:,}}</td><td><strong>${{r[4]:,}}</strong></td><td>${{r[5]:,}}</td><td>{{r[6]}}</td></tr>"
+    for r in results
+])
+with open(out_html, "w", encoding="utf-8") as f:
+    f.write(f"<html><body style='font-family:system-ui;max-width:900px;margin:30px auto'><h2>{title} ? Bulk Audit Report</h2><table border='1' cellpadding='8' cellspacing='0' style='border-collapse:collapse;width:100%'><tr><th>Item / Client</th><th>{i1_lbl}</th><th>{i2_lbl}</th><th>{p0['label']}</th><th>{p1['label']}</th><th>{p2['label']}</th><th>Flag</th></tr>{{rows_html}}</table></body></html>")
+
+print(f"[OK] Processed {{len(results)}} rows from {{in_csv}}!")
+print(f" -> Saved spreadsheet: {{os.path.abspath(out_csv)}}")
+print(f" -> Saved visual report: {{os.path.abspath(out_html)}}")
+input("\nPress Enter to exit...")
+"""
+
+    sample_csv = (
+        "Item_or_Client,Volume_or_Metric_1,Rate_or_Metric_2
+"
+        f"Client_Alpha,{i1_def},{i2_def}
+"
+        f"Client_Beta,{round(i1_def * 1.6, 1)},{round(i2_def * 1.2, 1)}
+"
+        f"Client_Gamma,{round(i1_def * 0.6, 1)},{round(i2_def * 0.9, 1)}
+"
+        f"Enterprise_Delta,{round(i1_def * 3.0, 1)},{round(i2_def * 1.4, 1)}
+"
+    )
+
+    bat_runner = "@echo off
+python 01_Batch_CSV_Auditor.py 02_Sample_Bulk_Input.csv
+"
+
+    playbook_html = (
+        f"<!DOCTYPE html><html><body style='font-family:system-ui;max-width:760px;margin:40px auto;line-height:1.6;color:#0f172a'>"
+        f"<h1>{title} ? Quickstart &amp; Execution SOP</h1>"
+        f"<p><strong>1. Interactive Client Modeling:</strong> Open <code>00_Interactive_Offline_App.html</code> in any browser to compare scenarios, export CSVs, or print PDF client quotes offline.</p>"
+f"2. Bulk CSV Auditing (10 to 10,000+ rows): Paste your real data into 02_Sample_Bulk_Input.csv and double-click Run_Batch_Auditor.bat (or run python 01_Batch_CSV_Auditor.py your_file.csv) to generate an instant HTML & CSV audit report."
+f""
+)
+with zipfile.ZipFile(out_zip, "w", zipfile.ZIP_DEFLATED) as zf:
+zf.writestr("00_Interactive_Offline_App.html", offline_app)
+zf.writestr("01_Batch_CSV_Auditor.py", batch_py)
+zf.writestr("02_Sample_Bulk_Input.csv", sample_csv)
+zf.writestr("Run_Batch_Auditor.bat", bat_runner)
+zf.writestr("03_Visual_SOP_and_Playbook.html", playbook_html)
 def register_in_config(spec, mvp_folder, zip_name, cover_name):
     with open(CONFIG_FILE, "r", encoding="utf-8-sig") as f:
         cfg = json.load(f)
