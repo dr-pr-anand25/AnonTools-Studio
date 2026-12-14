@@ -97,6 +97,36 @@ def query_local_llm(prompt):
             continue
     return None
 
+def is_duplicate_product(idea_title):
+    stop = {"the", "and", "for", "with", "pro", "kit", "tool", "calculator", "estimator", "generator", "roi", "workflow", "of", "to", "in", "a", "an", "using"}
+    def tokens(s):
+        return {w for w in re.findall(r"[a-z0-9]{3,}", s.lower()) if w not in stop}
+    cand_tok = tokens(idea_title)
+    if not cand_tok:
+        return True
+    existing_texts = []
+    for d in os.listdir(REPO_DIR):
+        if d.startswith("mvp_"):
+            existing_texts.append(d.replace("_", " "))
+    cfg_p = os.path.join(REPO_DIR, "monetization_config.json")
+    if os.path.exists(cfg_p):
+        cfg = json.load(open(cfg_p, encoding="utf-8-sig"))
+        for k, v in cfg.get("products", {}).items():
+            existing_texts.append(k.replace("_", " ") + " " + v.get("title", ""))
+    if os.path.exists(ROADMAP_FILE):
+        for line in open(ROADMAP_FILE, encoding="utf-8").read().splitlines():
+            if re.match(r"^\s*-\s*\[x\]", line, re.I):
+                existing_texts.append(line)
+    for ex in existing_texts:
+        ex_tok = tokens(ex)
+        if not ex_tok:
+            continue
+        overlap = len(cand_tok & ex_tok) / float(min(len(cand_tok), len(ex_tok)))
+        if overlap >= 0.50:
+            print(f"[DUPLICATE BLOCKED] '{idea_title}' overlaps ({int(overlap*100)}%) with existing '{ex[:55]}'")
+            return True
+    return False
+
 def vet_idea_commercial_value(idea_title):
     prompt = (
         'You are a strict SaaS product manager. Evaluate if this idea can become a genuinely useful '
@@ -320,7 +350,7 @@ def run_factory():
         cand = pop_next_roadmap_idea()
         if not cand:
             break
-        if vet_idea_commercial_value(cand):
+        if not is_duplicate_product(cand) and vet_idea_commercial_value(cand):
             idea = cand
             break
     if not idea:

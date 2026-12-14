@@ -51,3 +51,5 @@
 - Follow Caveman concise output mode (skip long explanations; execute file writes and git commands directly).
 - Use .claude/skills/frontend-design/SKILL.md only when building UI for mvp_* folders.
 
+
+- **Zero Duplicate Products:** Before generating any new MVP, `auto_factory.py` must compare candidate idea keywords against all existing `mvp_*` folders, `monetization_config.json` product titles, and completed `IDEAS_ROADMAP.md` entries?automatically blocking any candidate with >= 50% keyword overlap.
