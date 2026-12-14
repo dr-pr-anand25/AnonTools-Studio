@@ -46,3 +46,8 @@
 - **Zero Thin Bundles:** Never ship a 1-file or placeholder `.zip` at $19+. Every generated bundle must deliver real, immediately usable templates, data matrices, and scripts worth 10x its price.
 
 - **7-File Bundle Standard:** Every generated product `.zip` must include: (1) Interactive Offline HTML Studio, (2) Bulk CSV Processor `.py`, (3) Sample CSV, (4) 1-Click `.bat` Runner, (5) Visual Playbook HTML, (6) `04_10_Pro_AI_Prompts_Vault.md` with 10 domain-tailored AI prompts, and (7) `05_Product_FAQ_and_Troubleshooting.md`.
+
+## Token-Budget Discipline & Local Scoping
+- Follow Caveman concise output mode (skip long explanations; execute file writes and git commands directly).
+- Use .claude/skills/frontend-design/SKILL.md only when building UI for mvp_* folders.
+
