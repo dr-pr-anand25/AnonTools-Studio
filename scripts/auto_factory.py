@@ -322,7 +322,7 @@ def build_zip_bundle(out_zip, spec, html_code):
         zf.writestr("01_Client_Templates_and_SOP.md", templates_md)
         zf.writestr("02_Scenario_Matrix.csv", "\n".join(csv_rows) + "\n")
         zf.writestr("03_Offline_Calculator.html", html_code)
-        zf.writestr("04_Batch_Estimator_CLI.py", py_tool)
+        zf.writestr("04_Batch_Estimator_CLI.py", py_tool + '\ninput("\\nPress Enter to exit...")\n')
 
 def register_in_config(spec, mvp_folder, zip_name, cover_name):
     with open(CONFIG_FILE, "r", encoding="utf-8-sig") as f:
