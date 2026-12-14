@@ -86,6 +86,7 @@
           '<th style="padding:5px 7px;border:1px solid #e2e8f0;color:#16a34a;text-align:left;">Paid Pro ZIP</th></tr></thead><tbody>' + trHtml + '</tbody></table></div>' +
       '<div style="text-align:center;font-weight:800;font-size:0.98rem;color:#0f172a;margin-bottom:2px;">Optional Pro Toolkit: ' + item.title + '</div>' +
       '<div style="text-align:center;font-size:0.76rem;color:#475569;margin-bottom:8px;">The web tool on the left is 100% free forever. Unlock the full offline ZIP bundle below:</div>' +
+      ((item.title && item.title.toLowerCase().indexOf('python') !== -1) ? '<div style="background-color:#fffbeb;border:1px solid #f59e0b;padding:6px 10px;margin-bottom:8px;font-size:0.78rem;color:#92400e;border-radius:6px;text-align:center;">&#9888;&#65039; <strong>Compatibility Notice:</strong> This toolkit works <strong>only for Python programming</strong> courses.</div>' : '') +
       '<div style="background:#fff;border:1px solid #e2e8f0;border-radius:8px;padding:9px 11px;margin-bottom:8px;font-size:0.78rem;color:#334155;">' +
         '<div style="margin-bottom:4px;"><strong style="color:#0f172a;">👤 For:</strong> ' + item.who + '</div>' +
         '<div style="margin-bottom:4px;"><strong style="color:#0f172a;">🎯 Solves:</strong> ' + item.problem + '</div>' +
@@ -122,3 +123,4 @@
     rightPane.innerHTML = '<div style="padding:10px;background:#fef2f2;color:#b91c1c;border:1px solid #fecaca;border-radius:8px;font-size:0.82rem;">Checkout loader notice: ' + err.message + '</div>';
   });
 })();
+
