@@ -86,20 +86,13 @@ def query_local_llm(prompt):
             pass
     # 2. Local LM Studio (1234) or auto-started Ollama (11434)
     ensure_ollama_running()
-    u_lms = "http://" + "127.0.0.1" + ":1234/v1/chat/completions"
-    u_oll = "http://" + "127.0.0.1" + ":11434/v1/chat/completions"
-    endpoints = [
-        (u_lms, "local-model"),
-        (u_oll, "qwen2.5-coder:7b"),
-        (u_oll, "llama3.2"),
-        (u_oll, "llama3"),
-    ]
-    for url, model in endpoints:
+    u_oll_gen = "http://" + "127.0.0.1" + ":11434/api/generate"
+    for model in ["qwen2.5-coder:7b", "llama3.2", "llama3"]:
         try:
-            payload = json.dumps({"model": model, "messages": [{"role": "user", "content": prompt}], "temperature": 0.25}).encode("utf-8")
-            req = urllib.request.Request(url, data=payload, headers={"Content-Type": "application/json"})
-            with urllib.request.urlopen(req, timeout=110) as resp:
-                return json.loads(resp.read().decode("utf-8"))["choices"][0]["message"]["content"]
+            payload = json.dumps({"model": model, "prompt": prompt, "format": "json", "stream": False}).encode("utf-8")
+            req = urllib.request.Request(u_oll_gen, data=payload, headers={"Content-Type": "application/json"})
+            with urllib.request.urlopen(req, timeout=120) as resp:
+                return json.loads(resp.read().decode("utf-8")).get("response", "")
         except Exception:
             continue
     return None
