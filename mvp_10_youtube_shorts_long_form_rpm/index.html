@@ -7,55 +7,62 @@
   <style>
     body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: #0f172a; color: #f8fafc; }
     .tool-wrap { padding: 14px 16px; }
-    h1 { font-size: 1.25rem; margin: 0 0 4px; color: #38bdf8; }
-    p.sub { font-size: 0.85rem; color: #94a3b8; margin: 0 0 12px; }
-    label { display: block; font-size: 0.78rem; color: #cbd5e1; margin: 8px 0 4px; font-weight: 600; }
-    input[type="number"] { width: 100%; box-sizing: border-box; padding: 8px 10px; border-radius: 8px; border: 1px solid #334155; background: #1e293b; color: #fff; font-size: 0.95rem; }
+    h1 { font-size: 1.22rem; margin: 0 0 4px; color: #38bdf8; }
+    p.sub { font-size: 0.84rem; color: #94a3b8; margin: 0 0 10px; }
+    label { display: block; font-size: 0.76rem; color: #cbd5e1; margin: 8px 0 4px; font-weight: 600; }
+    input[type="number"] { width: 100%; box-sizing: border-box; padding: 7px 10px; border-radius: 8px; border: 1px solid #334155; background: #1e293b; color: #fff; font-size: 0.92rem; }
     .pill-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 4px; }
-    .opt-pill { padding: 6px 12px; border-radius: 999px; background: #1e293b; border: 1px solid #334155; font-size: 0.8rem; cursor: pointer; user-select: none; }
+    .opt-pill { padding: 6px 12px; border-radius: 999px; background: #1e293b; border: 1px solid #334155; font-size: 0.78rem; cursor: pointer; user-select: none; }
     .opt-pill.active { background: #0284c7; border-color: #38bdf8; color: #fff; font-weight: 600; }
-    .kpi-box { margin-top: 14px; padding: 12px; border-radius: 10px; background: #1e293b; border: 1px solid #38bdf8; }
-    .kpi-title { font-size: 0.75rem; text-transform: uppercase; color: #94a3b8; }
-    .kpi-val { font-size: 1.6rem; font-weight: 800; color: #34d399; margin-top: 2px; }
+    .kpi-box { margin-top: 12px; padding: 11px 12px; border-radius: 10px; background: #1e293b; border: 1px solid #38bdf8; }
+    .kpi-title { font-size: 0.72rem; text-transform: uppercase; color: #94a3b8; }
+    .kpi-val { font-size: 1.55rem; font-weight: 800; color: #34d399; margin-top: 2px; }
+    .kpi-sub { font-size: 0.76rem; color: #cbd5e1; margin-top: 3px; }
   </style>
 </head>
 <body>
   <div class="tool-wrap">
-    <h1>YouTube Shorts & Long-Form RPM Revenue</h1>
-    <p class="sub">Adjust inputs and tap a tier pill for instant ROI and savings estimates.</p>
-    <label>Complexity Tier</label>
-    <div class="pill-row" id="tier-pills">
-      <span class="opt-pill active" data-mult="1.0">Starter</span>
-      <span class="opt-pill" data-mult="1.4">Growth</span>
-      <span class="opt-pill" data-mult="1.85">Agency</span>
+    <h1>YouTube Shorts &amp; Long-Form RPM Revenue</h1>
+    <p class="sub">Compare monthly AdSense + affiliate earnings across Shorts and Long-Form video niches.</p>
+    <label>Channel Niche RPM Tier</label>
+    <div class="pill-row" id="niche-pills">
+      <span class="opt-pill active" data-srpm="0.06" data-lrpm="4.20">Tech &amp; Tutorials ($4.20 RPM)</span>
+      <span class="opt-pill" data-srpm="0.11" data-lrpm="11.50">AI &amp; Finance ($11.50 RPM)</span>
+      <span class="opt-pill" data-srpm="0.04" data-lrpm="2.40">Entertainment ($2.40 RPM)</span>
     </div>
-    <label for="inp1">Weekly Hours / Volume</label>
-    <input id="inp1" type="number" value="20" min="1" />
-    <label for="inp2">Hourly Value / Unit Rate ($)</label>
-    <input id="inp2" type="number" value="45" min="1" />
+    <label for="sviews">Monthly Shorts Views</label>
+    <input id="sviews" type="number" value="500000" min="0" step="10000" />
+    <label for="lviews">Monthly Long-Form Views</label>
+    <input id="lviews" type="number" value="60000" min="0" step="5000" />
     <div class="kpi-box">
-      <div class="kpi-title">Estimated Monthly Value</div>
+      <div class="kpi-title">Estimated Monthly AdSense Revenue</div>
       <div class="kpi-val" id="kpi-out">$0</div>
+      <div class="kpi-sub" id="kpi-break">Shorts: $0 | Long-Form: $0 | Annual: $0</div>
     </div>
   </div>
   <script>
-    var mult = 1.0;
+    var sRpm = 0.06, lRpm = 4.20;
     function recalc() {
-      var v1 = parseFloat(document.getElementById("inp1").value) || 0;
-      var v2 = parseFloat(document.getElementById("inp2").value) || 0;
-      var total = Math.round(v1 * v2 * 4.33 * mult);
-      document.getElementById("kpi-out").textContent = "$" + total.toLocaleString();
+      var sv = parseFloat(document.getElementById("sviews").value) || 0;
+      var lv = parseFloat(document.getElementById("lviews").value) || 0;
+      var sRev = (sv / 1000.0) * sRpm;
+      var lRev = (lv / 1000.0) * lRpm;
+      var tot = Math.round(sRev + lRev);
+      document.getElementById("kpi-out").textContent = "$" + tot.toLocaleString() + "/mo";
+      document.getElementById("kpi-break").textContent =
+        "Shorts: $" + Math.round(sRev).toLocaleString() + " | Long-Form: $" + Math.round(lRev).toLocaleString() + " | Annual: $" + (tot * 12).toLocaleString();
     }
-    document.querySelectorAll("#tier-pills .opt-pill").forEach(function(el) {
+    document.querySelectorAll("#niche-pills .opt-pill").forEach(function(el) {
       el.addEventListener("click", function() {
-        document.querySelectorAll("#tier-pills .opt-pill").forEach(function(p) { p.classList.remove("active"); });
+        document.querySelectorAll("#niche-pills .opt-pill").forEach(function(p) { p.classList.remove("active"); });
         el.classList.add("active");
-        mult = parseFloat(el.getAttribute("data-mult")) || 1.0;
+        sRpm = parseFloat(el.getAttribute("data-srpm")) || 0.06;
+        lRpm = parseFloat(el.getAttribute("data-lrpm")) || 4.20;
         recalc();
       });
     });
-    document.getElementById("inp1").addEventListener("input", recalc);
-    document.getElementById("inp2").addEventListener("input", recalc);
+    document.getElementById("sviews").addEventListener("input", recalc);
+    document.getElementById("lviews").addEventListener("input", recalc);
     recalc();
   </script>
   <script src="../assets/checkout.js?v=20261213v4" data-product="tool_kit_10"></script>

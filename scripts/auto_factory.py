@@ -63,11 +63,56 @@ def query_local_llm(prompt):
             continue
     return None
 
+def domain_smart_spec(idea_title, num):
+    low = idea_title.lower()
+    clean_slug = re.sub(r"[^a-z0-9]+", "_", low).strip("_")[:28].strip("_") or ("smart_tool_" + str(num))
+    disp = idea_title[:44].rsplit(" ", 1)[0] if len(idea_title) > 44 else idea_title
+    if any(k in low for k in ["breach", "security", "cve", "vuln", "exploit", "malware", "risk", "token", "secret"]):
+        return {
+            "short_slug": clean_slug, "product_key": f"tool_kit_{num:02d}", "bundle_name": f"Security_Audit_Kit_{num:02d}",
+            "display_title": disp, "subtitle": "Estimate breach exposure cost, incident response hours, and secret-rotation ROI.",
+            "price_usd": 19, "pill_label": "Infrastructure Scale",
+            "pills": [{"label": "Startup (<25 Devs)", "mult": 1.0}, {"label": "Growth (25-150 Devs)", "mult": 2.4}, {"label": "Enterprise (150+)", "mult": 5.0}],
+            "input1_label": "Active Repositories / Services", "input1_default": 18,
+            "input2_label": "Avg Downtime / Incident Cost ($/hr)", "input2_default": 450,
+            "metric_label": "Estimated Annual Breach Risk Avoided"
+        }
+    if any(k in low for k in ["cloud", "aws", "rust", "dram", "cpu", "server", "infra", "bill", "cost"]):
+        return {
+            "short_slug": clean_slug, "product_key": f"tool_kit_{num:02d}", "bundle_name": f"Cloud_FinOps_Kit_{num:02d}",
+            "display_title": disp, "subtitle": "Calculate monthly cloud compute savings from runtime optimization and right-sizing.",
+            "price_usd": 19, "pill_label": "Optimization Strategy",
+            "pills": [{"label": "Right-Sizing (25% Cut)", "mult": 0.25}, {"label": "Spot + Caching (45% Cut)", "mult": 0.45}, {"label": "Rust/Runtime Rewrite (70% Cut)", "mult": 0.70}],
+            "input1_label": "Monthly Cloud Compute Spend ($)", "input1_default": 4500,
+            "input2_label": "Active Microservices / Nodes", "input2_default": 12,
+            "metric_label": "Projected Annual Infrastructure Savings"
+        }
+    if any(k in low for k in ["agent", "llm", "ai", "claude", "gemini", "gpt", "mcp", "coding"]):
+        return {
+            "short_slug": clean_slug, "product_key": f"tool_kit_{num:02d}", "bundle_name": f"AI_Agent_Ops_Kit_{num:02d}",
+            "display_title": disp, "subtitle": "Model engineering hours saved vs. API token spend for autonomous AI agent workflows.",
+            "price_usd": 19, "pill_label": "Agent Autonomy Level",
+            "pills": [{"label": "Copilot Assist (1.2x)", "mult": 1.2}, {"label": "PR & QA Agent (1.8x)", "mult": 1.8}, {"label": "Multi-Agent Swarm (2.6x)", "mult": 2.6}],
+            "input1_label": "Engineering Hours Automated / Week", "input1_default": 15,
+            "input2_label": "Loaded Developer Hourly Rate ($)", "input2_default": 65,
+            "metric_label": "Net Monthly Engineering Value Created"
+        }
+    return {
+        "short_slug": clean_slug, "product_key": f"tool_kit_{num:02d}", "bundle_name": f"Pro_Workflow_Kit_{num:02d}",
+        "display_title": disp, "subtitle": "Quantify recurring workflow time saved and net operational ROI across team tiers.",
+        "price_usd": 15, "pill_label": "Deployment Scope",
+        "pills": [{"label": "Solo Creator", "mult": 1.0}, {"label": "Small Team (5x)", "mult": 2.2}, {"label": "Agency / Org (15x)", "mult": 4.5}],
+        "input1_label": "Automated Runs / Tasks per Week", "input1_default": 25,
+        "input2_label": "Value per Completed Task ($)", "input2_default": 20,
+        "metric_label": "Estimated Monthly Workflow ROI"
+    }
+
 def generate_spec(idea_title, num):
     prompt = (
         'Create a JSON spec for a micro-SaaS calculator based on: "' + idea_title + '". '
+        'NEVER use generic labels like "Weekly Hours / Volume" or "Hourly Value". '
         'Return ONLY valid JSON with keys: short_slug, product_key, bundle_name, display_title, '
-        'subtitle, price_usd (19), pill_label, pills (3 items with label and mult), '
+        'subtitle, price_usd (9, 15, or 19), pill_label, pills (3 items with label and mult), '
         'input1_label, input1_default, input2_label, input2_default, metric_label.'
     )
     raw = query_local_llm(prompt)
@@ -75,29 +120,13 @@ def generate_spec(idea_title, num):
         m = re.search(r"\{.*\}", raw, re.S)
         if m:
             try:
-                return json.loads(m.group(0))
+                spec = json.loads(m.group(0))
+                banned = ["weekly hours / volume", "hourly value / unit rate"]
+                if not any(b in (spec.get("input1_label", "") + spec.get("input2_label", "")).lower() for b in banned):
+                    return spec
             except Exception:
                 pass
-    clean_slug = re.sub(r"[^a-z0-9]+", "_", idea_title.lower()).strip("_")[:28].strip("_")
-    return {
-        "short_slug": clean_slug or ("smart_estimator_" + str(num)),
-        "product_key": "tool_kit_" + f"{num:02d}",
-        "bundle_name": "Pro_Workflow_Kit_" + f"{num:02d}",
-        "display_title": idea_title[:44].rsplit(" ", 1)[0] if len(idea_title) > 44 else idea_title,
-        "subtitle": "Adjust inputs and tap a tier pill for instant ROI and savings estimates.",
-        "price_usd": 19,
-        "pill_label": "Complexity Tier",
-        "pills": [
-            {"label": "Starter", "mult": 1.0},
-            {"label": "Growth", "mult": 1.4},
-            {"label": "Agency", "mult": 1.85}
-        ],
-        "input1_label": "Weekly Hours / Volume",
-        "input1_default": 20,
-        "input2_label": "Hourly Value / Unit Rate ($)",
-        "input2_default": 45,
-        "metric_label": "Estimated Monthly Value"
-    }
+    return domain_smart_spec(idea_title, num)
 
 def build_html(spec):
     pills = []
