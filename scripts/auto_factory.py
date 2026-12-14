@@ -86,11 +86,13 @@ def query_local_llm(prompt):
             pass
     # 2. Local LM Studio (1234) or auto-started Ollama (11434)
     ensure_ollama_running()
+    u_lms = "http://" + "127.0.0.1" + ":1234/v1/chat/completions"
+    u_oll = "http://" + "127.0.0.1" + ":11434/v1/chat/completions"
     endpoints = [
-        ("http://127.0.0", "local-model"),
-        ("http://127.0.0", "qwen2.5-coder:7b"),
-        ("http://127.0.0", "llama3.2"),
-        ("http://127.0.0", "llama3"),
+        (u_lms, "local-model"),
+        (u_oll, "qwen2.5-coder:7b"),
+        (u_oll, "llama3.2"),
+        (u_oll, "llama3"),
     ]
     for url, model in endpoints:
         try:
