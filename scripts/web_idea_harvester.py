@@ -11,7 +11,7 @@ BUILD_KEYWORDS = [
     "automation", "workflow", "template", "saas", "micro-saas", "agent",
     "freelance", "client", "scraper", "extension", "checklist", "tracker", "tool", "cost"
 ]
-BLOCK_WORDS = ["survey", "captcha", "casino", "crypto giveaway", "watch ads", "ponzi"]
+BLOCK_WORDS = ["survey", "captcha", "casino", "crypto giveaway", "watch ads", "ponzi", "conjecture", "pull request", "acquires", "hiring", "recruiter", "patch tuesday", "game on mobile"]
 
 def fetch_text(url, timeout=12):
     req = urllib.request.Request(url, headers=HEADERS)

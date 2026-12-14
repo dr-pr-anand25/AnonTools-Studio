@@ -97,6 +97,30 @@ def query_local_llm(prompt):
             continue
     return None
 
+def vet_idea_commercial_value(idea_title):
+    prompt = (
+        'You are a strict SaaS product manager. Evaluate if this idea can become a genuinely useful '
+        'calculator + offline toolkit that professionals will pay $15-$29 for: "' + idea_title + '". '
+        'Reject pure news headlines, academic math, or vague hype. '
+        'Return ONLY JSON: {"worth_building": true/false, "value_score": 1-10, "target_buyer": "...", "reason": "..."}'
+    )
+    raw = query_local_llm(prompt)
+    if raw:
+        m = re.search(r"\{.*\}", raw, re.S)
+        if m:
+            try:
+                res = json.loads(m.group(0))
+                if not res.get("worth_building", False) or int(res.get("value_score", 0)) < 8:
+                    print("[REJECTED LOW-VALUE IDEA] " + idea_title + " -> " + str(res.get("reason", "Score < 8")))
+                    return False
+                print("[APPROVED HIGH-VALUE IDEA] Score " + str(res.get("value_score")) + "/10 for " + str(res.get("target_buyer")))
+                return True
+            except Exception:
+                pass
+    # Fallback keyword gate if LLM unavailable
+    commercial_terms = ["pricing", "margin", "cost", "bill", "tax", "audit", "breach", "retainer", "acos", "rpm", "churn", "roi", "quote", "invoice", "cloud", "aws"]
+    return any(t in idea_title.lower() for t in commercial_terms)
+
 def domain_smart_spec(idea_title, num):
     low = idea_title.lower()
     clean_slug = re.sub(r"[^a-z0-9]+", "_", low).strip("_")[:28].strip("_") or ("smart_tool_" + str(num))
@@ -326,9 +350,16 @@ def register_in_config(spec, mvp_folder, zip_name, cover_name):
 def run_factory():
     if already_ran_today():
         return
-    idea = pop_next_roadmap_idea()
+    idea = None
+    for _ in range(15):
+        cand = pop_next_roadmap_idea()
+        if not cand:
+            break
+        if vet_idea_commercial_value(cand):
+            idea = cand
+            break
     if not idea:
-        print("[INFO] No unchecked ideas left in IDEAS_ROADMAP.md.")
+        print("[INFO] No high-value commercial ideas passed vetting today.")
         return
     num = get_next_mvp_number()
     spec = generate_spec(idea, num)
