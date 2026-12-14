@@ -319,6 +319,9 @@ def run_factory():
         subprocess.run(["python", SYNC_SCRIPT], cwd=REPO_DIR, check=False)
     mark_ran_today(mvp_folder)
     print("[OK] Auto-Factory built " + mvp_folder + " + " + zip_name + " + " + cover_name + " and synced payments!")
+    prompt_script = os.path.join(REPO_DIR, "scripts", "post_build_prompt.py")
+    if os.path.exists(prompt_script) and os.environ.get("EMO_NO_POPUP") != "1":
+        subprocess.Popen(["pythonw", prompt_script], cwd=REPO_DIR)
 
 if __name__ == "__main__":
     run_factory()
