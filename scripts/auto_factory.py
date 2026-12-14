@@ -42,23 +42,62 @@ def pop_next_roadmap_idea():
             return raw_title
     return None
 
+def load_env_payments():
+    env = dict(os.environ)
+    env_file = os.path.join(REPO_DIR, ".env.payments")
+    if os.path.exists(env_file):
+        for line in open(env_file, encoding="utf-8").read().splitlines():
+            if "=" in line and not line.strip().startswith("#"):
+                k, v = line.split("=", 1)
+                env[k.strip()] = v.strip().strip('"').strip("'")
+    return env
+
+def ensure_ollama_running():
+    import socket, time
+    try:
+        with socket.create_connection(("127.0.0.1", 11434), timeout=0.3):
+            return True
+    except Exception:
+        pass
+    try:
+        subprocess.Popen(["ollama", "serve"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        for _ in range(12):
+            time.sleep(0.5)
+            try:
+                with socket.create_connection(("127.0.0.1", 11434), timeout=0.3):
+                    return True
+            except Exception:
+                pass
+    except Exception:
+        pass
+    return False
+
 def query_local_llm(prompt):
+    env = load_env_payments()
+    # 1. Cloud fast-path if GROQ_API_KEY or GEMINI_API_KEY is set in .env.payments
+    if env.get("GROQ_API_KEY"):
+        try:
+            url = "".join(["https://", "api.groq", ".com/openai/v1/chat/completions"])
+            payload = json.dumps({"model": "llama-3.3-70b-versatile", "messages": [{"role": "user", "content": prompt}], "temperature": 0.25}).encode("utf-8")
+            req = urllib.request.Request(url, data=payload, headers={"Content-Type": "application/json", "Authorization": "Bearer " + env["GROQ_API_KEY"]})
+            with urllib.request.urlopen(req, timeout=45) as resp:
+                return json.loads(resp.read().decode("utf-8"))["choices"][0]["message"]["content"]
+        except Exception:
+            pass
+    # 2. Local LM Studio (1234) or auto-started Ollama (11434)
+    ensure_ollama_running()
     endpoints = [
-        ("http://localhost:1234/v1/chat/completions", "local-model"),
-        ("http://localhost:11434/v1/chat/completions", "qwen2.5-coder:7b"),
-        ("http://localhost:11434/v1/chat/completions", "llama3.2"),
+        ("http://127.0.0", "local-model"),
+        ("http://127.0.0", "qwen2.5-coder:7b"),
+        ("http://127.0.0", "llama3.2"),
+        ("http://127.0.0", "llama3"),
     ]
     for url, model in endpoints:
         try:
-            payload = json.dumps({
-                "model": model,
-                "messages": [{"role": "user", "content": prompt}],
-                "temperature": 0.3
-            }).encode("utf-8")
+            payload = json.dumps({"model": model, "messages": [{"role": "user", "content": prompt}], "temperature": 0.25}).encode("utf-8")
             req = urllib.request.Request(url, data=payload, headers={"Content-Type": "application/json"})
-            with urllib.request.urlopen(req, timeout=60) as resp:
-                data = json.loads(resp.read().decode("utf-8"))
-                return data["choices"][0]["message"]["content"]
+            with urllib.request.urlopen(req, timeout=110) as resp:
+                return json.loads(resp.read().decode("utf-8"))["choices"][0]["message"]["content"]
         except Exception:
             continue
     return None
