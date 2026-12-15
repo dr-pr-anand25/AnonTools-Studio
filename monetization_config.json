@@ -406,7 +406,7 @@
     "nptel_exam_factory": {
       "title": "NPTEL-Style Anti-Cheat Exam & Viva-Voce Studio (+ Excel Gradebook)",
       "usd_price": "$49",
-      "zip": "Teacher Exam Studio (Choose All MCQs, All Fill-in-the-Blanks, All Short Answer, or Mixed + Custom Question Count), Shareable Anti-Cheat Student Exam HTML (Balanced Options, Timer, Tab-Switch Lock, Roll-No Shuffle), Live Viva Randomizer, Formatted Excel (.xlsx) Gradebook, Run-Exam-Studio.bat, + 10 Pro AI Prompts & FAQ.",
+      "zip": "Teacher Exam Studio (Mandatory Excel/CSV Roll-No Roster, Student Roll-No Dropdown Only, Weighted Marks by Difficulty 2/3/5, All MCQs / Fill-in-Blank / Short Answer / Mixed), 1-Click Shareable HTTPS Exam URL + WhatsApp/Gmail Invite, NPTEL Question Palette, 3-Strike Tab-Switch Lock, Live Viva Randomizer, Formatted Excel (.xlsx) Gradebook, Run-Exam-Studio.bat, + 10 Pro AI Prompts & FAQ.",
       "who": "University professors, college departments, school exam coordinators, and bootcamp instructors conducting online tests and viva-voce exams.",
       "problem": "Conducting online exams via basic forms lets students copy-paste answers, switch tabs, share question order, and forces teachers to manually format Excel marksheets.",
       "altGood": "NPTEL-style proctored exam portal with timer, copy-paste/tab-switch lockdown, Roll-No question shuffling, viva randomizer, and styled 3-sheet Excel (.xlsx) export.",
