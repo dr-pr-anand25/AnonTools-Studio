@@ -216,7 +216,87 @@ def generate_spec(idea_title, num):
                 pass
     return domain_smart_spec(idea_title, num)
 
+def build_grader_html(spec):
+    title = spec["display_title"]
+    sub = spec["subtitle"]
+    pkey = spec["product_key"]
+    return f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{title} | AnonTools Studio</title>
+  <style>
+    body {{ margin: 0; font-family: system-ui, -apple-system, sans-serif; background: #0f172a; color: #f8fafc; }}
+    .tool-wrap {{ padding: 14px 16px; }}
+    h1 {{ font-size: 1.2rem; margin: 0 0 4px; color: #38bdf8; }}
+    p.sub {{ font-size: 0.83rem; color: #94a3b8; margin: 0 0 10px; }}
+    .q-lbl {{ display: block; font-size: 0.76rem; color: #cbd5e1; margin: 8px 0 4px; font-weight: 600; }}
+    .pill-row {{ display: flex; gap: 6px; flex-wrap: wrap; }}
+    .opt-pill {{ padding: 5px 10px; border-radius: 999px; background: #1e293b; border: 1px solid #334155; font-size: 0.75rem; cursor: pointer; user-select: none; }}
+    .opt-pill.active {{ background: #0284c7; border-color: #38bdf8; color: #fff; font-weight: 600; }}
+    .kpi-box {{ margin-top: 12px; padding: 11px 12px; border-radius: 10px; background: #1e293b; border: 1px solid #38bdf8; }}
+    .kpi-title {{ font-size: 0.7rem; text-transform: uppercase; color: #94a3b8; }}
+    .kpi-val {{ font-size: 1.5rem; font-weight: 800; color: #34d399; margin-top: 2px; }}
+    .kpi-sub {{ font-size: 0.75rem; color: #cbd5e1; margin-top: 3px; }}
+  </style>
+</head>
+<body>
+  <div class="tool-wrap">
+    <h1>{title}</h1>
+    <p class="sub">{sub}</p>
+    <span class="q-lbl">1. Current Automation &amp; Tooling Coverage</span>
+    <div class="pill-row" data-q="0">
+      <span class="opt-pill active" data-pts="10">Manual / Ad-Hoc (10 pts)</span>
+      <span class="opt-pill" data-pts="22">Partial Scripts (22 pts)</span>
+      <span class="opt-pill" data-pts="35">Fully Automated (35 pts)</span>
+    </div>
+    <span class="q-lbl">2. Monitoring, Audit Trail &amp; Guardrails</span>
+    <div class="pill-row" data-q="1">
+      <span class="opt-pill active" data-pts="8">No Audit Logs (8 pts)</span>
+      <span class="opt-pill" data-pts="20">Weekly Spot Checks (20 pts)</span>
+      <span class="opt-pill" data-pts="35">Real-Time Alerts (35 pts)</span>
+    </div>
+    <span class="q-lbl">3. Standard Operating Procedures &amp; Team Readiness</span>
+    <div class="pill-row" data-q="2">
+      <span class="opt-pill active" data-pts="7">Undocumented (7 pts)</span>
+      <span class="opt-pill" data-pts="18">Basic Checklist (18 pts)</span>
+      <span class="opt-pill" data-pts="30">Battle-Tested SOPs (30 pts)</span>
+    </div>
+    <div class="kpi-box">
+      <div class="kpi-title">Live Readiness Score &amp; Diagnostic Grade</div>
+      <div class="kpi-val" id="grade-out">25 / 100 ? Grade D (High Risk)</div>
+      <div class="kpi-sub" id="diag-sub">Primary Bottleneck: Manual workflow &amp; missing automated guardrails.</div>
+    </div>
+  </div>
+  <script>
+    var pts =;
+    function recalc() {{
+      var tot = pts[0] + pts[1] + pts[2];
+      var g = tot >= 85 ? "Grade A (Production Ready)" : tot >= 65 ? "Grade B (Solid, Minor Gaps)" : tot >= 45 ? "Grade C (Needs Optimization)" : "Grade D (High Leakage / Risk)";
+      var weak = pts[0] <= pts[1] && pts[0] <= pts[2] ? "Automating core execution steps" : (pts[1] <= pts[2] ? "Adding real-time audit & alert guardrails" : "Standardizing SOPs & repeatable templates");
+      document.getElementById("grade-out").textContent = tot + " / 100 ? " + g;
+      document.getElementById("diag-sub").textContent = "Top Priority Fix: " + weak + ".";
+    }}
+    document.querySelectorAll(".pill-row").forEach(function(row) {{
+      var qIdx = parseInt(row.getAttribute("data-q"), 10);
+      row.querySelectorAll(".opt-pill").forEach(function(el) {{
+        el.addEventListener("click", function() {{
+          row.querySelectorAll(".opt-pill").forEach(function(p) {{ p.classList.remove("active"); }});
+          el.classList.add("active");
+          pts[qIdx] = parseInt(el.getAttribute("data-pts"), 10) || 0;
+          recalc();
+        }});
+      }});
+    }});
+    recalc();
+  </script>
+  <script src="../assets/checkout.js?v=20261214v6" data-product="{pkey}"></script>
+</body>
+</html>"""
+
 def build_html(spec):
+    if any(w in (spec.get("display_title", "") + spec.get("short_slug", "")).lower() for w in ["audit", "grader", "readiness", "security", "breach", "compliance", "diagnostic"]): return build_grader_html(spec)
     pills = []
     for i, p in enumerate(spec["pills"]):
         cls = "opt-pill active" if i == 0 else "opt-pill"
