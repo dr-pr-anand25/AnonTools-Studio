@@ -57,3 +57,8 @@
 - **Calculator vs. 0?100 Grader Selection Rule:** Choose the interactive UI format strictly based on the product's core question:
   - **Quantitative Math Calculator:** Mandatory whenever the product computes concrete dollars, hours, percentages, or unit economics (`cost`, `bill`, `margin`, `acos`, `rpm`, `rate`, `churn`, `pricing`, `hours`, `savings`).
   - **0?100 Interactive Diagnostic Grader:** Mandatory whenever the product evaluates qualitative maturity, security posture, compliance, or workflow readiness (`readiness`, `security`, `breach`, `compliance`, `maturity`, `scorecard`, `grader`) where the user lacks raw financial figures.
+
+## Tiered Pricing Rule ($5 Impulse Entry Tier)
+- Price general-consumer, single-utility, or lower-urgency tools at **$5 USD** (converted to live INR) to maximize impulse conversions.
+- Reserve **$15-$79 USD** pricing for B2B, institutional, and multi-file workflow automation toolkits.
+- Keep free hub directory card titles free of price tags (($XX)) so visitors click into the free tool first; display Pro ZIP pricing inside the tool's checkout panel.
