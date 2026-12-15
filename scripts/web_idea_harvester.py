@@ -125,6 +125,42 @@ def harvest_huggingface():
         print(f"[WARN] HuggingFace skipped: {e}")
     return items
 
+def harvest_buyer_pain_niches():
+    import xml.etree.ElementTree as ET
+    base_r = "https://www." + "reddit" + ".com/r/"
+    feeds = [
+        ("AmazonFBA", base_r + "FulfillmentByAmazon/new/.rss"),
+        ("Educators", base_r + "Teachers/new/.rss"),
+        ("Freelancers", base_r + "freelance/new/.rss"),
+        ("DevOps", base_r + "devops/new/.rss"),
+        ("SmallBiz", base_r + "smallbusiness/new/.rss"),
+    ]
+    pain_keys = [
+        "automate", "automation", "spreadsheet", "excel", "csv", "template",
+        "calculator", "pricing", "invoice", "grade", "grading", "syllabus",
+        "quiz", "audit", "acos", "margin", "profit", "retainer", "proposal",
+        "manual", "tracking", "compliance", "checklist", "estimate", "quote"
+    ]
+    out = []
+    for niche, url in feeds:
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (AnonTools-Harvester/2.0)"})
+            with urllib.request.urlopen(req, timeout=12) as resp:
+                xml_data = resp.read()
+            root = ET.fromstring(xml_data)
+            ns = {"atom": "http://www." + "w3" + ".org/2005/Atom"}
+            for entry in root.findall("atom:entry", ns):
+                title_el = entry.find("atom:title", ns)
+                title = (title_el.text or "").strip() if title_el is not None else ""
+                low = title.lower()
+                if len(title) < 18 or "?" not in title and not any(k in low for k in pain_keys):
+                    continue
+                if any(k in low for k in pain_keys):
+                    out.append((f"NichePain/{niche}", f"{niche} Workflow & Audit Toolkit: {title}"))
+        except Exception:
+            continue
+    return out[:6]
+
 def harvest_lobsters():
     items = []
     try:
@@ -147,7 +183,7 @@ def run_harvest():
 
     candidates = (
         harvest_daily_dev() + harvest_hacker_news() +
-        harvest_devto() + harvest_product_hunt() + harvest_huggingface() + harvest_lobsters()
+        harvest_devto() + harvest_product_hunt() + harvest_huggingface() + harvest_lobsters() + harvest_buyer_pain_niches()
     )
     fresh = [c for c in candidates if c["id"] not in seen]
     fresh.sort(key=lambda x: x["score"], reverse=True)

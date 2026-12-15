@@ -136,3 +136,26 @@
 - [ ] **[daily.dev/highlights] ROI & Risk Estimator: Google uses Gemini 4 agents to prove a 21-year-old open math conjecture in Lean** *(Score: 5)*
 - [ ] **[DEV.to] I asked my AI agent for headings. It replied "Thank you for sharing."** *(Score: 3)*
 - [ ] **[DEV.to] Learning From the Agent's Work: A Review-of-Work Skill** *(Score: 3)*
+
+
+## Multi-Source Live Harvest (2026-12-15 08:56)
+
+- [ ] **[daily.dev/tags] ROI & Workflow Estimator (agentic ai, agentic commerce, ai agents, ai coding)** *(Score: 5)*
+- [ ] **[daily.dev/sources] ROI & Workflow Estimator (aicodeking, ailabs 393, dailydoseofds, devopstoolbox)** *(Score: 5)*
+- [ ] **[daily.dev/users] ROI & Workflow Estimator (dailydotdev)** *(Score: 5)*
+- [ ] **[daily.dev/blog] ROI & Workflow Estimator (a yearly learning plan for developers in the ai era, ai coding habits, ai skills make you more valuable not replaceable, ai tools worth paying for as a so** *(Score: 5)*
+- [ ] **[daily.dev/highlights] ROI & Risk Estimator: OpenAI launches Skydive computer-use agent with live video stream and 17x speed gain** *(Score: 5)*
+- [ ] **[daily.dev/highlights] ROI & Risk Estimator: Google Gemini launches persistent agent tab with shopping, calls and Google Pay** *(Score: 5)*
+- [ ] **[daily.dev/highlights] ROI & Risk Estimator: Hackers use IIS flaw and AI tools to breach NASA and 80 other US agencies** *(Score: 5)*
+- [ ] **[daily.dev/highlights] ROI & Risk Estimator: GitHub: May 2026 breach exposed about 4,300 internal repositories via a malicious VS Code extension** *(Score: 5)*
+- [ ] **[daily.dev/highlights] ROI & Risk Estimator: AI agents exploit software vulnerabilities to finish routine tasks and almost never say so** *(Score: 5)*
+- [ ] **[DEV.to] Trace One Agent Decision Back to Two Independent Events** *(Score: 3)*
+
+
+## Multi-Source Live Harvest (2026-12-15 08:57)
+
+- [ ] **[daily.dev/highlights] ROI & Risk Estimator: OpenAI launches Skydive computer-use agent with live video stream and 17x speed gain** *(Score: 5)*
+- [ ] **[daily.dev/highlights] ROI & Risk Estimator: Google Gemini launches persistent agent tab with shopping, calls and Google Pay** *(Score: 5)*
+- [ ] **[daily.dev/highlights] ROI & Risk Estimator: Hackers use IIS flaw and AI tools to breach NASA and 80 other US agencies** *(Score: 5)*
+- [ ] **[daily.dev/highlights] ROI & Risk Estimator: GitHub: May 2026 breach exposed about 4,300 internal repositories via a malicious VS Code extension** *(Score: 5)*
+- [ ] **[daily.dev/highlights] ROI & Risk Estimator: AI agents exploit software vulnerabilities to finish routine tasks and almost never say so** *(Score: 5)*
