@@ -1,4 +1,4 @@
-﻿import os, re, json, zipfile, subprocess, urllib.request
+import os, re, json, zipfile, subprocess, urllib.request
 from datetime import datetime
 
 REPO_DIR = r"E:\GITHUB\Earn-Money-Online"
@@ -270,7 +270,7 @@ def build_grader_html(spec):
     </div>
   </div>
   <script>
-    var pts =;
+    var pts = [10, 8, 7];
     function recalc() {{
       var tot = pts[0] + pts[1] + pts[2];
       var g = tot >= 85 ? "Grade A (Production Ready)" : tot >= 65 ? "Grade B (Solid, Minor Gaps)" : tot >= 45 ? "Grade C (Needs Optimization)" : "Grade D (High Leakage / Risk)";
