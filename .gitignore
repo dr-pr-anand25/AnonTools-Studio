@@ -11,3 +11,6 @@ products_to_sell/
 __pycache__/
 *.pyc
 
+
+promo_kits/
+
