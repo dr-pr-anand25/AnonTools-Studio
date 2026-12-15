@@ -402,6 +402,40 @@
             "inr_price": "₹3,599",
             "razorpay_checkout_url": "https://rzp.io/rzp/BEJXvqv",
             "dodo_checkout_url": "https://test.checkout.dodopayments.com/buy/pdt_0Nu4xAE7vsWTDZh2fcmWn?quantity=1"
+        },
+        "nptel_exam_factory": {
+            "title": "NPTEL-Style Anti-Cheat Exam & Viva-Voce Studio (+ Excel Gradebook)",
+            "usd_price": "$49",
+            "zip": "Full Teacher Exam Generator (Streamlit), Shareable Anti-Cheat Student Exam HTML (Timer, Tab-Switch Lock, No Copy/Paste, NPTEL Question Palette, Roll-No Shuffle), Live Viva-Voce Randomizer, Formatted 3-Sheet Excel (.xlsx) Gradebook Builder, 1-Click Run-Exam-Studio.bat, + 10 Pro AI Prompts & FAQ.",
+            "who": "University professors, college departments, school exam coordinators, and bootcamp instructors conducting online tests and viva-voce exams.",
+            "problem": "Conducting online exams via basic forms lets students copy-paste answers, switch tabs, share question order, and forces teachers to manually format Excel marksheets.",
+            "altGood": "NPTEL-style proctored exam portal with timer, copy-paste/tab-switch lockdown, Roll-No question shuffling, viva randomizer, and styled 3-sheet Excel (.xlsx) export.",
+            "altBad": "Using unproctored Google Forms where students cheat easily and spending hours formatting marksheets in Excel.",
+            "comparison": [
+                [
+                    "Exam Interface & Proctoring",
+                    "Basic semester time-savings preview",
+                    "Full NPTEL/GATE Question Palette + Countdown Timer + Anti-Cheat Lockdown"
+                ],
+                [
+                    "Cheating Prevention",
+                    "None",
+                    "Blocks Copy/Paste/Right-Click, counts Tab Switches (auto-submits at 3), shuffles per Roll No"
+                ],
+                [
+                    "Viva-Voce & Grading",
+                    "Manual",
+                    "Live Roll-No Viva Randomizer + Auto-Grading + Negative Marking Toggle"
+                ],
+                [
+                    "Results Export",
+                    "None",
+                    "Formatted 3-Sheet Excel (.xlsx) Marksheet, Item Analysis & Class Summary"
+                ]
+            ],
+            "inr_price": "₹4,521",
+            "razorpay_checkout_url": "https://rzp.io/rzp/9wuWNFcU",
+            "dodo_checkout_url": "https://test.checkout.dodopayments.com/buy/pdt_0Nu70CKXP0a3fC3aGJvfD?quantity=1"
         }
     }
 }
