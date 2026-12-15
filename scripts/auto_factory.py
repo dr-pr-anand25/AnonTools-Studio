@@ -296,7 +296,10 @@ def build_grader_html(spec):
 </html>"""
 
 def build_html(spec):
-    if any(w in (spec.get("display_title", "") + spec.get("short_slug", "")).lower() for w in ["audit", "grader", "readiness", "security", "breach", "compliance", "diagnostic"]): return build_grader_html(spec)
+    txt_chk = (spec.get("display_title", "") + " " + spec.get("short_slug", "")).lower()
+    is_quant = any(q in txt_chk for q in ["cost", "bill", "margin", "acos", "rpm", "rate", "churn", "pricing", "hours", "savings", "profit"])
+    is_qual = any(w in txt_chk for w in ["grader", "readiness", "security", "breach", "compliance", "maturity", "scorecard", "diagnostic"])
+    if is_qual and not is_quant: return build_grader_html(spec)
     pills = []
     for i, p in enumerate(spec["pills"]):
         cls = "opt-pill active" if i == 0 else "opt-pill"

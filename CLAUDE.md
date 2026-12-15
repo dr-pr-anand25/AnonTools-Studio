@@ -53,3 +53,7 @@
 
 
 - **Zero Duplicate Products:** Before generating any new MVP, `auto_factory.py` must compare candidate idea keywords against all existing `mvp_*` folders, `monetization_config.json` product titles, and completed `IDEAS_ROADMAP.md` entries?automatically blocking any candidate with >= 50% keyword overlap.
+
+- **Calculator vs. 0?100 Grader Selection Rule:** Choose the interactive UI format strictly based on the product's core question:
+  - **Quantitative Math Calculator:** Mandatory whenever the product computes concrete dollars, hours, percentages, or unit economics (`cost`, `bill`, `margin`, `acos`, `rpm`, `rate`, `churn`, `pricing`, `hours`, `savings`).
+  - **0?100 Interactive Diagnostic Grader:** Mandatory whenever the product evaluates qualitative maturity, security posture, compliance, or workflow readiness (`readiness`, `security`, `breach`, `compliance`, `maturity`, `scorecard`, `grader`) where the user lacks raw financial figures.
