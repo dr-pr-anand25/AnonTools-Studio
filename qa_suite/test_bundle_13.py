@@ -50,9 +50,9 @@ def test_bundle_13_end_to_end():
         import exam_engine as ee
 
         xlsx_p, md_p = _make_sample_inputs(tmp)
-        with open(md_p, "rb") as f:
-            f.name = "sample_notes.md"
-            sents = ee.extract_teaching_material([f], "")
+        import io
+        buf = io.BytesIO(open(md_p, "rb").read()); buf.name = "sample_notes.md"
+        sents = ee.extract_teaching_material([buf], "")
         ok, req, found, min_n, msg = ee.evaluate_material_worth(sents, 10, "Mixed (MCQ + Fill + Short)", (1.0, 2.0, 5.0))
         assert ok, f"Material worth check failed unexpectedly: {msg}"
 
