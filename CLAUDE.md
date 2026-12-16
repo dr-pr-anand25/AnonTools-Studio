@@ -62,3 +62,6 @@
 - Price general-consumer, single-utility, or lower-urgency tools at **$5 USD** (converted to live INR) to maximize impulse conversions.
 - Reserve **$15-$79 USD** pricing for B2B, institutional, and multi-file workflow automation toolkits.
 - Keep free hub directory card titles free of price tags (($XX)) so visitors click into the free tool first; display Pro ZIP pricing inside the tool's checkout panel.
+
+## 6. Mandatory Automated QA Gate (`testall`)
+* **Zero Manual-Only Releases:** Whenever any new software bundle is built or modified, write an automated Playwright + Pytest verification test and run `testall` until all checks pass with zero errors before shipping to `Earn-Money-Online-Private-Vault` (keep test scripts out of customer ZIPs).
