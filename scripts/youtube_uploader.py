@@ -4,7 +4,7 @@ REPO_DIR = r"E:\GITHUB\Earn-Money-Online"
 PROMO_DIR = os.path.join(REPO_DIR, "promo_kits")
 SECRET_FILE = os.path.join(REPO_DIR, "youtube_client_secret.json")
 TOKEN_FILE = os.path.join(REPO_DIR, "youtube_token.json")
-SCOPES = ["https://googleapis.com"]
+SCOPES = ["https://www.googleapis.com/auth/youtube.upload", "https://www.googleapis.com/auth/youtube.readonly"]
 
 def get_youtube_service():
     from google.oauth2.credentials import Credentials

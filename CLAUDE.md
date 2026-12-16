@@ -72,3 +72,9 @@ Whenever a new product (mvp_XX_* and Bundle_XX_*.zip) is created:
 2. Run python scripts/sync_payments.py to generate live Dodo Payments (https://checkout.dodopayments.com/buy/pdt_...) and Razorpay (https://rzp.io/rzp/...) checkout URLs.
 3. Replace placeholder links in mvp_XX_*/index.html, root index.html, and products_to_sell/_My_Live_Storefront_Catalog.html with those exact live checkout URLs before committing.
 4. Both .git/hooks/pre-commit (scripts/check_monetization_gate.py) and .git/hooks/pre-push (	estall) enforce this automatically.
+
+## Section 8: Mandatory Auto-Promo & YouTube Shorts Publishing Rule
+Whenever any new product (mvp_XX_* and Bundle_XX_*.zip) is created (manually or via the daily Auto-Factory):
+1. Immediately generate its 30-second vertical promo kit by running makepromo <XX> (via scripts/promo_studio.py).
+2. Immediately publish the generated Short to YouTube (@CSE-AIML-Tips) by running uploadyoutube <XX> public (via scripts/youtube_uploader.py) without asking for manual confirmation.
+3. Verify the generated promo_kits/mvp_XX_*/promo_30s_vertical.mp4 exists before finishing the task.

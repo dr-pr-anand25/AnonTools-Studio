@@ -150,3 +150,18 @@ if __name__ == "__main__":
     git_push_if_changed()
 
 
+
+# --- Auto-Promo & YouTube Shorts Hook (CLAUDE.md Section 8) ---
+def auto_publish_missing_promos():
+    import re, subprocess
+    from pathlib import Path
+    root = Path(__file__).resolve().parent.parent
+    for d in sorted(root.iterdir()):
+        m = re.match(r"^mvp_(\d+)_", d.name)
+        if d.is_dir() and m:
+            num = int(m.group(1))
+            if num >= 14:
+                promo_dir = list((root / "promo_kits").glob(f"mvp_{num:02d}_*"))
+                if not promo_dir or not (promo_dir[0] / "promo_30s_vertical.mp4").exists():
+                    subprocess.run(["python", str(root / "scripts" / "promo_studio.py"), str(num)], check=False)
+                    subprocess.run(["python", str(root / "scripts" / "youtube_uploader.py"), str(num), "public"], check=False)
