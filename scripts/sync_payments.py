@@ -56,7 +56,7 @@ def create_razorpay_link(key_id, key_sec, key, title, inr_rupees, usd_str):
         "accept_partial": False,
         "reference_id": f"anontools_{key}_{inr_rupees}"[:40],
         "description": f"{title} ({usd_str} USD)",
-        "reminder_enable": False,
+        "reminder_enable": False, "callback_url": "https://dr-pr-anand25.github.io/AnonTools-Studio/thank-you.html", "callback_method": "get",
         "notes": {"product_key": key, "studio": "AnonTools Studio"},
     }
     req = urllib.request.Request(
