@@ -54,7 +54,7 @@ def create_razorpay_link(key_id, key_sec, key, title, inr_rupees, usd_str):
         "amount": inr_rupees * 100,
         "currency": "INR",
         "accept_partial": False,
-        "reference_id": f"anontools_{key}_{inr_rupees}",
+        "reference_id": f"anontools_{key}_{inr_rupees}"[:40],
         "description": f"{title} ({usd_str} USD)",
         "reminder_enable": False,
         "notes": {"product_key": key, "studio": "AnonTools Studio"},

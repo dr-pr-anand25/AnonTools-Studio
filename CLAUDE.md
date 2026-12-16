@@ -65,3 +65,10 @@
 
 ## 6. Mandatory Automated QA Gate (`testall`)
 * **Zero Manual-Only Releases:** Whenever any new software bundle is built or modified, write an automated Playwright + Pytest verification test and run `testall` until all checks pass with zero errors before shipping to `Earn-Money-Online-Private-Vault` (keep test scripts out of customer ZIPs).
+
+## Section 7: Mandatory Monetization & Checkout Link Registration Rule
+Whenever a new product (mvp_XX_* and Bundle_XX_*.zip) is created:
+1. Register its metadata key (	itle, usd_price, inr_price, zip, who, problem, ltGood, ltBad, comparison) in monetization_config.json.
+2. Run python scripts/sync_payments.py to generate live Dodo Payments (https://checkout.dodopayments.com/buy/pdt_...) and Razorpay (https://rzp.io/rzp/...) checkout URLs.
+3. Replace placeholder links in mvp_XX_*/index.html, root index.html, and products_to_sell/_My_Live_Storefront_Catalog.html with those exact live checkout URLs before committing.
+4. Both .git/hooks/pre-commit (scripts/check_monetization_gate.py) and .git/hooks/pre-push (	estall) enforce this automatically.
