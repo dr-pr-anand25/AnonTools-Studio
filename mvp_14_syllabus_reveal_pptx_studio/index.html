@@ -5,65 +5,121 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Syllabus-to-Classroom Interactive Reveal PPTX Studio | AnonTools Studio</title>
   <style>
-    body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: #0f172a; color: #f8fafc; }
-    .tool-wrap { padding: 14px 16px; }
-    h1 { font-size: 1.18rem; margin: 0 0 4px; color: #38bdf8; }
-    p.sub { font-size: 0.82rem; color: #94a3b8; margin: 0 0 10px; }
-    label { display: block; font-size: 0.75rem; color: #cbd5e1; margin: 7px 0 3px; font-weight: 600; }
-    input[type="number"] { width: 100%; box-sizing: border-box; padding: 6px 10px; border-radius: 8px; border: 1px solid #334155; background: #1e293b; color: #fff; font-size: 0.9rem; }
-    .pill-row { display: flex; gap: 7px; flex-wrap: wrap; margin-top: 4px; }
-    .opt-pill { padding: 5px 10px; border-radius: 999px; background: #1e293b; border: 1px solid #334155; font-size: 0.75rem; cursor: pointer; user-select: none; }
-    .opt-pill.active { background: #0284c7; border-color: #38bdf8; color: #fff; font-weight: 600; }
-    .kpi-box { margin-top: 10px; padding: 10px 12px; border-radius: 10px; background: #1e293b; border: 1px solid #38bdf8; }
-    .kpi-title { font-size: 0.7rem; text-transform: uppercase; color: #94a3b8; }
-    .kpi-val { font-size: 1.42rem; font-weight: 800; color: #34d399; margin-top: 2px; }
-    .kpi-sub { font-size: 0.74rem; color: #cbd5e1; margin-top: 2px; }
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f8fafc;color:#0f172a;display:flex;min-height:100vh}
+    .left{width:340px;background:#0f172a;color:#f8fafc;padding:28px 24px;display:flex;flex-direction:column;justify-content:space-between}
+    .left h1{font-size:1.35rem;line-height:1.3;margin-bottom:10px;color:#fff}
+    .left p.sub{font-size:0.86rem;color:#94a3b8;line-height:1.5;margin-bottom:18px}
+    .lbl{font-size:0.78rem;color:#cbd5e1;font-weight:600;margin:12px 0 6px;display:block}
+    .pills{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+    .pill{background:#1e293b;color:#e2e8f0;border:1px solid #334155;border-radius:999px;padding:6px 12px;font-size:0.78rem;cursor:pointer;font-weight:600}
+    .pill.active{background:#0284c7;border-color:#38bdf8;color:#fff}
+    input[type=number]{width:100%;padding:9px 12px;border-radius:8px;border:1px solid #334155;background:#1e293b;color:#fff;font-size:0.95rem;font-weight:600}
+    .stat{background:#1e293b;border:1px solid #334155;border-radius:12px;padding:16px;margin-top:20px}
+    .stat .k{font-size:0.7rem;letter-spacing:0.06em;color:#94a3b8;font-weight:700;text-transform:uppercase}
+    .stat .v{font-size:1.85rem;font-weight:800;color:#4ade80;margin:4px 0}
+    .stat .d{font-size:0.8rem;color:#cbd5e1}
+    .right{flex:1;padding:28px 36px;max-width:1060px;margin:auto}
+    .right h2{text-align:center;font-size:1.15rem;margin-bottom:14px;color:#0f172a}
+    table{width:100%;border-collapse:collapse;background:#fff;border:1px solid #e2e8f0;border-radius:10px;overflow:hidden;margin-bottom:22px;font-size:0.88rem}
+    th{background:#f1f5f9;text-align:left;padding:11px 14px;font-weight:700;color:#1e293b;border-bottom:1px solid #e2e8f0}
+    td{padding:11px 14px;border-bottom:1px solid #f1f5f9;color:#334155}
+    td:last-child,th:last-child{color:#166534;font-weight:600}
+    .card{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:20px 24px;margin-bottom:18px;font-size:0.88rem;line-height:1.65;color:#334155}
+    .card ul{list-style:none}
+    .card li{margin-bottom:8px}
+    .box-bad{background:#fef2f2;border:1px solid #fecaca;color:#991b1b;padding:10px 14px;border-radius:8px;font-size:0.85rem;margin-top:10px}
+    .box-good{background:#f0fdf4;border:1px solid #bbf7d0;color:#166534;padding:10px 14px;border-radius:8px;font-size:0.85rem;margin-top:8px}
+    .ctas{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
+    .cta-g{background:#16a34a;color:#fff;text-decoration:none;text-align:center;padding:13px;border-radius:8px;font-weight:700;font-size:0.95rem}
+    .cta-b{background:#1d4ed8;color:#fff;text-decoration:none;text-align:center;padding:13px;border-radius:8px;font-weight:700;font-size:0.95rem}
+    .foot{text-align:center;font-size:0.78rem;color:#64748b;margin-top:12px}
+    .foot a{color:#475569;margin:0 6px}
   </style>
 </head>
 <body>
-  <div class="tool-wrap">
-    <h1>Syllabus-to-Classroom Interactive Reveal PPTX Studio</h1>
-    <p class="sub">Estimate faculty grading &amp; proctoring hours saved across MCQ tests, viva-voce exams, and formatted Excel marksheets.</p>
-    <label>Assessment &amp; Proctoring Mode</label>
-    <div class="pill-row" id="mode-pills">
-      <span class="opt-pill active" data-mult="1.0">NPTEL MCQ + Timer (1.0x)</span>
-      <span class="opt-pill" data-mult="1.35">Strict Anti-Cheat + Negative Marking (1.35x)</span>
-      <span class="opt-pill" data-mult="1.5">Live Viva-Voce Randomizer + Excel (.xlsx) (1.5x)</span>
+  <div class="left">
+    <div>
+      <h1>Syllabus-to-Classroom Interactive Reveal PPTX Studio</h1>
+      <p class="sub">Estimate faculty slide-prep hours saved when turning course syllabi into 16:9 "Press Enter to Reveal Answer" PowerPoint revision decks.</p>
+      <span class="lbl">Classroom Slide Deck Mode</span>
+      <div class="pills">
+        <button class="pill active" onclick="setM(1.0,this)">15 MCQs / Unit (1.0x)</button>
+        <button class="pill" onclick="setM(1.35,this)">25 MCQs + Code Scenarios (1.35x)</button>
+        <button class="pill" onclick="setM(1.5,this)">Full Semester + Lab Viva Decks (1.5x)</button>
+      </div>
+      <label class="lbl" for="uIn">Syllabus Units per Subject</label>
+      <input id="uIn" type="number" value="5" min="1" max="12" oninput="calc()" />
+      <label class="lbl" for="qIn">Interactive Reveal MCQs per Unit</label>
+      <input id="qIn" type="number" value="15" min="5" max="40" oninput="calc()" />
+      <label class="lbl" for="sIn">Subjects / Sections Taught per Semester</label>
+      <input id="sIn" type="number" value="3" min="1" max="15" oninput="calc()" />
     </div>
-    <label for="students">Students in Class / Batch</label>
-    <input id="students" type="number" value="65" min="5" />
-    <label for="qs">Questions per Exam / Viva</label>
-    <input id="qs" type="number" value="30" min="5" />
-    <label for="exams">Tests / Internal Assessments per Semester</label>
-    <input id="exams" type="number" value="4" min="1" />
-    <div class="kpi-box">
-      <div class="kpi-title">Faculty Evaluation &amp; Proctoring Hours Saved</div>
-      <div class="kpi-val" id="kpi-out">0 Hours Saved / Semester</div>
-      <div class="kpi-sub" id="kpi-sub">0 auto-graded scripts + formatted Excel (.xlsx) marksheet</div>
+    <div class="stat">
+      <div class="k">Slide Preparation Time Saved</div>
+      <div class="v" id="hrsOut">54 Hours Saved / Semester</div>
+      <div class="d" id="detOut">15 widescreen 16:9 .pptx decks (465 reveal slides)</div>
     </div>
   </div>
+
+  <div class="right">
+    <h2>Free Web Tool vs. Paid Pro Toolkit ($39 / &#8377;3,599)</h2>
+    <table>
+      <thead>
+        <tr><th>Feature</th><th>Free Web Tool</th><th>Paid Pro ZIP</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Slide Prep Estimator</td><td>Basic semester time-savings preview</td><td>Full Offline Python + Streamlit PPTX Studio</td></tr>
+        <tr><td>Syllabus Unit Parsing</td><td>None</td><td>Auto-detects Unit I?V &amp; subtopics from .pdf, .md, .docx, .txt</td></tr>
+        <tr><td>Classroom Reveal Flow</td><td>Manual slide duplication</td><td>Two-Slide-Per-Question "Press Enter to Reveal" (Slide A &rarr; Slide B)</td></tr>
+        <tr><td>Export Format</td><td>None</td><td>Separate 16:9 Widescreen <code>Unit_1_...pptx</code> Decks + Master ZIP</td></tr>
+      </tbody>
+    </table>
+
+    <h2>Optional Pro Toolkit: Syllabus-to-Classroom Interactive Reveal PPTX Studio</h2>
+    <p style="text-align:center;font-size:0.84rem;color:#64748b;margin:-8px 0 14px;">The web estimator on the left is 100% free forever. Unlock the full offline ZIP bundle below:</p>
+
+    <div class="card">
+      <ul>
+        <li><strong>For:</strong> University professors, engineering faculty, polytechnic lecturers, and coaching instructors.</li>
+        <li><strong>Solves:</strong> Eliminates spending weekends manually formatting classroom revision slides and duplicating question slides to animate answer reveals.</li>
+        <li><strong>Inside ZIP (<code>Bundle_14_Syllabus_Reveal_PPTX_Studio.zip</code>):</strong> Streamlit PPTX Studio, <code>python-pptx</code> 16:9 Widescreen Generator (13.333&quot; &times; 7.5&quot;), Navy <code>#142850</code> Question Slides (Slide A), In-Place Bold Green <code>#1B5E20</code> Answer &amp; <code>#E8F5E9</code> Explanation Reveal Slides (Slide B), <code>Run-PPT-Studio.bat</code> &amp; Sample 5-Unit Syllabus.</li>
+      </ul>
+      <div class="box-bad"><strong>Without Toolkit:</strong> Manually copy-pasting syllabus topics into PowerPoint and duplicating 30+ slides per unit just to hide answers during class.</div>
+      <div class="box-good"><strong>With Pro ZIP:</strong> Upload your syllabus once and download ready-to-project <code>Unit_1_...pptx</code> through <code>Unit_5_...pptx</code> interactive reveal decks in seconds.</div>
+    </div>
+
+    <div class="ctas">
+      <a class="cta-g" href="https://dodopayments.com" target="_blank">Global Card / PayPal ($39 USD) &rarr;</a>
+      <a class="cta-b" href="https://rzp.io" target="_blank">India UPI / RuPay (&#8377;3,599 INR) &rarr;</a>
+    </div>
+    <div class="foot">
+      <a href="../index.html">&larr; All Tools</a> |
+      <a href="../terms.html">Terms</a> |
+      <a href="../privacy.html">Privacy</a> |
+      <a href="../refund.html">Refund Policy</a>
+    </div>
+  </div>
+
   <script>
     var mult = 1.0;
-    function recalc() {
-      var s = parseFloat(document.getElementById("students").value) || 0;
-      var q = parseFloat(document.getElementById("qs").value) || 0;
-      var e = parseFloat(document.getElementById("exams").value) || 0;
-      var scripts = Math.round(s * e);
-      var hrs = Math.round(((scripts * q * 0.008) + (e * 3.5)) * mult);
-      document.getElementById("kpi-out").textContent = hrs + " Hours Saved / Semester";
-      document.getElementById("kpi-sub").textContent = scripts + " anti-cheat exam scripts + 3-sheet formatted Excel (.xlsx) gradebook";
+    function setM(m, el){
+      mult = m;
+      document.querySelectorAll('.pill').forEach(b => b.classList.remove('active'));
+      el.classList.add('active');
+      calc();
     }
-    document.querySelectorAll("#mode-pills .opt-pill").forEach(function(el) {
-      el.addEventListener("click", function() {
-        document.querySelectorAll("#mode-pills .opt-pill").forEach(function(p) { p.classList.remove("active"); });
-        el.classList.add("active");
-        mult = parseFloat(el.getAttribute("data-mult")) || 1.0;
-        recalc();
-      });
-    });
-    ["students", "qs", "exams"].forEach(function(id) { document.getElementById(id).addEventListener("input", recalc); });
-    recalc();
+    function calc(){
+      var u = Math.max(1, parseInt(document.getElementById('uIn').value || 5));
+      var q = Math.max(5, parseInt(document.getElementById('qIn').value || 15));
+      var s = Math.max(1, parseInt(document.getElementById('sIn').value || 3));
+      var decks = u * s;
+      var slides = decks * (1 + 2 * q);
+      var hrs = Math.round(decks * q * 0.24 * mult);
+      document.getElementById('hrsOut').textContent = hrs + ' Hours Saved / Semester';
+      document.getElementById('detOut').textContent = decks + ' widescreen 16:9 .pptx decks (' + slides + ' reveal slides)';
+    }
+    calc();
   </script>
-  <script src="../assets/checkout.js?v=20261214v6" data-product="nptel_exam_factory"></script>
 </body>
 </html>
