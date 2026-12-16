@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NPTEL-Style Anti-Cheat Exam &amp; Viva-Voce Studio | AnonTools Studio</title>
+  <style>
+    body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: #0f172a; color: #f8fafc; }
+    .tool-wrap { padding: 14px 16px; }
+    h1 { font-size: 1.18rem; margin: 0 0 4px; color: #38bdf8; }
+    p.sub { font-size: 0.82rem; color: #94a3b8; margin: 0 0 10px; }
+    label { display: block; font-size: 0.75rem; color: #cbd5e1; margin: 7px 0 3px; font-weight: 600; }
+    input[type="number"] { width: 100%; box-sizing: border-box; padding: 6px 10px; border-radius: 8px; border: 1px solid #334155; background: #1e293b; color: #fff; font-size: 0.9rem; }
+    .pill-row { display: flex; gap: 7px; flex-wrap: wrap; margin-top: 4px; }
+    .opt-pill { padding: 5px 10px; border-radius: 999px; background: #1e293b; border: 1px solid #334155; font-size: 0.75rem; cursor: pointer; user-select: none; }
+    .opt-pill.active { background: #0284c7; border-color: #38bdf8; color: #fff; font-weight: 600; }
+    .kpi-box { margin-top: 10px; padding: 10px 12px; border-radius: 10px; background: #1e293b; border: 1px solid #38bdf8; }
+    .kpi-title { font-size: 0.7rem; text-transform: uppercase; color: #94a3b8; }
+    .kpi-val { font-size: 1.42rem; font-weight: 800; color: #34d399; margin-top: 2px; }
+    .kpi-sub { font-size: 0.74rem; color: #cbd5e1; margin-top: 2px; }
+  </style>
+</head>
+<body>
+  <div class="tool-wrap">
+    <h1>NPTEL-Style Anti-Cheat Exam &amp; Viva-Voce Studio</h1>
+    <p class="sub">Estimate faculty grading &amp; proctoring hours saved across MCQ tests, viva-voce exams, and formatted Excel marksheets.</p>
+    <label>Assessment &amp; Proctoring Mode</label>
+    <div class="pill-row" id="mode-pills">
+      <span class="opt-pill active" data-mult="1.0">NPTEL MCQ + Timer (1.0x)</span>
+      <span class="opt-pill" data-mult="1.35">Strict Anti-Cheat + Negative Marking (1.35x)</span>
+      <span class="opt-pill" data-mult="1.5">Live Viva-Voce Randomizer + Excel (.xlsx) (1.5x)</span>
+    </div>
+    <label for="students">Students in Class / Batch</label>
+    <input id="students" type="number" value="65" min="5" />
+    <label for="qs">Questions per Exam / Viva</label>
+    <input id="qs" type="number" value="30" min="5" />
+    <label for="exams">Tests / Internal Assessments per Semester</label>
+    <input id="exams" type="number" value="4" min="1" />
+    <div class="kpi-box">
+      <div class="kpi-title">Faculty Evaluation &amp; Proctoring Hours Saved</div>
+      <div class="kpi-val" id="kpi-out">0 Hours Saved / Semester</div>
+      <div class="kpi-sub" id="kpi-sub">0 auto-graded scripts + formatted Excel (.xlsx) marksheet</div>
+    </div>
+  </div>
+  <script>
+    var mult = 1.0;
+    function recalc() {
+      var s = parseFloat(document.getElementById("students").value) || 0;
+      var q = parseFloat(document.getElementById("qs").value) || 0;
+      var e = parseFloat(document.getElementById("exams").value) || 0;
+      var scripts = Math.round(s * e);
+      var hrs = Math.round(((scripts * q * 0.008) + (e * 3.5)) * mult);
+      document.getElementById("kpi-out").textContent = hrs + " Hours Saved / Semester";
+      document.getElementById("kpi-sub").textContent = scripts + " anti-cheat exam scripts + 3-sheet formatted Excel (.xlsx) gradebook";
+    }
+    document.querySelectorAll("#mode-pills .opt-pill").forEach(function(el) {
+      el.addEventListener("click", function() {
+        document.querySelectorAll("#mode-pills .opt-pill").forEach(function(p) { p.classList.remove("active"); });
+        el.classList.add("active");
+        mult = parseFloat(el.getAttribute("data-mult")) || 1.0;
+        recalc();
+      });
+    });
+    ["students", "qs", "exams"].forEach(function(id) { document.getElementById(id).addEventListener("input", recalc); });
+    recalc();
+  </script>
+  <script src="../assets/checkout.js?v=20261214v6" data-product="nptel_exam_factory"></script>
+</body>
+</html>
