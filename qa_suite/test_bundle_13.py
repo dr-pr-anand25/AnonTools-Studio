@@ -90,7 +90,7 @@ def test_bundle_13_end_to_end():
             page.click("button:has-text('Start Proctored Exam')")
             assert page.locator("#qH").is_visible(), "Student exam question view did not open!"
             page.click("button:has-text('Submit Exam')")
-            assert page.locator("#rC").is_visible(), "Student result card did not appear on submit!"
+            assert page.locator("#dBox").is_visible(), "Student result card did not appear on submit!"
 
             # B. Verify Teacher Streamlit Studio E2E (Upload -> Analyze -> Change Q -> All Tabs -> Zero Tracebacks)
             page.goto(f"http://127.0.0.1:{port}", wait_until="networkidle")
