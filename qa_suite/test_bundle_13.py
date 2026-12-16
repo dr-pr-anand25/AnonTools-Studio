@@ -86,9 +86,9 @@ def test_bundle_13_end_to_end():
 
             # A. Verify Student HTML Portal E2E (Roll Dropdown -> Start -> Answer -> Submit -> Single-Attempt Lock)
             errs = []; page.on("pageerror", lambda e: errs.append(str(e))); page.goto("file:///" + portal_file.replace("\\", "/"))
-            page.select_option("#rSel", "22CS101")
+            page.evaluate("localStorage.clear()"); dialogs = []; page.on("dialog", lambda d: (dialogs.append(d.message), d.accept())); page.select_option("#rSel", "22CS101")
             page.click("button:has-text('Start Proctored Exam')")
-            assert page.locator("#qH").is_visible(), f"Student exam view did not open! JS errors: {errs}"
+            assert page.locator("#qH").is_visible(), f"Student exam view did not open! JS errors: {errs}, Dialogs: {dialogs}"
             page.click("button:has-text('Submit Exam')")
             assert page.locator("#dBox").is_visible(), "Student result card did not appear on submit!"
 
