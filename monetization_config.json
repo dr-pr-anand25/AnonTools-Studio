@@ -440,7 +440,7 @@
         "syllabus_reveal_pptx_studio": {
             "title": "Syllabus-to-Classroom Reveal PPTX Studio (Unit-Wise 16:9 Decks)",
             "usd_price": "",
-            "inr_price": "₹3,599",
+            "inr_price": "₹0",
             "zip": "Bundle_14_Syllabus_Reveal_PPTX_Studio.zip (Unit-Wise Widescreen 16:9 PPTX Generator + Two-Slide Press-Enter-to-Reveal Flow + Visual Manual)",
             "who": "Engineering professors, university lecturers, college faculty, and trainers preparing unit-wise interactive classroom presentations.",
             "problem": "Turning raw PDF/DOCX/MD university syllabi into clean, unit-wise widescreen slides with interactive answer reveals takes hours of manual formatting.",
@@ -465,6 +465,38 @@
             ],
             "razorpay_checkout_url": "https://rzp.io/rzp/1BHQuIjO",
             "dodo_checkout_url": "https://checkout.dodopayments.com/buy/pdt_0NuE2Ox20CiXIqBn12GVe?quantity=1"
+        },
+        "DDC_NSR_Calculator": {
+            "title": "Dental & Dermatology Clinic No-Show Slot Recovery & Chair Utilization Revenue Calculator Pro Kit",
+            "usd_price": "$19",
+            "mvp_folder": "mvp_15_dental-derm-no-show-calculator",
+            "bundle_zip": "Bundle_15_Dental & Dermatology Clinic Tools.zip",
+            "cover_png": "cover_15_DDC_NSR_Calculator.png",
+            "zip": "README Quickstart Guide, Offline Calculator (HTML), Python Batch Estimator CLI, and Client Proposal Templates.",
+            "who": "Creators, freelancers, and solo founders automating repetitive workflows and client estimates.",
+            "problem": "Boost Revenue and Efficiency with Our Advanced Calculation Tool",
+            "altGood": "Offline HTML estimator, Python batch CLI, and ready-to-send client templates.",
+            "altBad": "Manual spreadsheet guesswork and repetitive client calculations.",
+            "comparison": [
+                [
+                    "Interactive Estimator",
+                    "Single browser calculation",
+                    "Offline HTML + Python batch CLI"
+                ],
+                [
+                    "Client Deliverables",
+                    "On-screen numbers only",
+                    "Ready-to-send Markdown & CSV templates"
+                ],
+                [
+                    "License & Updates",
+                    "Personal web preview",
+                    "100% local files + commercial client use"
+                ]
+            ],
+            "inr_price": "₹1,749",
+            "razorpay_checkout_url": "https://rzp.io/rzp/1lfrw2v",
+            "dodo_checkout_url": "https://checkout.dodopayments.com/buy/pdt_0NuEKXbGrXU4I6kv5FsM1?quantity=1"
         }
     }
 }

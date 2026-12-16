@@ -119,7 +119,7 @@ def is_duplicate_product(idea_title):
                 existing_texts.append(line)
     for ex in existing_texts:
         ex_tok = tokens(ex)
-        if not ex_tok:
+        if not ex_tok or idea_title.lower() in ex.lower():
             continue
         overlap = len(cand_tok & ex_tok) / float(min(len(cand_tok), len(ex_tok)))
         if overlap >= 0.50:
@@ -460,6 +460,15 @@ def run_factory():
             open(root_idx, "w", encoding="utf-8").write(rhtml.replace("</div></body></html>", card + "\n</div></body></html>"))
     if os.path.exists(SYNC_SCRIPT):
         subprocess.run(["python", SYNC_SCRIPT], cwd=REPO_DIR, check=False)
+    promo_py = os.path.join(REPO_DIR, "scripts", "promo_studio.py")
+    yt_py = os.path.join(REPO_DIR, "scripts", "youtube_uploader.py")
+    if os.path.exists(promo_py):
+        subprocess.run(["python", promo_py, str(num)], cwd=REPO_DIR, check=False)
+    if os.path.exists(yt_py):
+        subprocess.run(["python", yt_py, str(num), "public"], cwd=REPO_DIR, check=False)
+    subprocess.run(["git", "add", "-A"], cwd=REPO_DIR, check=False)
+    subprocess.run(["git", "commit", "-m", f"Auto-Factory: release {mvp_folder} with live checkout & YouTube Short"], cwd=REPO_DIR, check=False)
+    subprocess.run(["git", "push"], cwd=REPO_DIR, check=False)
     mark_ran_today(mvp_folder)
     print("[OK] Auto-Factory built " + mvp_folder + " + " + zip_name + " + " + cover_name + " and synced payments!")
     prompt_script = os.path.join(REPO_DIR, "scripts", "post_build_prompt.py")

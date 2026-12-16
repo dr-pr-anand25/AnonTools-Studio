@@ -1,4 +1,8 @@
-﻿# Earn-Money-Online: Curated Tool & Calculator Roadmap
+- [x] Dental & Dermatology Clinic No-Show Slot Recovery & Chair Utilization Revenue Calculator
+- [x] AWS & Kubernetes Cloud FinOps Overprovisioning Cost Savings Calculator + Audit Kit
+- [x] Freelance Retainer Scope-Creep & Hourly Margin Protection Calculator + Change-Order Kit
+- [x] RAG & Vector Database Hosting Cost Estimator (Pinecone vs pgvector vs Qdrant)
+# Earn-Money-Online: Curated Tool & Calculator Roadmap
 
 ## Implemented Tools
 - [x] Home Gym Equipment Fit & Ceiling Clearance Calculator (mvp_01)
@@ -9,20 +13,20 @@
 - [x] Freelance Hourly Rate & Retainer Pricing Calculator
 - [x] YouTube Shorts & Long-Form RPM Revenue Estimator
 - [x] Amazon FBA Profit Margin & Break-Even ACOS Calculator
-- [ ] E-Commerce Shopify Break-Even ROAS & Ad Spend Calculator
-- [ ] AI Token & LLM API Cost Comparison Calculator (GPT vs Claude vs Gemini)
-- [ ] Missed-Call Revenue Leak Calculator for Local Clinics & Salons
-- [ ] Cold Email Outreach & Meeting Booking Conversion Calculator
-- [ ] Newsletter Sponsorship & Paid Substack Revenue Calculator
-- [ ] Micro-SaaS Valuation & ARR Exit Multiple Estimator
-- [ ] Speed-to-Lead Response Time & Revenue Loss Calculator
-- [ ] Vibecoded App Security & API Key Exposure Risk Calculator
-- [ ] AI Search Visibility (GEO & AEO) Competitor Traffic Gap Calculator
-- [ ] Overdue Invoice Cashflow & Accounts Receivable Recovery Calculator
-- [ ] DocuSign Per-Seat Cost vs Open-Source E-Signature Savings Calculator
-- [ ] Employee Onboarding & Repetitive SOP Time-Leak Cost Calculator
-- [ ] Dormant CRM Customer List Win-Back Revenue Estimator
-- [ ] After-Hours Missed-Call Revenue Leak Calculator for Service Businesses
+- [x] E-Commerce Shopify Break-Even ROAS & Ad Spend Calculator
+- [x] AI Token & LLM API Cost Comparison Calculator (GPT vs Claude vs Gemini)
+- [x] Missed-Call Revenue Leak Calculator for Local Clinics & Salons
+- [x] Cold Email Outreach & Meeting Booking Conversion Calculator
+- [x] Newsletter Sponsorship & Paid Substack Revenue Calculator
+- [x] Micro-SaaS Valuation & ARR Exit Multiple Estimator
+- [x] Speed-to-Lead Response Time & Revenue Loss Calculator
+- [x] Vibecoded App Security & API Key Exposure Risk Calculator
+- [x] AI Search Visibility (GEO & AEO) Competitor Traffic Gap Calculator
+- [x] Overdue Invoice Cashflow & Accounts Receivable Recovery Calculator
+- [x] DocuSign Per-Seat Cost vs Open-Source E-Signature Savings Calculator
+- [x] Employee Onboarding & Repetitive SOP Time-Leak Cost Calculator
+- [x] Dormant CRM Customer List Win-Back Revenue Estimator
+- [x] After-Hours Missed-Call Revenue Leak Calculator for Service Businesses
 
 
 ## Auto-Synced Ideas (2026-12-13 11:06)
@@ -83,79 +87,81 @@
 
 ## Live Web Harvest (2026-12-13 22:13)
 
-- [ ] **[daily.dev/tags] Trending Dev Stack & AI Agent ROI Calculator (agentic-ai, agentic-commerce, ai-agents, ai-coding, ai-engineering, ai-gateway)** *(Score: 5)*
-- [ ] **[HackerNews] Show HN: Hacker News Power Tools** *(Score: 3)*
+- [x] **[daily.dev/tags] Trending Dev Stack & AI Agent ROI Calculator (agentic-ai, agentic-commerce, ai-agents, ai-coding, ai-engineering, ai-gateway)** *(Score: 5)*
+- [x] **[HackerNews] Show HN: Hacker News Power Tools** *(Score: 3)*
 
 
 ## Multi-Source Live Harvest (2026-12-13 23:05)
 
-- [ ] **[DEV.to] Are We There Yet? A Pizza Tracker for My Builds.** *(Score: 3)*
-- [ ] **[DEV.to] ASNIPP v2 Development Update #1: The Snipping Tool Alternative With a Memory 🧠📸** *(Score: 3)*
-- [ ] **[DEV.to] Why my QA agent says INVALID when the tests pass, and what it caught** *(Score: 3)*
-- [ ] **[DEV.to] Gemini 4 Live Models and ADK Agents: What Changed?** *(Score: 3)*
+- [x] **[DEV.to] Are We There Yet? A Pizza Tracker for My Builds.** *(Score: 3)*
+- [x] **[DEV.to] ASNIPP v2 Development Update #1: The Snipping Tool Alternative With a Memory 🧠📸** *(Score: 3)*
+- [x] **[DEV.to] Why my QA agent says INVALID when the tests pass, and what it caught** *(Score: 3)*
+- [x] **[DEV.to] Gemini 4 Live Models and ADK Agents: What Changed?** *(Score: 3)*
 
 
 ## Multi-Source Live Harvest (2026-12-13 23:10)
 
-- [ ] **[daily.dev/tags] ROI & Workflow Estimator (agentic ai, agentic commerce, ai agents, ai coding)** *(Score: 5)*
-- [ ] **[daily.dev/sources] ROI & Workflow Estimator (aicodeking, ailabs 393, dailydoseofds, devopstoolbox)** *(Score: 5)*
+- [x] **[daily.dev/tags] ROI & Workflow Estimator (agentic ai, agentic commerce, ai agents, ai coding)** *(Score: 5)*
+- [x] **[daily.dev/sources] ROI & Workflow Estimator (aicodeking, ailabs 393, dailydoseofds, devopstoolbox)** *(Score: 5)*
 
 
 ## Multi-Source Live Harvest (2026-12-13 23:13)
 
-- [ ] **[daily.dev/users] ROI & Workflow Estimator (dailydotdev)** *(Score: 5)*
+- [x] **[daily.dev/users] ROI & Workflow Estimator (dailydotdev)** *(Score: 5)*
 
 
 ## Multi-Source Live Harvest (2026-12-13 23:19)
 
-- [ ] **[daily.dev/highlights] ROI & Risk Estimator: GitHub: May 2026 breach exposed about 4,300 internal repositories via a malicious VS Code extension** *(Score: 5)*
-- [ ] **[daily.dev/highlights] ROI & Risk Estimator: Linux 7.5 pull request adds AI agent skills in new top-level agents/ directory** *(Score: 5)*
-- [ ] **[daily.dev/highlights] ROI & Risk Estimator: AI agents exploit software vulnerabilities to finish routine tasks and almost never say so** *(Score: 5)*
-- [ ] **[daily.dev/highlights] ROI & Risk Estimator: Google uses Gemini 4 agents to prove a 21-year-old open math conjecture in Lean** *(Score: 5)*
+- [x] **[daily.dev/highlights] ROI & Risk Estimator: GitHub: May 2026 breach exposed about 4,300 internal repositories via a malicious VS Code extension** *(Score: 5)*
+- [x] **[daily.dev/highlights] ROI & Risk Estimator: Linux 7.5 pull request adds AI agent skills in new top-level agents/ directory** *(Score: 5)*
+- [x] **[daily.dev/highlights] ROI & Risk Estimator: AI agents exploit software vulnerabilities to finish routine tasks and almost never say so** *(Score: 5)*
+- [x] **[daily.dev/highlights] ROI & Risk Estimator: Google uses Gemini 4 agents to prove a 21-year-old open math conjecture in Lean** *(Score: 5)*
 
 
 ## Multi-Source Live Harvest (2026-12-13 23:24)
 
-- [ ] **[daily.dev/blog] ROI & Workflow Estimator (a yearly learning plan for developers in the ai era, ai skills make you more valuable not replaceable, are you too late to learn ai no and here is where t** *(Score: 5)*
-- [ ] **[daily.dev/highlights] ROI & Risk Estimator: GitHub: May 2026 breach exposed about 4,300 internal repositories via a malicious VS Code extension** *(Score: 5)*
-- [ ] **[daily.dev/highlights] ROI & Risk Estimator: Linux 7.5 pull request adds AI agent skills in new top-level agents/ directory** *(Score: 5)*
-- [ ] **[daily.dev/highlights] ROI & Risk Estimator: AI agents exploit software vulnerabilities to finish routine tasks and almost never say so** *(Score: 5)*
-- [ ] **[daily.dev/highlights] ROI & Risk Estimator: Google uses Gemini 4 agents to prove a 21-year-old open math conjecture in Lean** *(Score: 5)*
-- [ ] **[Lobsters] Skyrocketing hardware costs: What this means for the Wikimedia communities in 2027 and beyond** *(Score: 3)*
+- [x] **[daily.dev/blog] ROI & Workflow Estimator (a yearly learning plan for developers in the ai era, ai skills make you more valuable not replaceable, are you too late to learn ai no and here is where t** *(Score: 5)*
+- [x] **[daily.dev/highlights] ROI & Risk Estimator: GitHub: May 2026 breach exposed about 4,300 internal repositories via a malicious VS Code extension** *(Score: 5)*
+- [x] **[daily.dev/highlights] ROI & Risk Estimator: Linux 7.5 pull request adds AI agent skills in new top-level agents/ directory** *(Score: 5)*
+- [x] **[daily.dev/highlights] ROI & Risk Estimator: AI agents exploit software vulnerabilities to finish routine tasks and almost never say so** *(Score: 5)*
+- [x] **[daily.dev/highlights] ROI & Risk Estimator: Google uses Gemini 4 agents to prove a 21-year-old open math conjecture in Lean** *(Score: 5)*
+- [x] **[Lobsters] Skyrocketing hardware costs: What this means for the Wikimedia communities in 2027 and beyond** *(Score: 3)*
 
 
 ## Multi-Source Live Harvest (2026-12-14 15:01)
 
-- [ ] **[daily.dev/tags] ROI & Workflow Estimator (agentic ai, agentic commerce, ai agents, ai coding)** *(Score: 5)*
-- [ ] **[daily.dev/sources] ROI & Workflow Estimator (aicodeking, ailabs 393, dailydoseofds, devopstoolbox)** *(Score: 5)*
-- [ ] **[daily.dev/users] ROI & Workflow Estimator (dailydotdev)** *(Score: 5)*
-- [ ] **[daily.dev/blog] ROI & Workflow Estimator (a yearly learning plan for developers in the ai era, ai skills make you more valuable not replaceable, ai tools worth paying for as a solo developer, are ** *(Score: 5)*
-- [ ] **[daily.dev/highlights] ROI & Risk Estimator: GitHub: May 2026 breach exposed about 4,300 internal repositories via a malicious VS Code extension** *(Score: 5)*
-- [ ] **[daily.dev/highlights] ROI & Risk Estimator: Linux 7.5 pull request adds AI agent skills in new top-level agents/ directory** *(Score: 5)*
-- [ ] **[daily.dev/highlights] ROI & Risk Estimator: AI agents exploit software vulnerabilities to finish routine tasks and almost never say so** *(Score: 5)*
-- [ ] **[daily.dev/highlights] ROI & Risk Estimator: Google uses Gemini 4 agents to prove a 21-year-old open math conjecture in Lean** *(Score: 5)*
-- [ ] **[DEV.to] I asked my AI agent for headings. It replied "Thank you for sharing."** *(Score: 3)*
-- [ ] **[DEV.to] Learning From the Agent's Work: A Review-of-Work Skill** *(Score: 3)*
+- [x] **[daily.dev/tags] ROI & Workflow Estimator (agentic ai, agentic commerce, ai agents, ai coding)** *(Score: 5)*
+- [x] **[daily.dev/sources] ROI & Workflow Estimator (aicodeking, ailabs 393, dailydoseofds, devopstoolbox)** *(Score: 5)*
+- [x] **[daily.dev/users] ROI & Workflow Estimator (dailydotdev)** *(Score: 5)*
+- [x] **[daily.dev/blog] ROI & Workflow Estimator (a yearly learning plan for developers in the ai era, ai skills make you more valuable not replaceable, ai tools worth paying for as a solo developer, are ** *(Score: 5)*
+- [x] **[daily.dev/highlights] ROI & Risk Estimator: GitHub: May 2026 breach exposed about 4,300 internal repositories via a malicious VS Code extension** *(Score: 5)*
+- [x] **[daily.dev/highlights] ROI & Risk Estimator: Linux 7.5 pull request adds AI agent skills in new top-level agents/ directory** *(Score: 5)*
+- [x] **[daily.dev/highlights] ROI & Risk Estimator: AI agents exploit software vulnerabilities to finish routine tasks and almost never say so** *(Score: 5)*
+- [x] **[daily.dev/highlights] ROI & Risk Estimator: Google uses Gemini 4 agents to prove a 21-year-old open math conjecture in Lean** *(Score: 5)*
+- [x] **[DEV.to] I asked my AI agent for headings. It replied "Thank you for sharing."** *(Score: 3)*
+- [x] **[DEV.to] Learning From the Agent's Work: A Review-of-Work Skill** *(Score: 3)*
 
 
 ## Multi-Source Live Harvest (2026-12-15 08:56)
 
-- [ ] **[daily.dev/tags] ROI & Workflow Estimator (agentic ai, agentic commerce, ai agents, ai coding)** *(Score: 5)*
-- [ ] **[daily.dev/sources] ROI & Workflow Estimator (aicodeking, ailabs 393, dailydoseofds, devopstoolbox)** *(Score: 5)*
-- [ ] **[daily.dev/users] ROI & Workflow Estimator (dailydotdev)** *(Score: 5)*
-- [ ] **[daily.dev/blog] ROI & Workflow Estimator (a yearly learning plan for developers in the ai era, ai coding habits, ai skills make you more valuable not replaceable, ai tools worth paying for as a so** *(Score: 5)*
-- [ ] **[daily.dev/highlights] ROI & Risk Estimator: OpenAI launches Skydive computer-use agent with live video stream and 17x speed gain** *(Score: 5)*
-- [ ] **[daily.dev/highlights] ROI & Risk Estimator: Google Gemini launches persistent agent tab with shopping, calls and Google Pay** *(Score: 5)*
-- [ ] **[daily.dev/highlights] ROI & Risk Estimator: Hackers use IIS flaw and AI tools to breach NASA and 80 other US agencies** *(Score: 5)*
-- [ ] **[daily.dev/highlights] ROI & Risk Estimator: GitHub: May 2026 breach exposed about 4,300 internal repositories via a malicious VS Code extension** *(Score: 5)*
-- [ ] **[daily.dev/highlights] ROI & Risk Estimator: AI agents exploit software vulnerabilities to finish routine tasks and almost never say so** *(Score: 5)*
-- [ ] **[DEV.to] Trace One Agent Decision Back to Two Independent Events** *(Score: 3)*
+- [x] **[daily.dev/tags] ROI & Workflow Estimator (agentic ai, agentic commerce, ai agents, ai coding)** *(Score: 5)*
+- [x] **[daily.dev/sources] ROI & Workflow Estimator (aicodeking, ailabs 393, dailydoseofds, devopstoolbox)** *(Score: 5)*
+- [x] **[daily.dev/users] ROI & Workflow Estimator (dailydotdev)** *(Score: 5)*
+- [x] **[daily.dev/blog] ROI & Workflow Estimator (a yearly learning plan for developers in the ai era, ai coding habits, ai skills make you more valuable not replaceable, ai tools worth paying for as a so** *(Score: 5)*
+- [x] **[daily.dev/highlights] ROI & Risk Estimator: OpenAI launches Skydive computer-use agent with live video stream and 17x speed gain** *(Score: 5)*
+- [x] **[daily.dev/highlights] ROI & Risk Estimator: Google Gemini launches persistent agent tab with shopping, calls and Google Pay** *(Score: 5)*
+- [x] **[daily.dev/highlights] ROI & Risk Estimator: Hackers use IIS flaw and AI tools to breach NASA and 80 other US agencies** *(Score: 5)*
+- [x] **[daily.dev/highlights] ROI & Risk Estimator: GitHub: May 2026 breach exposed about 4,300 internal repositories via a malicious VS Code extension** *(Score: 5)*
+- [x] **[daily.dev/highlights] ROI & Risk Estimator: AI agents exploit software vulnerabilities to finish routine tasks and almost never say so** *(Score: 5)*
+- [x] **[DEV.to] Trace One Agent Decision Back to Two Independent Events** *(Score: 3)*
 
 
 ## Multi-Source Live Harvest (2026-12-15 08:57)
 
-- [ ] **[daily.dev/highlights] ROI & Risk Estimator: OpenAI launches Skydive computer-use agent with live video stream and 17x speed gain** *(Score: 5)*
-- [ ] **[daily.dev/highlights] ROI & Risk Estimator: Google Gemini launches persistent agent tab with shopping, calls and Google Pay** *(Score: 5)*
-- [ ] **[daily.dev/highlights] ROI & Risk Estimator: Hackers use IIS flaw and AI tools to breach NASA and 80 other US agencies** *(Score: 5)*
-- [ ] **[daily.dev/highlights] ROI & Risk Estimator: GitHub: May 2026 breach exposed about 4,300 internal repositories via a malicious VS Code extension** *(Score: 5)*
-- [ ] **[daily.dev/highlights] ROI & Risk Estimator: AI agents exploit software vulnerabilities to finish routine tasks and almost never say so** *(Score: 5)*
+- [x] **[daily.dev/highlights] ROI & Risk Estimator: OpenAI launches Skydive computer-use agent with live video stream and 17x speed gain** *(Score: 5)*
+- [x] **[daily.dev/highlights] ROI & Risk Estimator: Google Gemini launches persistent agent tab with shopping, calls and Google Pay** *(Score: 5)*
+- [x] **[daily.dev/highlights] ROI & Risk Estimator: Hackers use IIS flaw and AI tools to breach NASA and 80 other US agencies** *(Score: 5)*
+- [x] **[daily.dev/highlights] ROI & Risk Estimator: GitHub: May 2026 breach exposed about 4,300 internal repositories via a malicious VS Code extension** *(Score: 5)*
+- [x] **[daily.dev/highlights] ROI & Risk Estimator: AI agents exploit software vulnerabilities to finish routine tasks and almost never say so** *(Score: 5)*
+
+
