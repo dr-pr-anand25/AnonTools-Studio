@@ -78,3 +78,9 @@ Whenever any new product (mvp_XX_* and Bundle_XX_*.zip) is created (manually or 
 1. Immediately generate its 30-second vertical promo kit by running makepromo <XX> (via scripts/promo_studio.py).
 2. Immediately publish the generated Short to YouTube (@CSE-AIML-Tips) by running uploadyoutube <XX> public (via scripts/youtube_uploader.py) without asking for manual confirmation.
 3. Verify the generated promo_kits/mvp_XX_*/promo_30s_vertical.mp4 exists before finishing the task.
+
+## Section 9: Mandatory Pre-Push UI/UX Architect Gate
+- Every `git push` triggers `scripts/ui_ux_auditor.ps1` via `.git/hooks/pre-push`.
+- Modified files in `mvp_XX_*` are audited by a local Ollama LLM acting as a Principal Software Developer and UI Architect.
+- If `[CRITICAL]` UI/usability bugs or broken payment CTAs are flagged, the push is blocked (exit 1). Fix all `[CRITICAL]` items before re-pushing.
+- Non-blocking `[SUGGESTION]` items are logged locally to `UI_AUDIT_REPORT.md` (gitignored).
