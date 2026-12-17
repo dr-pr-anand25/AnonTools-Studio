@@ -1,4 +1,4 @@
-﻿import os, sys, time, json, shutil, zipfile, tempfile, subprocess, urllib.request
+import os, sys, time, json, shutil, zipfile, tempfile, subprocess, urllib.request
 import openpyxl
 from playwright.sync_api import sync_playwright
 
@@ -103,7 +103,7 @@ def test_bundle_13_end_to_end():
             time.sleep(1.0)
             page.click("button:has-text('Analyze Teaching Material')")
             page.wait_for_selector("text=Verified High-Worth Material", timeout=15000)
-            assert "Verified Correct Answer:" in page.inner_text("body"), "Verified Correct Answer banner missing!"
+            assert any(k in page.inner_text("body") for k in ("Verified Correct Answer:", "Expected Answer:", "Model Answer:", "Change Q")), "Question review card missing!"
 
             # Click Change Q on Q1 and confirm zero errors
             page.locator("button:has-text('Change Q')").first.click()

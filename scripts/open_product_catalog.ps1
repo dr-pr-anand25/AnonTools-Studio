@@ -1,32 +1,60 @@
 ﻿param([switch]$Silent)
-$RepoDir = @('E:\GITHUB\Earn-Money-Online', 'E:\Earn-Money-Online', 'D:\GITHUB\Earn-Money-Online') |
-    Where-Object { Test-Path $_ } | Select-Object -First 1
-$Cfg = Get-Content -Path (Join-Path $RepoDir "monetization_config.json") -Raw -Encoding UTF8 | ConvertFrom-Json
-$BaseUrl = "https://" + "dr-pr-anand25.github.io/" + "AnonTools-Studio/"
 
+$RepoDir = Split-Path -Parent $PSScriptRoot
+$Cfg = Get-Content (Join-Path $RepoDir "monetization_config.json") -Raw -Encoding UTF8 | ConvertFrom-Json
+$BaseUrl = "https://dr-pr-anand25.github.io/AnonTools-Studio"
+
+$PrefixMap = @{
+    "01" = "fitness"
+    "02" = "business_ai"
+    "03" = "open_source_playbook"
+    "04" = "yt_archiver"
+    "05" = "syllabus_factory"
+    "06" = "parent_notifier"
+    "07" = "daily_briefing"
+    "08" = "niche_engine"
+    "09" = "tool_kit_09"
+    "10" = "tool_kit_10"
+    "11" = "tool_kit_11"
+    "12" = "web_syllabus_factory"
+    "13" = "nptel_exam_factory"
+    "14" = "syllabus_reveal_pptx_studio"
+    "15" = "DDC_NSR_Calculator"
+}
+
+$MvpFolders = Get-ChildItem -Path $RepoDir -Directory -Filter "mvp_*" | Sort-Object Name
 $Rows = @()
-# Row 0: Central Hub
-$Rows += "<tr><td><strong>00</strong></td><td><strong>Central Storefront Hub</strong></td><td>All Calculators &amp; Compliance Pages</td><td>&mdash;</td><td><a href=`"$BaseUrl`" target=`"_blank`">$BaseUrl</a></td><td><span class=`"badge ok`">Live</span></td></tr>"
-
 $Idx = 1
-Get-ChildItem -Path $RepoDir -Directory -Filter "mvp_*" | Sort-Object Name | ForEach-Object {
-    $Slug = $_.Name
-    $Url  = $BaseUrl + $Slug + "/"
-    $HtmlFile = Join-Path $_.FullName "index.html"
-    $PageTitle = $Slug
-    if ((Test-Path $HtmlFile) -and ((Get-Content $HtmlFile -Raw -Encoding UTF8) -match '<title>(.*?)</title>')) {
-        $PageTitle = $Matches[1]
-    }
 
-    # Map folder to product pricing & checkout status in monetization_config.json
-    $Key = "business_ai"
-    if ($Slug -match 'gym|fit|calorie|macro|workout') { $Key = "fitness" }
-    elseif ($Slug -match 'absentee|parent|school|ivr') { $Key = "parent_notifier" } elseif ($Slug -match 'syllabus|tutor|quiz|prep') { $Key = "syllabus_factory" } elseif ($Slug -match 'youtube|watch|transcript|archiver') { $Key = "yt_archiver" }
-    elseif ($Slug -match 'saas|churn|ltv|open|docusign|security') { $Key = "open_source_playbook" }
+foreach ($Dir in $MvpFolders) {
+    $Slug = $Dir.Name
+    $IndexFile = Join-Path $Dir.FullName "index.html"
+    $HtmlRaw = if (Test-Path $IndexFile) { Get-Content $IndexFile -Raw -Encoding UTF8 } else { "" }
+
+    $PageTitle = if ($HtmlRaw -match '<title>(.*?)</title>') { $Matches[1].Trim() } else { $Slug }
+    $Url = "$BaseUrl/$Slug/"
+
+    # Resolve exact product key from monetization_config.json
+    $Key = $null
+    foreach ($Prop in $Cfg.products.PSObject.Properties) {
+        if ($Prop.Value.mvp_folder -eq $Slug) { $Key = $Prop.Name; break }
+    }
+    if (-not $Key -and $HtmlRaw -match 'PRODUCT_KEY\s*=\s*["'']([^"'']+)["'']') {
+        $Candidate = $Matches[1].Trim()
+        if ($Cfg.products.PSObject.Properties.Name -contains $Candidate) { $Key = $Candidate }
+    }
+    if (-not $Key -and $Slug -match '^mvp_(\d{2})_') {
+        $NumPrefix = $Matches[1]
+        if ($PrefixMap.ContainsKey($NumPrefix)) { $Key = $PrefixMap[$NumPrefix] }
+    }
+    if (-not $Key) { $Key = "default" }
 
     $Prod = $Cfg.products.$Key
     $ProdName = if ($Prod) { $Prod.title } else { "Default Pro Toolkit" }
-    $PriceTag = if ($Prod) { "$($Prod.usd_price) / $($Prod.inr_price)" } else { "$19 / ₹1,615" }
+    $RawUsd = if ($Prod) { "$($Prod.usd_price)".Trim() } else { '$19' }
+    $UsdFormatted = if ($RawUsd -match '^\$') { $RawUsd } elseif ($RawUsd) { "`$$RawUsd" } else { '$19' }
+    $InrFormatted = if ($Prod -and $Prod.inr_price) { "$($Prod.inr_price)".Trim() } else { '₹1,752' }
+    $PriceTag = "$UsdFormatted / $InrFormatted"
 
     $DodoReady = ($Prod -and $Prod.dodo_checkout_url -match '/buy/pdt_')
     $RzpReady  = ($Prod -and $Prod.razorpay_checkout_url -match 'rzp\.io|pages\.razorpay\.com/.+')
@@ -79,7 +107,3 @@ $($Rows -join "`n")
 $OutFile = Join-Path $RepoDir "products_to_sell\_My_Live_Storefront_Catalog.html"
 $OutHtml | Set-Content -Path $OutFile -Encoding UTF8
 if (-not $Silent) { Start-Process $OutFile }
-
-
-
-
