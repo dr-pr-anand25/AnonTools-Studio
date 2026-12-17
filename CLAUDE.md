@@ -81,6 +81,7 @@ Whenever any new product (mvp_XX_* and Bundle_XX_*.zip) is created (manually or 
 
 ## Section 9: Mandatory Pre-Push UI/UX Architect Gate
 - Every `git push` triggers `scripts/ui_ux_auditor.ps1` via `.git/hooks/pre-push`.
-- Modified files in `mvp_XX_*` are audited by a local Ollama LLM acting as a Principal Software Developer and UI Architect.
+- Modified files in `mvp_XX_*` and modified ZIP bundles in `products_to_sell/*.zip` are audited by a local Ollama LLM acting as a Principal Software Developer and UI Architect.
 - If `[CRITICAL]` UI/usability bugs or broken payment CTAs are flagged, the push is blocked (exit 1). Fix all `[CRITICAL]` items before re-pushing.
 - Non-blocking `[SUGGESTION]` items are logged locally to `UI_AUDIT_REPORT.md` (gitignored).
+
