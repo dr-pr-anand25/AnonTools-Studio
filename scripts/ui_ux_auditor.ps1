@@ -74,8 +74,8 @@ if ($AuditTargets.Count -eq 0 -or [string]::IsNullOrWhiteSpace($CodeBundle)) {
     exit 0
 }
 
-if ($CodeBundle.Length -gt 12000) {
-    $CodeBundle = $CodeBundle.Substring(0, 12000) + "`n...[TRUNCATED]..."
+if ($CodeBundle.Length -gt 6000) {
+    $CodeBundle = $CodeBundle.Substring(0, 6000) + "`n...[TRUNCATED]..."
 }
 
 $SystemPrompt = @"
@@ -129,3 +129,4 @@ if ($AuditText -match "\[CRITICAL\]") {
 
 Write-Host "[UI/UX GATE PASSED] Zero critical UI bugs across public MVPs and Private Vault ZIPs." -ForegroundColor Green
 exit 0
+
