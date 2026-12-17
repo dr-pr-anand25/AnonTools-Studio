@@ -1,63 +1,149 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Dental & Dermatology Clinic No-Show Slot Recovery & Chair Utilization Revenue Calculator | AnonTools Studio</title>
+  <title>Dental & Dermatology Clinic No-Show Slot Recovery & Chair Utilization Calculator</title>
   <style>
-    body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: #0f172a; color: #f8fafc; }
-    .tool-wrap { padding: 14px 16px; }
-    h1 { font-size: 1.25rem; margin: 0 0 4px; color: #38bdf8; }
-    p.sub { font-size: 0.85rem; color: #94a3b8; margin: 0 0 12px; }
-    label { display: block; font-size: 0.78rem; color: #cbd5e1; margin: 8px 0 4px; font-weight: 600; }
-    input[type="number"] { width: 100%; box-sizing: border-box; padding: 8px 10px; border-radius: 8px; border: 1px solid #334155; background: #1e293b; color: #fff; font-size: 0.95rem; }
-    .pill-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 4px; }
-    .opt-pill { padding: 6px 12px; border-radius: 999px; background: #1e293b; border: 1px solid #334155; font-size: 0.8rem; cursor: pointer; user-select: none; }
-    .opt-pill.active { background: #0284c7; border-color: #38bdf8; color: #fff; font-weight: 600; }
-    .kpi-box { margin-top: 14px; padding: 12px; border-radius: 10px; background: #1e293b; border: 1px solid #38bdf8; }
-    .kpi-title { font-size: 0.75rem; text-transform: uppercase; color: #94a3b8; }
-    .kpi-val { font-size: 1.6rem; font-weight: 800; color: #34d399; margin-top: 2px; }
+    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { margin: 0; background: #0b1120; color: #f8fafc; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px; }
+    .grid { max-width: 1120px; width: 100%; display: grid; grid-template-columns: 1fr 1.05fr; gap: 28px; align-items: stretch; }
+    @media (max-width: 860px) { .grid { grid-template-columns: 1fr; } }
+    .left { background: #0f172a; border: 1px solid #1e293b; border-radius: 16px; padding: 28px; display: flex; flex-direction: column; justify-content: space-between; }
+    .right { background: #ffffff; color: #0f172a; border-radius: 16px; padding: 28px; box-shadow: 0 20px 40px rgba(0,0,0,0.35); }
+    h1 { font-size: 1.45rem; color: #38bdf8; margin: 0 0 8px; line-height: 1.3; }
+    .sub { color: #94a3b8; font-size: 0.92rem; margin-bottom: 18px; }
+    .pills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+    .pill { background: #1e293b; color: #cbd5e1; border: 1px solid #334155; padding: 6px 12px; border-radius: 999px; font-size: 0.78rem; cursor: pointer; }
+    .pill.active { background: #0284c7; color: #fff; border-color: #38bdf8; }
+    .field { margin-bottom: 14px; }
+    label { display: block; font-size: 0.85rem; color: #cbd5e1; margin-bottom: 6px; font-weight: 600; }
+    input { width: 100%; padding: 10px 12px; border-radius: 8px; border: 1px solid #334155; background: #1e293b; color: #fff; font-size: 1rem; }
+    .kpi-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 16px; }
+    .kpi { background: #1e293b; border: 1px solid #334155; border-radius: 12px; padding: 14px; }
+    .kpi-label { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.05em; color: #94a3b8; }
+    .kpi-val { font-size: 1.55rem; font-weight: 800; color: #38bdf8; margin-top: 4px; }
+    .kpi-val.green { color: #34d399; }
+    .hub-link { margin-top: 20px; padding-top: 14px; border-top: 1px solid #1e293b; font-size: 0.85rem; }
+    .hub-link a { color: #38bdf8; text-decoration: none; font-weight: 600; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.85rem; margin-bottom: 18px; }
+    th, td { text-align: left; padding: 9px 8px; border-bottom: 1px solid #e2e8f0; }
+    th { background: #f8fafc; color: #475569; font-weight: 700; }
+    .pro-col { color: #059669; font-weight: 600; }
+    h2 { font-size: 1.15rem; margin: 0 0 6px; text-align: center; }
+    .center-sub { text-align: center; color: #64748b; font-size: 0.84rem; margin-bottom: 14px; }
+    .bullets { list-style: none; padding: 0; margin: 0 0 14px; font-size: 0.87rem; line-height: 1.6; color: #334155; }
+    .bullets li { margin-bottom: 6px; }
+    .compare-box { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 12px; font-size: 0.84rem; margin-bottom: 16px; line-height: 1.55; }
+    .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .btn { display: block; text-align: center; padding: 12px 14px; border-radius: 10px; font-weight: 700; font-size: 0.88rem; text-decoration: none; color: #fff; }
+    .btn-usd { background: #16a34a; }
+    .btn-inr { background: #2563eb; }
+    .footer-links { text-align: center; margin-top: 12px; font-size: 0.75rem; color: #64748b; }
+    .footer-links a { color: #475569; text-decoration: underline; margin: 0 4px; }
   </style>
 </head>
 <body>
-  <div class="tool-wrap">
-    <h1>Dental & Dermatology Clinic No-Show Slot Recovery & Chair Utilization Revenue Calculator</h1>
-    <p class="sub">Boost Revenue and Efficiency with Our Advanced Calculation Tool</p>
-    <label>Key Features</label>
-    <div class="pill-row" id="tier-pills">
-      <span class="opt-pill active" data-mult="2">No-Show Slot Recovery</span>
-      <span class="opt-pill" data-mult="3">Chair Utilization Optimization</span>
-      <span class="opt-pill" data-mult="1">Revenue Growth Estimation</span>
+  <div class="grid">
+    <div class="left">
+      <div>
+        <h1>Dental &amp; Dermatology Clinic No-Show Slot Recovery &amp; Chair Utilization Calculator</h1>
+        <p class="sub">Quantify monthly chair leakage from missed appointments and model realistic revenue recovery using 24-hour WhatsApp/SMS reminders &amp; short-notice waitlists.</p>
+        <div class="pills">
+          <button type="button" class="pill active" onclick="setPreset(18, 150, 45, this)">General Dental Clinic</button>
+          <button type="button" class="pill" onclick="setPreset(22, 220, 50, this)">Cosmetic Dermatology</button>
+          <button type="button" class="pill" onclick="setPreset(14, 350, 40, this)">Implant / Laser Specialty</button>
+        </div>
+        <div class="field">
+          <label for="noShows">Missed Appointments (No-Shows) per Month</label>
+          <input type="number" id="noShows" value="18" min="0" oninput="calc()" />
+        </div>
+        <div class="field">
+          <label for="slotVal">Average Treatment / Consultation Value ($ USD)</label>
+          <input type="number" id="slotVal" value="150" min="0" oninput="calc()" />
+        </div>
+        <div class="field">
+          <label for="recRate">Target Slot Recovery Rate via Waitlist &amp; Reminders (%)</label>
+          <input type="number" id="recRate" value="45" min="0" max="100" oninput="calc()" />
+        </div>
+        <div class="kpi-grid">
+          <div class="kpi">
+            <div class="kpi-label">Monthly Revenue Lost</div>
+            <div class="kpi-val" id="lostOut">,700</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">Recoverable Monthly Revenue</div>
+            <div class="kpi-val green" id="recOut">,215</div>
+          </div>
+        </div>
+      </div>
+      <div class="hub-link">
+        <a href="../index.html">For similar other projects, check all free tools &amp; calculators &rarr;</a>
+      </div>
     </div>
-    <label for="inp1">Average Number of No-Shows per Month</label>
-    <input id="inp1" type="number" value="10" min="1" />
-    <label for="inp2">Average Revenue per Slot</label>
-    <input id="inp2" type="number" value="150" min="1" />
-    <div class="kpi-box">
-      <div class="kpi-title">Projected Monthly Revenue</div>
-      <div class="kpi-val" id="kpi-out">$0</div>
+
+    <div class="right">
+      <table>
+        <thead>
+          <tr><th>Feature</th><th>Free Web Calculator</th><th>Paid Clinic Recovery Kit ( / &#8377;461)</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Chair Leakage Estimator</td><td>Live browser calculator</td><td class="pro-col">Offline HTML + Clinic Audit Sheet</td></tr>
+          <tr><td>Front-Desk Scripts</td><td>Not included</td><td class="pro-col">WhatsApp, SMS &amp; Call Recall Templates</td></tr>
+          <tr><td>Policy &amp; License</td><td>Personal web preview</td><td class="pro-col">No-Show Deposit Policy + Multi-Chair Use</td></tr>
+        </tbody>
+      </table>
+
+      <h2>Optional Pro Toolkit: Dental &amp; Dermatology Clinic No-Show Recovery Kit</h2>
+      <p class="center-sub">The calculator on the left is 100% free forever. Download the ready-to-use front-desk recovery pack below.</p>
+
+      <ul class="bullets">
+        <li>&#127973; <strong>For:</strong> Dental clinic owners, dermatology practices, and front-desk practice managers.</li>
+        <li>&#128176; <strong>Solves:</strong> Empty treatment chairs, last-minute patient cancellations, and unbilled consultation slots.</li>
+        <li>&#128230; <strong>Inside ZIP:</strong> Offline Clinic Calculator (HTML), 12 WhatsApp/SMS Patient Reminder &amp; Waitlist Scripts, Cancellation Deposit Policy Template, and Monthly Chair Leakage Tracker (CSV).</li>
+      </ul>
+
+      <div class="compare-box">
+        <div>&#10060; <strong>Without Toolkit:</strong> Manual phone chasing and empty treatment chairs costing ,500–,000/month.</div>
+        <div>&#9989; <strong>With Pro ZIP:</strong> Plug-and-play WhatsApp recall templates, short-notice waitlist scripts, and audit tracker.</div>
+      </div>
+
+      <div class="btn-row">
+        <a class="btn btn-usd" href="https://checkout.dodopayments.com/buy/pdt_0NuFxFsDA2m3dKRuZK4Ej?quantity=1" target="_blank" rel="noopener">Global Card / PayPal ( USD) &rarr;</a>
+        <a class="btn btn-inr" href="https://rzp.io/rzp/1lfrw2v" target="_blank" rel="noopener">India UPI / RuPay (&#8377;461 INR) &rarr;</a>
+      </div>
+
+      <div class="footer-links">
+        <a href="../terms.html">Terms</a> &middot;
+        <a href="../privacy.html">Privacy</a> &middot;
+        <a href="../refund.html">Refund Policy</a> &middot;
+        <a href="../contact.html">Contact</a>
+      </div>
     </div>
   </div>
+
   <script>
-    var mult = 2;
-    function recalc() {
-      var v1 = parseFloat(document.getElementById("inp1").value) || 0;
-      var v2 = parseFloat(document.getElementById("inp2").value) || 0;
-      var total = Math.round(v1 * v2 * 4.33 * mult);
-      document.getElementById("kpi-out").textContent = "$" + total.toLocaleString();
+    function setPreset(n, v, r, btn) {
+      document.getElementById('noShows').value = n;
+      document.getElementById('slotVal').value = v;
+      document.getElementById('recRate').value = r;
+      document.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      calc();
     }
-    document.querySelectorAll("#tier-pills .opt-pill").forEach(function(el) {
-      el.addEventListener("click", function() {
-        document.querySelectorAll("#tier-pills .opt-pill").forEach(function(p) { p.classList.remove("active"); });
-        el.classList.add("active");
-        mult = parseFloat(el.getAttribute("data-mult")) || 1.0;
-        recalc();
-      });
-    });
-    document.getElementById("inp1").addEventListener("input", recalc);
-    document.getElementById("inp2").addEventListener("input", recalc);
-    recalc();
+    function calc() {
+      const n = Math.max(0, parseFloat(document.getElementById('noShows').value) || 0);
+      const v = Math.max(0, parseFloat(document.getElementById('slotVal').value) || 0);
+      const r = Math.min(100, Math.max(0, parseFloat(document.getElementById('recRate').value) || 0));
+      const lost = Math.round(n * v);
+      const rec = Math.round(lost * (r / 100));
+      document.getElementById('lostOut').textContent = '$' + lost.toLocaleString();
+      document.getElementById('recOut').textContent = '$' + rec.toLocaleString();
+    }
+    calc();
   </script>
-  <script src="../assets/checkout.js?v=20261213v4" data-product="DDC_NSR_Calculator"></script>
 </body>
 </html>
+
+
+

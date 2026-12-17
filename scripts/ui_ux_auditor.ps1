@@ -80,7 +80,7 @@ if ($CodeBundle.Length -gt 6000) {
 
 $SystemPrompt = @"
 You are a Principal Software Developer and User Interface Architect auditing both public MVP pages and commercial downloadable ZIP bundles before release.
-Find real usability loopholes, broken interactions, mobile responsiveness flaws, missing dependencies/entry points in ZIP bundles, or broken payment/CTA triggers.
+Find real usability loopholes, broken interactions, mobile responsiveness flaws, missing dependencies/entry points in ZIP bundles, or broken payment/CTA triggers, incorrect JavaScript math formulas (e.g. multiplying by wrong constants), or generic/mismatched buyer-persona copy.
 
 Format your output strictly using these two tags:
 [CRITICAL] <Issue that breaks usability, blocks user flow, breaks a ZIP bundle's launch/UI, or causes runtime UI errors>
@@ -129,4 +129,6 @@ if ($AuditText -match "\[CRITICAL\]") {
 
 Write-Host "[UI/UX GATE PASSED] Zero critical UI bugs across public MVPs and Private Vault ZIPs." -ForegroundColor Green
 exit 0
+
+
 
