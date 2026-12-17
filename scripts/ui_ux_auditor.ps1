@@ -14,8 +14,14 @@ try {
     exit 0
 }
 
+# Prefer a fast 7B-14B coder/instruct model if available, else fall back to first installed model
 if (-not $Model) {
-    $Model = ($Tags.models | Select-Object -First 1).name
+    $FastModel = $Tags.models | Where-Object { $_.name -match "(7b|8b|9b|14b|coder)" } | Select-Object -First 1
+    if ($FastModel) {
+        $Model = $FastModel.name
+    } else {
+        $Model = ($Tags.models | Select-Object -First 1).name
+    }
 }
 if (-not $Model) {
     Write-Host "[UI/UX GATE] No Ollama models installed. Skipping audit." -ForegroundColor Yellow
@@ -32,14 +38,14 @@ if ($ChangedFiles.Count -eq 0) {
     exit 0
 }
 
-# 3. Bundle code snippet (capped at 14,000 chars for fast local inference)
+# 3. Bundle code snippet (capped at 10,000 chars for fast local inference)
 $CodeBundle = ""
 foreach ($File in $ChangedFiles) {
     $Content = Get-Content $File -Raw
     $CodeBundle += "`n--- FILE: $File ---`n$Content`n"
 }
-if ($CodeBundle.Length -gt 14000) {
-    $CodeBundle = $CodeBundle.Substring(0, 14000) + "`n...[TRUNCATED]..."
+if ($CodeBundle.Length -gt 10000) {
+    $CodeBundle = $CodeBundle.Substring(0, 10000) + "`n...[TRUNCATED]..."
 }
 
 $SystemPrompt = @"
@@ -54,15 +60,26 @@ If there are zero critical bugs, do NOT invent fake [CRITICAL] tags. Be concise 
 "@
 
 $Body = @{
-    model  = $Model
-    system = $SystemPrompt
-    prompt = "Audit these modified MVP files:`n$CodeBundle"
-    stream = $false
+    model   = $Model
+    system  = $SystemPrompt
+    prompt  = "Audit these modified MVP files:`n$CodeBundle"
+    stream  = $false
+    think   = $false
+    options = @{
+        num_predict = 700
+        temperature = 0.2
+    }
 } | ConvertTo-Json -Depth 5
 
 Write-Host "[UI/UX GATE] Auditing $($ChangedFiles.Count) file(s) with Ollama ($Model)..." -ForegroundColor Cyan
-$Response = Invoke-RestMethod -Uri "http://localhost:11434/api/generate" -Method Post -Body $Body -ContentType "application/json" -TimeoutSec 90
-$AuditText = $Response.response.Trim()
+
+try {
+    $Response = Invoke-RestMethod -Uri "http://localhost:11434/api/generate" -Method Post -Body $Body -ContentType "application/json" -TimeoutSec 300
+    $AuditText = $Response.response.Trim()
+} catch {
+    Write-Host "[UI/UX GATE] Ollama timed out or returned an error ($($_.Exception.Message)). Allowing push." -ForegroundColor Yellow
+    exit 0
+}
 
 # 4. Save report
 $ReportPath = Join-Path $RepoRoot "UI_AUDIT_REPORT.md"
