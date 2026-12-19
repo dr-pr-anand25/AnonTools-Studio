@@ -89,3 +89,10 @@ Whenever any new product (mvp_XX_* and Bundle_XX_*.zip) is created (manually or 
 ## Model Failover & Session Continuity
 - Before starting any multi-file edit or new MVP build, read memory.md and update completed milestones there after each step so builds resume cleanly across provider switches.
 
+
+## Section 10: Outside-In Product Benchmarking & Approval Gate
+When asked to benchmark or clone a niche SaaS calculator or micro-tool:
+1. **Public Surface Only:** Inspect only public landing pages, pricing tables, help docs, and terms of service. Never inspect proprietary source code, trademarks, or logos.
+2. **Original Identity:** Assign an original AnonTools Studio product name, slug (`mvp_XX_*`), and `$5–$19` impulse tier.
+3. **Plan & Pause:** Write `PRODUCT_PLAN.md` (20–25 core features + 4 E2E `pytest` test cases) and `memory.md` checkpoints, then **stop and wait for explicit user approval** before writing app or bundle code.
+4. **Test-Verified Delivery:** Every new `mvp_XX_*` and `Bundle_XX_*.zip` must pass `pytest` E2E checks and `scripts/check_monetization_gate.py` before pushing.
