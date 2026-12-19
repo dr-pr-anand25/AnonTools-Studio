@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SaaS Net Revenue Retention (NRR) &amp; Churn Runway Calculator</title>
+  <script>window.PRODUCT_KEY = "tool_kit_16";</script>
+  <style>
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body { margin: 0; background: #f8fafc; color: #0f172a; }
+    .calc-card { background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 20px; box-shadow: 0 4px 12px rgba(15,23,42,0.04); }
+    h1 { font-size: 1.3rem; margin: 0 0 6px; color: #0f172a; }
+    .sub { font-size: 0.86rem; color: #475569; margin: 0 0 14px; }
+    .presets { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+    .pill { border: 1px solid #cbd5e1; background: #f1f5f9; color: #1e293b; padding: 6px 12px; border-radius: 999px; font-size: 0.8rem; font-weight: 600; cursor: pointer; }
+    .pill.active { background: #0f172a; color: #fff; border-color: #0f172a; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    label { display: block; font-size: 0.78rem; font-weight: 700; color: #334155; margin-bottom: 4px; }
+    input[type="number"] { width: 100%; padding: 8px 10px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 0.92rem; font-weight: 600; }
+    .metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 16px; }
+    .kpi { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 12px; }
+    .kpi span { display: block; font-size: 0.74rem; color: #64748b; font-weight: 600; }
+    .kpi strong { font-size: 1.15rem; color: #0f172a; }
+    .kpi.good strong { color: #15803d; }
+    .kpi.warn strong { color: #b91c1c; }
+    .insight { margin-top: 12px; padding: 10px 12px; background: #eff6ff; border-left: 4px solid #2563eb; border-radius: 6px; font-size: 0.84rem; color: #1e3a8a; }
+  </style>
+</head>
+<body>
+  <main id="emo-tool-root">
+    <div class="calc-card">
+      <h1>SaaS Net Revenue Retention (NRR) &amp; ARR Runway Calculator</h1>
+      <p class="sub">Model monthly logo churn, expansion MRR, NRR %, and 12-month ARR trajectory instantly.</p>
+
+      <div class="presets">
+        <button type="button" class="pill active" onclick="applyPreset(25000, 1800, 1400, 3200, 120, this)">Seed SaaS ($25k MRR)</button>
+        <button type="button" class="pill" onclick="applyPreset(120000, 7500, 4200, 14000, 350, this)">Growth B2B ($120k MRR)</button>
+        <button type="button" class="pill" onclick="applyPreset(365000, 14000, 5800, 12400, 1240, this)">Scale-Up ($365k MRR)</button>
+      </div>
+
+      <div class="grid">
+        <div>
+          <label for="startMrr">Starting Monthly MRR ($)</label>
+          <input id="startMrr" type="number" value="25000" min="100" step="500" oninput="calcSaas()" />
+        </div>
+        <div>
+          <label for="newMrr">New Business MRR / Mo ($)</label>
+          <input id="newMrr" type="number" value="3200" min="0" step="100" oninput="calcSaas()" />
+        </div>
+        <div>
+          <label for="expMrr">Expansion &amp; Upgrade MRR / Mo ($)</label>
+          <input id="expMrr" type="number" value="1800" min="0" step="100" oninput="calcSaas()" />
+        </div>
+        <div>
+          <label for="churnMrr">Churned + Contraction MRR / Mo ($)</label>
+          <input id="churnMrr" type="number" value="1400" min="0" step="100" oninput="calcSaas()" />
+        </div>
+      </div>
+
+      <div class="metrics">
+        <div class="kpi" id="nrrBox">
+          <span>Monthly NRR (%)</span>
+          <strong id="nrrVal">101.6%</strong>
+        </div>
+        <div class="kpi">
+          <span>Annualized NRR (%)</span>
+          <strong id="annNrrVal">121.0%</strong>
+        </div>
+        <div class="kpi">
+          <span>Projected 12-Mo ARR</span>
+          <strong id="arr12Val">$818,400</strong>
+        </div>
+      </div>
+
+      <div class="insight" id="insightText">Net expansion exceeds churn by $400/mo — healthy negative net churn trajectory.</div>
+    </div>
+  </main>
+
+  <script>
+    function applyPreset(mrr, exp, churn, nw, cust, btn) {
+      document.querySelectorAll('.pill').forEach(function(p) { p.classList.remove('active'); });
+      if (btn) btn.classList.add('active');
+      document.getElementById('startMrr').value = mrr;
+      document.getElementById('expMrr').value = exp;
+      document.getElementById('churnMrr').value = churn;
+      document.getElementById('newMrr').value = nw;
+      calcSaas();
+    }
+    function calcSaas() {
+      var mrr = Math.max(1, parseFloat(document.getElementById('startMrr').value) || 0);
+      var nw = Math.max(0, parseFloat(document.getElementById('newMrr').value) || 0);
+      var exp = Math.max(0, parseFloat(document.getElementById('expMrr').value) || 0);
+      var churn = Math.max(0, parseFloat(document.getElementById('churnMrr').value) || 0);
+
+      var retainedMrr = Math.max(0, mrr + exp - churn);
+      var monthlyNrr = (retainedMrr / mrr) * 100;
+      var annualNrr = Math.pow(retainedMrr / mrr, 12) * 100;
+
+      var projMrr = mrr;
+      var netRate = (exp - churn) / mrr;
+      for (var i = 0; i < 12; i++) {
+        projMrr = Math.max(0, projMrr * (1 + netRate) + nw);
+      }
+      var projArr = Math.round(projMrr * 12);
+
+      document.getElementById('nrrVal').textContent = monthlyNrr.toFixed(1) + '%';
+      document.getElementById('annNrrVal').textContent = Math.min(999, annualNrr).toFixed(1) + '%';
+      document.getElementById('arr12Val').textContent = '$' + projArr.toLocaleString();
+
+      var box = document.getElementById('nrrBox');
+      box.className = monthlyNrr >= 100 ? 'kpi good' : 'kpi warn';
+      var diff = exp - churn;
+      document.getElementById('insightText').textContent = diff >= 0
+        ? 'Net expansion beats churn by $' + diff.toLocaleString() + '/mo — compounding ARR growth.'
+        : 'Revenue leakage alert: churn exceeds expansion by $' + Math.abs(diff).toLocaleString() + '/mo ($' + (Math.abs(diff)*12).toLocaleString() + '/yr lost).';
+    }
+    calcSaas();
+  </script>
+  <script src="../assets/checkout.js"></script>
+</body>
+</html>
