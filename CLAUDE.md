@@ -85,3 +85,7 @@ Whenever any new product (mvp_XX_* and Bundle_XX_*.zip) is created (manually or 
 - If `[CRITICAL]` UI/usability bugs or broken payment CTAs are flagged, the push is blocked (exit 1). Fix all `[CRITICAL]` items before re-pushing.
 - Non-blocking `[SUGGESTION]` items are logged locally to `UI_AUDIT_REPORT.md` (gitignored).
 
+
+## Model Failover & Session Continuity
+- Before starting any multi-file edit or new MVP build, read memory.md and update completed milestones there after each step so builds resume cleanly across provider switches.
+
