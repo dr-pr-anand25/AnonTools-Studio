@@ -114,7 +114,7 @@ def test_bundle_13_end_to_end():
             page.click("button:has-text('Live Viva-Voce Randomizer')")
             time.sleep(0.6)
             assert "Traceback" not in page.inner_text("body"), "Error in Tab 2!"
-            page.click("button:has-text('Live Class Results')")
+            page.click("button:has-text('Create Exam & Auto-Sync Excel Gradebook')")
             time.sleep(0.6)
             assert "Traceback" not in page.inner_text("body"), "Error in Tab 3!"
 
