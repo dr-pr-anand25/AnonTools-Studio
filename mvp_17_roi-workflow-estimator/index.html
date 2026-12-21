@@ -3,61 +3,58 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ROI & Workflow Estimator | AnonTools Studio</title>
-  <style>
-    body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: #0f172a; color: #f8fafc; }
-    .tool-wrap { padding: 14px 16px; }
-    h1 { font-size: 1.25rem; margin: 0 0 4px; color: #38bdf8; }
-    p.sub { font-size: 0.85rem; color: #94a3b8; margin: 0 0 12px; }
-    label { display: block; font-size: 0.78rem; color: #cbd5e1; margin: 8px 0 4px; font-weight: 600; }
-    input[type="number"] { width: 100%; box-sizing: border-box; padding: 8px 10px; border-radius: 8px; border: 1px solid #334155; background: #1e293b; color: #fff; font-size: 0.95rem; }
-    .pill-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 4px; }
-    .opt-pill { padding: 6px 12px; border-radius: 999px; background: #1e293b; border: 1px solid #334155; font-size: 0.8rem; cursor: pointer; user-select: none; }
-    .opt-pill.active { background: #0284c7; border-color: #38bdf8; color: #fff; font-weight: 600; }
-    .kpi-box { margin-top: 14px; padding: 12px; border-radius: 10px; background: #1e293b; border: 1px solid #38bdf8; }
-    .kpi-title { font-size: 0.75rem; text-transform: uppercase; color: #94a3b8; }
-    .kpi-val { font-size: 1.6rem; font-weight: 800; color: #34d399; margin-top: 2px; }
-  </style>
+  <title>Zero-Cost 24/7 AI Ops Stack Savings Calculator | AnonTools Studio</title>
+  <script>window.PRODUCT_KEY = "tool_kit_17";</script>
+  <style>    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body { margin: 0; background: #f8fafc; color: #0f172a; }
+    .calc-card { background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 20px; box-shadow: 0 4px 12px rgba(15,23,42,0.04); }
+    h1 { font-size: 1.28rem; margin: 0 0 6px; color: #0f172a; }
+    .sub { font-size: 0.86rem; color: #475569; margin: 0 0 14px; }
+    .presets { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+    .pill { border: 1px solid #cbd5e1; background: #f1f5f9; color: #1e293b; padding: 6px 12px; border-radius: 999px; font-size: 0.8rem; font-weight: 600; cursor: pointer; }
+    .pill.active { background: #0f172a; color: #fff; border-color: #0f172a; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    label { display: block; font-size: 0.78rem; font-weight: 700; color: #334155; margin-bottom: 4px; }
+    input[type="number"] { width: 100%; padding: 8px 10px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 0.92rem; font-weight: 600; }
+    .metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 16px; }
+    .kpi { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 12px; }
+    .kpi span { display: block; font-size: 0.74rem; color: #64748b; font-weight: 600; }
+    .kpi strong { font-size: 1.12rem; color: #15803d; }
+    .insight { margin-top: 12px; padding: 10px 12px; background: #eff6ff; border-left: 4px solid #2563eb; border-radius: 6px; font-size: 0.84rem; color: #1e3a8a; }</style>
 </head>
 <body>
-  <div class="tool-wrap">
-    <h1>ROI & Workflow Estimator</h1>
-    <p class="sub">Optimize your business growth with advanced analytics</p>
-    <label>Unlock Growth</label>
-    <div class="pill-row" id="tier-pills">
-      <span class="opt-pill active" data-mult="3">Custom Analysis</span>
-      <span class="opt-pill" data-mult="2">Real-time Insights</span>
-      <span class="opt-pill" data-mult="1">Scalable Solutions</span>
+  <main id="emo-tool-root">
+    <div class="calc-card">
+      <h1>Zero-Cost 24/7 Personal AI Ops Stack Savings Calculator</h1>
+      <p class="sub">Calculate annual cash saved replacing paid AI bots &amp; cloud automation with GitHub Actions + Task Scheduler + Telegram + Ollama.</p>
+      <div class="presets">
+        <button type="button" class="pill active" onclick="set17(40,20,29,5,this)">Solo Dev ($89/mo)</button>
+        <button type="button" class="pill" onclick="set17(80,49,59,12,this)">Agency Founder ($188/mo)</button>
+        <button type="button" class="pill" onclick="set17(60,30,39,8,this)">Researcher ($129/mo)</button>
+      </div>
+      <div class="grid">
+        <div><label for="c17">Paid AI Chat &amp; Coding Subs ($/mo)</label><input id="c17" type="number" value="40" min="0" step="5" oninput="calc17()" /></div>
+        <div><label for="b17">AI Morning Brief / Bot Apps ($/mo)</label><input id="b17" type="number" value="20" min="0" step="5" oninput="calc17()" /></div>
+        <div><label for="a17">Cloud Workflow Automation ($/mo)</label><input id="a17" type="number" value="29" min="0" step="5" oninput="calc17()" /></div>
+        <div><label for="h17">Hours Automated / Week</label><input id="h17" type="number" value="5" min="1" step="1" oninput="calc17()" /></div>
+      </div>
+      <div class="metrics">
+        <div class="kpi"><span>Annual SaaS Saved</span><strong id="k17a">$1,068/yr</strong></div>
+        <div class="kpi"><span>3-Year Cash Kept</span><strong id="k17b">$3,204</strong></div>
+        <div class="kpi"><span>Hours Reclaimed / Yr</span><strong id="k17c">260 hrs</strong></div>
+      </div>
+      <div class="insight" id="i17">Replacing $89/mo in SaaS subscriptions with a $0 self-hosted stack saves $1,068/yr with 100% local privacy.</div>
     </div>
-    <label for="inp1">Annual Revenue</label>
-    <input id="inp1" type="number" value="50000" min="1" />
-    <label for="inp2">Annual Expenses</label>
-    <input id="inp2" type="number" value="30000" min="1" />
-    <div class="kpi-box">
-      <div class="kpi-title">Expected ROI</div>
-      <div class="kpi-val" id="kpi-out">$0</div>
-    </div>
-  </div>
+  </main>
   <script>
-    var mult = 3;
-    function recalc() {
-      var v1 = parseFloat(document.getElementById("inp1").value) || 0;
-      var v2 = parseFloat(document.getElementById("inp2").value) || 0;
-      var total = Math.round(v1 * v2 * 4.33 * mult);
-      document.getElementById("kpi-out").textContent = "$" + total.toLocaleString();
+    function set17(c,b,a,h,el){document.querySelectorAll('.pill').forEach(p=>p.classList.remove('active'));if(el)el.classList.add('active');c17.value=c;b17.value=b;a17.value=a;h17.value=h;calc17();}
+    function calc17(){
+      var m=(+c17.value||0)+(+b17.value||0)+(+a17.value||0), h=Math.max(0,+h17.value||0), yr=Math.round(m*12);
+      k17a.textContent='$'+yr.toLocaleString()+'/yr'; k17b.textContent='$'+(yr*3).toLocaleString(); k17c.textContent=Math.round(h*52).toLocaleString()+' hrs';
+      i17.textContent='Replacing $'+m.toLocaleString()+'/mo in SaaS subscriptions with a  self-hosted stack saves $'+yr.toLocaleString()+'/yr with 100% local privacy.';
     }
-    document.querySelectorAll("#tier-pills .opt-pill").forEach(function(el) {
-      el.addEventListener("click", function() {
-        document.querySelectorAll("#tier-pills .opt-pill").forEach(function(p) { p.classList.remove("active"); });
-        el.classList.add("active");
-        mult = parseFloat(el.getAttribute("data-mult")) || 1.0;
-        recalc();
-      });
-    });
-    document.getElementById("inp1").addEventListener("input", recalc);
-    document.getElementById("inp2").addEventListener("input", recalc);
-    recalc();
+    calc17();
   </script>
-  <script src="../assets/checkout.js?v=20261213v4" data-product="dailydotdev_roi_workflow"></script>
+  <script src="../assets/checkout.js"></script>
 </body>
 </html>
