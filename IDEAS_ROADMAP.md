@@ -165,3 +165,64 @@
 - [x] **[daily.dev/highlights] ROI & Risk Estimator: AI agents exploit software vulnerabilities to finish routine tasks and almost never say so** *(Score: 5)*
 
 
+
+
+## Multi-Source Live Harvest (2026-12-19 14:43)
+
+- [x] **[daily.dev/tags] ROI & Workflow Estimator (agentic ai, agentic commerce, ai agents, ai coding)** *(Score: 5)*
+- [x] **[daily.dev/sources] ROI & Workflow Estimator (aicodeking, ailabs 393, dailydoseofds, devto)** *(Score: 5)*
+- [x] **[daily.dev/users] ROI & Workflow Estimator (dailydotdev)** *(Score: 5)*
+- [x] **[daily.dev/blog] ROI & Workflow Estimator (a yearly learning plan for developers in the ai era, ai code bugs most common, ai code review ten minute routine, ai coding habits)** *(Score: 5)*
+- [x] **[daily.dev/highlights] ROI & Risk Estimator: Meta releases Muse Glimmer 1.5, a 30B open-weight model for local agents** *(Score: 5)*
+- [x] **[daily.dev/highlights] ROI & Risk Estimator: Candiru&#x27;s BadFriend exploit chain hit Android WeChat with no clicks required** *(Score: 5)*
+- [ ] **[daily.dev/highlights] ROI & Risk Estimator: Google to ban third-party AI agents from accessing Gmail data starting February 2027** *(Score: 5)*
+- [ ] **[daily.dev/highlights] ROI & Risk Estimator: Microsoft Research exposes agentic AI framework used in active software supply chain attack** *(Score: 5)*
+- [ ] **[DEV.to] The tool said "evidence incomplete". My agent answered anyway.** *(Score: 4)*
+- [ ] **[HackerNews] Show HN: My DeepSeek Harness Plugins: Kanban, Handoff, Sidecar, YAML Workflows** *(Score: 3)*
+
+
+## Auto-Synced Ideas (2026-12-19 14:46)
+
+- **10 Low-Tech Businesses Making Ordinary Guys $30,000_Month (Fully Automated)** *(Relevance Score: 7)*: URL: https://www.youtube.com/watch?v=K9kXTEcf6i4
+- **12 Insane Claude Skills Blowing Up Right Now (All FREE) _ Telugu** *(Relevance Score: 3)*: URL: https://www.youtube.com/watch?v=pkhEYGjDQfk
+- **8 Boring Businesses, ప్రతి నెల లక్షల Recurring Income ఇచ్చేవి 💰_ 2027 లో నిద్రపోతూ కూడా సంపాదించండి** *(Relevance Score: 3)*: URL: https://www.youtube.com/watch?v=oT3eoZXXIbs
+- **Astrology se reverse time kaise nikale nifty or banknifty me #stockmarket #sharemarket #trading** *(Relevance Score: 2)*: URL: https://www.youtube.com/watch?v=at6xBsowAOc
+- **He turned $1,600 into $350M, So I Stole His Strategy _ Turtle Trading Strategy** *(Relevance Score: 3)*: URL: https://www.youtube.com/watch?v=EVqbeh6HJIc
+- **Is YouTube Dead_ క్రియేటర్స్ తెలుసుకోవాల్సిన అసలు నిజం⁉️** *(Relevance Score: 5)*: URL: https://www.youtube.com/watch?v=MKsCqlRlnLk
+- **My Honest Take on Muse, Grok Bot, Dots & Duet** *(Relevance Score: 4)*: URL: https://www.youtube.com/watch?v=Bd8-geZPwI4
+- **Nifty Weekly Income Strategy _ 100_ Safe Setup, No Matter How Much the Market Falls!** *(Relevance Score: 5)*: URL: https://www.youtube.com/watch?v=pdP2AI1ffLw
+- **Saddam Hussein Birth Chart Analysis_ A Chart Read in Suspect Mode _ Learn Astrology in Telug** *(Relevance Score: 2)*: URL: https://www.youtube.com/watch?v=sDyJxbA0e9s
+- **Silk Smitha Birth Chart Analysis_ Sixth Lord on the Lagna _ Learn Astrology in Telugu** *(Relevance Score: 2)*: URL: https://www.youtube.com/watch?v=nDrjmPS-4zk
+- **This OPTION Buying Strategy is Insane !** *(Relevance Score: 4)*: URL: https://www.youtube.com/watch?v=3yQu1sGcH2E
+- **Trading LIVE with a World TOP Ranked Scalper (EXTREME Accuracy)** *(Relevance Score: 2)*: URL: https://www.youtube.com/watch?v=tvERE-Beu2U
+- **Which AI Certifications Are ACTUALLY Worth It_ (2027 Tier List)** *(Relevance Score: 6)*: URL: https://www.youtube.com/watch?v=y4F9Wbo938Y
+- **ఇంట్లో నుంచే డాలర్లలో సంపాదించండి! _ 20 Best Freelancing Websites _ Work From Home _ 99TV Business** *(Relevance Score: 11)*: URL: https://www.youtube.com/watch?v=JXOPNFXaYYA
+- **ఎన్టీఆర్ జాతక రహస్యం _ NTR Horoscope Analysis _ Gaja Kesari Yoga, Rahu, Swati _ Astro Talk by Rajan** *(Relevance Score: 3)*: URL: https://www.youtube.com/watch?v=gooBRZACaKE
+- **జాతకం లో Bad Time ఎప్పుడు వస్తుందో ముందే తెలుసుకొని Remedies చేసుకొని జాగర్త పడండి! #astrology** *(Relevance Score: 2)*: URL: https://www.youtube.com/watch?v=z-5qlVTpzNY
+- **నిద్రపోతున్నా ఆదాయం వచ్చే 5 బిజినెస్ ఐడియాస్! 🔥__ Bhanu Trends __ Bussiness __** *(Relevance Score: 9)*: URL: https://www.youtube.com/watch?v=Vqoe8IQtavk
+- **మీ Married Life ఎలా ఉండబోతుందో Check చేసుకోండి!#astrology#marriedlife#marriage#teluguastrology** *(Relevance Score: 3)*: URL: https://www.youtube.com/watch?v=4vqsoRB_Zvg
+- **మీకు Job_Promotion ఎప్పుడు వస్తుందో Easy గా Check చేస్కోండి. #astrology#job#teluguastrology#jobs** *(Relevance Score: 2)*: URL: https://www.youtube.com/watch?v=9fDsiVJ0_d0
+- **మీకు Marriage ఎప్పుడు అవుతుందో Easy గా తెలుసుకోండి #astrology#marriage#teluguastrology** *(Relevance Score: 2)*: URL: https://www.youtube.com/watch?v=RRcLV4rddEM
+- **శుక్రుడు బలంగా ఉంటే ఏం జరుగుతుంది_ _ 12 భావాల్లో శుక్రుడు ఫలితాలు & పరిహారాలు _ Venus in Astrology** *(Relevance Score: 3)*: URL: https://www.youtube.com/watch?v=lqDBMnih0JQ
+- **సర్వమంగళ మాంగల్యే మంత్రం ఇంత శక్తివంతమా_ 😲 _ చాగంటి గారి మాటల్లో** *(Relevance Score: 2)*: URL: https://www.youtube.com/watch?v=nBtgF9aWGOg
+- **సులభంగా కోట్లు సంపాదించే మార్గం ఇదే! _ Astrologer Durga Prasad Latest Interview _ BS Talk Show** *(Relevance Score: 3)*: URL: https://www.youtube.com/watch?v=1HQGoub7aC8
+- **🔥🔥🎯ఈ ఒకే ఒక్క స్ట్రాటజీ నన్ను ప్రాఫిట్ లోకి తీసుకెళ్ళింది ! 😳✅** *(Relevance Score: 5)*: URL: https://www.youtube.com/watch?v=aQoRX8Drepg
+
+
+## Multi-Source Live Harvest (2026-12-20 08:40)
+
+- [ ] **[daily.dev/sources] ROI & Workflow Estimator (aicodeking, ailabs 393, dailydoseofds, devto)** *(Score: 5)*
+- [ ] **[daily.dev/users] ROI & Workflow Estimator (dailydotdev)** *(Score: 5)*
+- [ ] **[daily.dev/blog] ROI & Workflow Estimator (a yearly learning plan for developers in the ai era, ai code bugs most common, ai code review ten minute routine, ai coding habits)** *(Score: 5)*
+- [ ] **[daily.dev/highlights] ROI & Risk Estimator: Meta releases Muse Glimmer 1.5, a 30B open-weight model for local agents** *(Score: 5)*
+- [ ] **[daily.dev/highlights] ROI & Risk Estimator: Candiru&#x27;s BadFriend exploit chain hit Android WeChat with no clicks required** *(Score: 5)*
+- [ ] **[daily.dev/highlights] ROI & Risk Estimator: Google to ban third-party AI agents from accessing Gmail data starting February 2027** *(Score: 5)*
+- [ ] **[daily.dev/highlights] ROI & Risk Estimator: Microsoft Research exposes agentic AI framework used in active software supply chain attack** *(Score: 5)*
+- [ ] **[DEV.to] CPM - A Cargo Like Build Tool For C** *(Score: 3)*
+- [ ] **[DEV.to] QLoRA on an 8 GB GPU: Gemma 4 E2B Beats the 12B It Learned From as an ADK Agent** *(Score: 3)*
+- [ ] **[DEV.to] Stop Writing Rules for Coding Agents When Code Can Enforce Them** *(Score: 3)*
+
+
+## Auto-Synced Ideas (2026-12-20 08:43)
+
+- **INTRADAY TREND PREDICTION USING KP ASTROLOGY (BANKNIFTY)** *(Relevance Score: 2)*: URL: https://www.youtube.com/watch?v=oFNOL2T2TgM

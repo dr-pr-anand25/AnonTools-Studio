@@ -1,4 +1,4 @@
-﻿# Earn-Money-Online — Vetted Digital Income & Micro-SaaS Builder
+# Earn-Money-Online — Vetted Digital Income & Micro-SaaS Builder
 
 ## Mandatory Workflow
 1. Always run `python scripts/scan_youtube_summaries.py` first to refresh `verified_youtube_ideas.md` from `E:\Downloads\Youtube_Summaries`.
@@ -96,3 +96,8 @@ When asked to benchmark or clone a niche SaaS calculator or micro-tool:
 2. **Original Identity:** Assign an original AnonTools Studio product name, slug (`mvp_XX_*`), and `$5–$19` impulse tier.
 3. **Plan & Pause:** Write `PRODUCT_PLAN.md` (20–25 core features + 4 E2E `pytest` test cases) and `memory.md` checkpoints, then **stop and wait for explicit user approval** before writing app or bundle code.
 4. **Test-Verified Delivery:** Every new `mvp_XX_*` and `Bundle_XX_*.zip` must pass `pytest` E2E checks and `scripts/check_monetization_gate.py` before pushing.
+
+## Section 11: 2027 YouTube Monetization & Product Flywheel Policy
+- **Feb 1, 2027 Threshold Shift:** YouTube Partner Program eligibility rises on **Feb 1, 2027** to 1,000 subscribers + 8,000 long-form watch hours (or 20M Shorts views in 90 days). Treat YouTube Shorts primarily as a **high-intent lead-generation funnel** driving traffic to free `mvp_XX_*` web calculators and `$5-$49` digital toolkits rather than relying on AdSense alone.
+- **One-Audience Flywheel:** Keep all new calculators, Shorts, and downloadable ZIP bundles aligned around repeatable problems for developers, educators, and small businesses—avoid splitting focus into unrelated blogs, newsletters, or manual courses.
+- **Pre-Feb 2027 Queue Priority:** Prioritise publishing queued `promo_kits/` Shorts steadily through December 2026 and January 2027 with pinned links to live calculators.

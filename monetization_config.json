@@ -4,7 +4,7 @@
         "fitness": {
             "title": "90-Day Home Gym Blueprint & Macro Guide",
             "usd_price": "$5",
-            "inr_price": "₹462",
+            "inr_price": "₹463",
             "dodo_checkout_url": "https://checkout.dodopayments.com/buy/pdt_0Nu97mw14FyZ2g6Sif9fo?quantity=1",
             "razorpay_checkout_url": "https://rzp.io/rzp/w7B0nlj",
             "zip": "00 Visual Room-Clearance HTML Guide (SVG diagrams), 01 90-Day Training Manual, 02 12-Week Workout Log (CSV/Excel), 03 Budget Planner (CSV/Excel), and 04 Curated Free Fitness Websites, + 10 Pro AI Prompts Vault & Product FAQ.",
@@ -38,7 +38,7 @@
         "business_ai": {
             "title": "AI Agency & SaaS Proposal + Pricing Toolkit",
             "usd_price": "$19",
-            "inr_price": "₹1,757",
+            "inr_price": "₹1,759",
             "dodo_checkout_url": "https://checkout.dodopayments.com/buy/pdt_0Nu97mybBjAOAIcDg346c?quantity=1",
             "razorpay_checkout_url": "https://rzp.io/rzp/wgyzvIw",
             "zip": "00 Visual Client-Closing HTML Guide, 01 15-Minute Discovery Script & Sales Playbook, 02 Copy-Paste Client Proposal Template, 03 Agency Pricing Calculator (CSV/Excel), and 04 Curated AI Agency Tools, + 10 Pro AI Prompts Vault & Product FAQ.",
@@ -72,7 +72,7 @@
         "open_source_playbook": {
             "title": "Zero-Subscription Open-Source AI Automation Playbook",
             "usd_price": "$7",
-            "inr_price": "₹647",
+            "inr_price": "₹648",
             "dodo_checkout_url": "https://checkout.dodopayments.com/buy/pdt_0Nu97n068wKsNLg8Feflu?quantity=1",
             "razorpay_checkout_url": "https://rzp.io/rzp/WD27rHDw",
             "zip": "00 Visual Self-Hosted Architecture HTML Guide, 01 VPS Security & Deployment Manual, 02 7-Tool SaaS vs. Open-Source Savings Matrix (CSV/Excel), 03 Docker Compose Starter File, and 04 Official Open-Source Directory, + 10 Pro AI Prompts Vault & Product FAQ, + 2026 Zero-Cost AI Builder & Failover Blueprint.",
@@ -104,43 +104,38 @@
             ]
         },
         "yt_archiver": {
-            "title": "YT Markdown Archiver Pro (Chrome Extension)",
+            "title": "YouTube Markdown Archiver Pro & Auto-Rotating AI Summarizer Extension",
             "usd_price": "$19",
-            "inr_price": "₹1,757",
+            "inr_price": "₹1,759",
             "dodo_checkout_url": "https://checkout.dodopayments.com/buy/pdt_0Nu97n2gHG5HZvqy0xjCx?quantity=1",
             "razorpay_checkout_url": "https://rzp.io/rzp/KlQhoKLH",
-            "zip": "00 Illustrated Chrome Install & Custom Folder User Manual (HTML), yt-markdown-archiver-pro/ Chrome Extension (auto-saves .md + timestamped transcripts, blocks duplicates, custom save folder), and Single-User License, + 10 Pro AI Prompts Vault & Product FAQ.",
-            "altGood": "One-time payment, 100% local privacy, automatic duplicate blocking, and custom folder saving.",
+            "zip": "YT-Red-Button-Summarizer Chrome/Edge Extension (auto-display summaries, dynamic Gemini model rotation across 3.5-flash-lite/2.5-pro/2.0-flash, single-save [Already Saved] .md export), 00 Setup Guide, and bulk Markdown/JSON transcript archiver scripts.",
+            "altGood": "Auto-rotating Gemini Chrome extension + instant clean Markdown archive saved directly to your local folder.",
             "who": "Researchers, PhD scholars, students, and content creators who archive YouTube tutorials and lectures into Obsidian, Notion, or local folders.",
             "altBad": "Paying $20/mo for cloud summarizers or manually copy-pasting transcripts and timestamps.",
             "problem": "Cloud AI summarizers charge $20/month, track your browsing history, and still force you to manually copy-paste notes or clean up duplicate downloads.",
             "comparison": [
                 [
-                    "Transcript Save",
-                    "Manual single-video copy/paste",
-                    "One-click Chrome Extension auto-saving .md + timestamped transcripts"
+                    "AI Summarization",
+                    "Breaks when single Gemini model deprecates",
+                    "Dynamic ListModels discovery + auto-rotation (3.5-flash-lite / 2.5-pro / 2.0-flash)"
                 ],
                 [
-                    "File Organization",
-                    "Browser clipboard only",
-                    "Custom save folder routing + automatic duplicate video blocking"
+                    "Local .md Export",
+                    "Manual copy-paste or duplicate downloads",
+                    "One-click local .md save with [Already Saved] duplicate lock"
                 ],
                 [
-                    "Setup Guide",
-                    "No installation walkthrough",
-                    "00 Illustrated Chrome Install & Custom Folder User Manual (HTML)"
-                ],
-                [
-                    "Workflow Speed",
-                    "3ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã¢â‚¬Å“5 minutes per video manually",
-                    "Instant 1-click archiving for Obsidian, Notion & local KBs"
+                    "Privacy & Ownership",
+                    "Cloud SaaS lock-in (-/mo)",
+                    "100% local Chrome extension + BYO free Gemini API key"
                 ]
             ]
         },
         "syllabus_factory": {
             "title": "Data Science & Python Syllabus Tutor + Quiz Factory",
             "usd_price": "$39",
-            "inr_price": "₹3,606",
+            "inr_price": "₹3,611",
             "dodo_checkout_url": "https://checkout.dodopayments.com/buy/pdt_0Nu97n58AFGIlmCffsErT?quantity=1",
             "razorpay_checkout_url": "https://rzp.io/rzp/3Tq9XN0",
             "zip": "Python Syllabus-to-Tutor Web App (app.py, factory_app.py, generator_engine.py, tutor_core.py), 1-Click Run-Tutor.bat Launcher, Visual User Manual, + 10 Pro AI Prompts Vault & Product FAQ.",
@@ -174,7 +169,7 @@
         "parent_notifier": {
             "title": "Multi-Language Automated Parent Absentee Notifier (Desktop + ADB)",
             "usd_price": "$79",
-            "inr_price": "₹7,305",
+            "inr_price": "₹7,314",
             "dodo_checkout_url": "https://checkout.dodopayments.com/buy/pdt_0Nu97n7fIkditDJIxS251?quantity=1",
             "razorpay_checkout_url": "https://rzp.io/rzp/rB7l2tCB",
             "zip": "00 Illustrated ADB & Multi-Language Setup Manual (HTML), ParentAbsentNotifier/ Desktop App + Bundled Android platform-tools (adb.exe), language_voices.json (Telugu, Hindi, Tamil, Kannada, English & 40+ neural voices), Sample Excel Roster, and Single-Institution License, + 10 Pro AI Prompts Vault & Product FAQ.",
@@ -208,7 +203,7 @@
         "daily_briefing": {
             "title": "Multi-Niche AI Executive Daily Briefing Engine (Python + RSS)",
             "usd_price": "$29",
-            "inr_price": "₹2,682",
+            "inr_price": "₹2,685",
             "dodo_checkout_url": "https://checkout.dodopayments.com/buy/pdt_0Nu97nACQzfElEJRGDTUX?quantity=1",
             "razorpay_checkout_url": "https://rzp.io/rzp/Eb2hut0g",
             "who": "Founders, researchers, analysts, and operators who want automated morning Markdown briefings from any industry or website URL.",
@@ -242,7 +237,7 @@
         "niche_engine": {
             "title": "Viral Content & Micro-SaaS Idea Engine Kit",
             "usd_price": "$7",
-            "inr_price": "₹647",
+            "inr_price": "₹648",
             "dodo_checkout_url": "https://checkout.dodopayments.com/buy/pdt_0Nu97nCi1yq732IrhJXGk?quantity=1",
             "razorpay_checkout_url": "https://rzp.io/rzp/OPioEkKB",
             "zip": "00 Visual Content-to-Micro-SaaS Funnel Guide (HTML), 01 50 Viral Shorts Hooks & Tutorial Scripts, 02 30-Day Content Calendar Matrix (CSV), 03 Micro-Tool Landing Template (HTML), and 04 Curated Creator Growth Resources, + 10 Pro AI Prompts Vault & Product FAQ.",
@@ -301,7 +296,7 @@
                     "100% local files + commercial client use"
                 ]
             ],
-            "inr_price": "₹832",
+            "inr_price": "₹833",
             "razorpay_checkout_url": "https://rzp.io/rzp/BCn5Iqx",
             "dodo_checkout_url": "https://checkout.dodopayments.com/buy/pdt_0Nu97nFbqUImlM1msWEvQ?quantity=1"
         },
@@ -333,7 +328,7 @@
                     "100% local files + commercial client use"
                 ]
             ],
-            "inr_price": "₹1,757",
+            "inr_price": "₹1,759",
             "razorpay_checkout_url": "https://rzp.io/rzp/akx68Y3",
             "dodo_checkout_url": "https://checkout.dodopayments.com/buy/pdt_0Nu97nHRwrTiB83WLZUpr?quantity=1"
         },
@@ -365,7 +360,7 @@
                     "100% local files + commercial client use"
                 ]
             ],
-            "inr_price": "₹1,387",
+            "inr_price": "₹1,389",
             "razorpay_checkout_url": "https://rzp.io/rzp/UoGVBiv",
             "dodo_checkout_url": "https://checkout.dodopayments.com/buy/pdt_0Nu97nKDPHEExzExtlO8m?quantity=1"
         },
@@ -399,7 +394,7 @@
                     "Single-Educator License + 10 Web-Teaching AI Prompts + FAQ"
                 ]
             ],
-            "inr_price": "₹3,606",
+            "inr_price": "₹3,611",
             "razorpay_checkout_url": "https://rzp.io/rzp/BEJXvqv",
             "dodo_checkout_url": "https://checkout.dodopayments.com/buy/pdt_0Nu97nN3RfPOVOwq4wxKv?quantity=1"
         },
@@ -433,14 +428,14 @@
                     "Formatted 3-Sheet Excel (.xlsx) Marksheet, Item Analysis & Class Summary"
                 ]
             ],
-            "inr_price": "₹4,531",
+            "inr_price": "₹4,537",
             "razorpay_checkout_url": "https://rzp.io/rzp/9wuWNFcU",
             "dodo_checkout_url": "https://checkout.dodopayments.com/buy/pdt_0Nu97nOeOFfC7IqthJgDu?quantity=1"
         },
         "syllabus_reveal_pptx_studio": {
             "title": "Syllabus-to-Classroom Reveal PPTX Studio (Unit-Wise 16:9 Decks)",
             "usd_price": "$39",
-            "inr_price": "₹3,606",
+            "inr_price": "₹3,611",
             "zip": "Bundle_14_Syllabus_Reveal_PPTX_Studio.zip (Unit-Wise Widescreen 16:9 PPTX Generator + Two-Slide Press-Enter-to-Reveal Flow + Visual Manual)",
             "who": "Engineering professors, university lecturers, college faculty, and trainers preparing unit-wise interactive classroom presentations.",
             "problem": "Turning raw PDF/DOCX/MD university syllabi into clean, unit-wise widescreen slides with interactive answer reveals takes hours of manual formatting.",
@@ -494,14 +489,14 @@
                     "100% local files + commercial client use"
                 ]
             ],
-            "inr_price": "₹462",
+            "inr_price": "₹463",
             "razorpay_checkout_url": "https://rzp.io/rzp/1lfrw2v",
             "dodo_checkout_url": "https://checkout.dodopayments.com/buy/pdt_0NuFxFsDA2m3dKRuZK4Ej?quantity=1"
         },
         "tool_kit_16": {
             "title": "SaaS Net Revenue Retention (NRR) & Churn Runway Pro Kit",
             "usd_price": "$9",
-            "inr_price": "₹832",
+            "inr_price": "₹833",
             "mvp_folder": "mvp_16_saas_churn_mrr_calculator",
             "bundle_zip": "Bundle_16_SaaS_Churn_MRR_Retention_Pro_Kit.zip",
             "zip": "00 Offline SaaS NRR & ARR Calculator (HTML), 01 SaaS Cohort Batch Analyzer CLI (Python), 02 Sample MRR Cohorts (CSV), and 03 SaaS Retention Playbook.",
@@ -528,6 +523,440 @@
             ],
             "razorpay_checkout_url": "https://rzp.io/rzp/uzYAs09w",
             "dodo_checkout_url": "https://checkout.dodopayments.com/buy/pdt_0NuPIWsiduSdhUC6kjUxr?quantity=1"
+        },
+        "tool_kit_01": {
+            "title": "Gym Fit Calculator Pro Kit",
+            "usd_price": "$19",
+            "inr_price": "₹1,759",
+            "mvp_folder": "mvp_01_gym_fit_calculator",
+            "bundle_zip": "Bundle_01_Gym_Fit_Calculator_Pro_Kit.zip",
+            "zip": "00 Offline Gym Fit Calculator Calculator (HTML), automation scripts, and setup guide.",
+            "who": "Developers, founders, and creators automating daily workflows.",
+            "problem": "Manual repetitive calculations and fragmented workflows waste hours every week.",
+            "altGood": "Instant browser calculator + offline automation kit with zero recurring fees.",
+            "altBad": "Manual spreadsheet guesswork or paying $20-$50/mo for bloated SaaS subscriptions.",
+            "comparison": [
+                [
+                    "Interactive Calculator",
+                    "Single browser preview",
+                    "Offline HTML + automation scripts"
+                ],
+                [
+                    "Workflow Automation",
+                    "Manual copy-paste",
+                    "Ready-to-run local templates & playbooks"
+                ],
+                [
+                    "License & Updates",
+                    "Personal web trial",
+                    "100% local files + commercial use"
+                ]
+            ],
+            "razorpay_checkout_url": "https://rzp.io/rzp/AXVHJUI",
+            "dodo_checkout_url": "https://checkout.dodopayments.com/buy/pdt_0NuZyROlRO8XoZupOnb23?quantity=1"
+        },
+        "tool_kit_02": {
+            "title": "Ai Prompt Roi Estimator Pro Kit",
+            "usd_price": "$19",
+            "inr_price": "₹1,759",
+            "mvp_folder": "mvp_02_ai_prompt_roi_estimator",
+            "bundle_zip": "Bundle_02_Ai_Prompt_Roi_Estimator_Pro_Kit.zip",
+            "zip": "00 Offline Ai Prompt Roi Estimator Calculator (HTML), automation scripts, and setup guide.",
+            "who": "Developers, founders, and creators automating daily workflows.",
+            "problem": "Manual repetitive calculations and fragmented workflows waste hours every week.",
+            "altGood": "Instant browser calculator + offline automation kit with zero recurring fees.",
+            "altBad": "Manual spreadsheet guesswork or paying $20-$50/mo for bloated SaaS subscriptions.",
+            "comparison": [
+                [
+                    "Interactive Calculator",
+                    "Single browser preview",
+                    "Offline HTML + automation scripts"
+                ],
+                [
+                    "Workflow Automation",
+                    "Manual copy-paste",
+                    "Ready-to-run local templates & playbooks"
+                ],
+                [
+                    "License & Updates",
+                    "Personal web trial",
+                    "100% local files + commercial use"
+                ]
+            ],
+            "razorpay_checkout_url": "https://rzp.io/rzp/KnEgA3b",
+            "dodo_checkout_url": "https://checkout.dodopayments.com/buy/pdt_0NuZyRXHY7eSxkjQD1KuQ?quantity=1"
+        },
+        "tool_kit_03": {
+            "title": "Saas Monthly Churn Customer Lifetim Pro Kit",
+            "usd_price": "$19",
+            "inr_price": "₹1,759",
+            "mvp_folder": "mvp_03_saas_monthly_churn_customer_lifetim",
+            "bundle_zip": "Bundle_03_Saas_Monthly_Churn_Customer_Lifetim_Pro_Kit.zip",
+            "zip": "00 Offline Saas Monthly Churn Customer Lifetim Calculator (HTML), automation scripts, and setup guide.",
+            "who": "Developers, founders, and creators automating daily workflows.",
+            "problem": "Manual repetitive calculations and fragmented workflows waste hours every week.",
+            "altGood": "Instant browser calculator + offline automation kit with zero recurring fees.",
+            "altBad": "Manual spreadsheet guesswork or paying $20-$50/mo for bloated SaaS subscriptions.",
+            "comparison": [
+                [
+                    "Interactive Calculator",
+                    "Single browser preview",
+                    "Offline HTML + automation scripts"
+                ],
+                [
+                    "Workflow Automation",
+                    "Manual copy-paste",
+                    "Ready-to-run local templates & playbooks"
+                ],
+                [
+                    "License & Updates",
+                    "Personal web trial",
+                    "100% local files + commercial use"
+                ]
+            ],
+            "razorpay_checkout_url": "https://rzp.io/rzp/8DmfM1W",
+            "dodo_checkout_url": "https://checkout.dodopayments.com/buy/pdt_0NuZyRfH8Foeakjwo0BBb?quantity=1"
+        },
+        "tool_kit_04": {
+            "title": "Youtube Research Time Calculator Pro Kit",
+            "usd_price": "$19",
+            "inr_price": "₹1,759",
+            "mvp_folder": "mvp_04_youtube_research_time_calculator",
+            "bundle_zip": "Bundle_04_Youtube_Research_Time_Calculator_Pro_Kit.zip",
+            "zip": "00 Offline Youtube Research Time Calculator Calculator (HTML), automation scripts, and setup guide.",
+            "who": "Developers, founders, and creators automating daily workflows.",
+            "problem": "Manual repetitive calculations and fragmented workflows waste hours every week.",
+            "altGood": "Instant browser calculator + offline automation kit with zero recurring fees.",
+            "altBad": "Manual spreadsheet guesswork or paying $20-$50/mo for bloated SaaS subscriptions.",
+            "comparison": [
+                [
+                    "Interactive Calculator",
+                    "Single browser preview",
+                    "Offline HTML + automation scripts"
+                ],
+                [
+                    "Workflow Automation",
+                    "Manual copy-paste",
+                    "Ready-to-run local templates & playbooks"
+                ],
+                [
+                    "License & Updates",
+                    "Personal web trial",
+                    "100% local files + commercial use"
+                ]
+            ],
+            "razorpay_checkout_url": "https://rzp.io/rzp/kuDjhfh6",
+            "dodo_checkout_url": "https://checkout.dodopayments.com/buy/pdt_0NuZyRnUIUDbzDvjABwRd?quantity=1"
+        },
+        "tool_kit_05": {
+            "title": "Syllabus Prep Time Calculator Pro Kit",
+            "usd_price": "$19",
+            "inr_price": "₹1,759",
+            "mvp_folder": "mvp_05_syllabus_prep_time_calculator",
+            "bundle_zip": "Bundle_05_Syllabus_Prep_Time_Calculator_Pro_Kit.zip",
+            "zip": "00 Offline Syllabus Prep Time Calculator Calculator (HTML), automation scripts, and setup guide.",
+            "who": "Developers, founders, and creators automating daily workflows.",
+            "problem": "Manual repetitive calculations and fragmented workflows waste hours every week.",
+            "altGood": "Instant browser calculator + offline automation kit with zero recurring fees.",
+            "altBad": "Manual spreadsheet guesswork or paying $20-$50/mo for bloated SaaS subscriptions.",
+            "comparison": [
+                [
+                    "Interactive Calculator",
+                    "Single browser preview",
+                    "Offline HTML + automation scripts"
+                ],
+                [
+                    "Workflow Automation",
+                    "Manual copy-paste",
+                    "Ready-to-run local templates & playbooks"
+                ],
+                [
+                    "License & Updates",
+                    "Personal web trial",
+                    "100% local files + commercial use"
+                ]
+            ],
+            "razorpay_checkout_url": "https://rzp.io/rzp/QhSH1jlo",
+            "dodo_checkout_url": "https://checkout.dodopayments.com/buy/pdt_0NuZyRvK4afwfHjCabeny?quantity=1"
+        },
+        "tool_kit_06": {
+            "title": "School Absentee Ivr Savings Calculator Pro Kit",
+            "usd_price": "$19",
+            "inr_price": "₹1,759",
+            "mvp_folder": "mvp_06_school_absentee_ivr_savings_calculator",
+            "bundle_zip": "Bundle_06_School_Absentee_Ivr_Savings_Calculator_Pro_Kit.zip",
+            "zip": "00 Offline School Absentee Ivr Savings Calculator Calculator (HTML), automation scripts, and setup guide.",
+            "who": "Developers, founders, and creators automating daily workflows.",
+            "problem": "Manual repetitive calculations and fragmented workflows waste hours every week.",
+            "altGood": "Instant browser calculator + offline automation kit with zero recurring fees.",
+            "altBad": "Manual spreadsheet guesswork or paying $20-$50/mo for bloated SaaS subscriptions.",
+            "comparison": [
+                [
+                    "Interactive Calculator",
+                    "Single browser preview",
+                    "Offline HTML + automation scripts"
+                ],
+                [
+                    "Workflow Automation",
+                    "Manual copy-paste",
+                    "Ready-to-run local templates & playbooks"
+                ],
+                [
+                    "License & Updates",
+                    "Personal web trial",
+                    "100% local files + commercial use"
+                ]
+            ],
+            "razorpay_checkout_url": "https://rzp.io/rzp/4QkJrJdc",
+            "dodo_checkout_url": "https://checkout.dodopayments.com/buy/pdt_0NuZyS364j1T4XbopRTZu?quantity=1"
+        },
+        "tool_kit_07": {
+            "title": "Daily Briefing Generator Pro Kit",
+            "usd_price": "$19",
+            "inr_price": "₹1,759",
+            "mvp_folder": "mvp_07_daily_briefing_generator",
+            "bundle_zip": "Bundle_07_Daily_Briefing_Generator_Pro_Kit.zip",
+            "zip": "00 Offline Daily Briefing Generator Calculator (HTML), automation scripts, and setup guide.",
+            "who": "Developers, founders, and creators automating daily workflows.",
+            "problem": "Manual repetitive calculations and fragmented workflows waste hours every week.",
+            "altGood": "Instant browser calculator + offline automation kit with zero recurring fees.",
+            "altBad": "Manual spreadsheet guesswork or paying $20-$50/mo for bloated SaaS subscriptions.",
+            "comparison": [
+                [
+                    "Interactive Calculator",
+                    "Single browser preview",
+                    "Offline HTML + automation scripts"
+                ],
+                [
+                    "Workflow Automation",
+                    "Manual copy-paste",
+                    "Ready-to-run local templates & playbooks"
+                ],
+                [
+                    "License & Updates",
+                    "Personal web trial",
+                    "100% local files + commercial use"
+                ]
+            ],
+            "razorpay_checkout_url": "https://rzp.io/rzp/IUeKuQN",
+            "dodo_checkout_url": "https://checkout.dodopayments.com/buy/pdt_0NuZySAkWUdWxjOWQSkUc?quantity=1"
+        },
+        "tool_kit_08": {
+            "title": "Niche Idea Generator Pro Kit",
+            "usd_price": "$19",
+            "inr_price": "₹1,759",
+            "mvp_folder": "mvp_08_niche_idea_generator",
+            "bundle_zip": "Bundle_08_Niche_Idea_Generator_Pro_Kit.zip",
+            "zip": "00 Offline Niche Idea Generator Calculator (HTML), automation scripts, and setup guide.",
+            "who": "Developers, founders, and creators automating daily workflows.",
+            "problem": "Manual repetitive calculations and fragmented workflows waste hours every week.",
+            "altGood": "Instant browser calculator + offline automation kit with zero recurring fees.",
+            "altBad": "Manual spreadsheet guesswork or paying $20-$50/mo for bloated SaaS subscriptions.",
+            "comparison": [
+                [
+                    "Interactive Calculator",
+                    "Single browser preview",
+                    "Offline HTML + automation scripts"
+                ],
+                [
+                    "Workflow Automation",
+                    "Manual copy-paste",
+                    "Ready-to-run local templates & playbooks"
+                ],
+                [
+                    "License & Updates",
+                    "Personal web trial",
+                    "100% local files + commercial use"
+                ]
+            ],
+            "razorpay_checkout_url": "https://rzp.io/rzp/TkEC9rC",
+            "dodo_checkout_url": "https://checkout.dodopayments.com/buy/pdt_0NuZySIUDMCwfCDkmhGOV?quantity=1"
+        },
+        "tool_kit_12": {
+            "title": "Web Tech Syllabus Tutor Pro Kit",
+            "usd_price": "$19",
+            "inr_price": "₹1,759",
+            "mvp_folder": "mvp_12_web_tech_syllabus_tutor",
+            "bundle_zip": "Bundle_12_Web_Tech_Syllabus_Tutor_Pro_Kit.zip",
+            "zip": "00 Offline Web Tech Syllabus Tutor Calculator (HTML), automation scripts, and setup guide.",
+            "who": "Developers, founders, and creators automating daily workflows.",
+            "problem": "Manual repetitive calculations and fragmented workflows waste hours every week.",
+            "altGood": "Instant browser calculator + offline automation kit with zero recurring fees.",
+            "altBad": "Manual spreadsheet guesswork or paying $20-$50/mo for bloated SaaS subscriptions.",
+            "comparison": [
+                [
+                    "Interactive Calculator",
+                    "Single browser preview",
+                    "Offline HTML + automation scripts"
+                ],
+                [
+                    "Workflow Automation",
+                    "Manual copy-paste",
+                    "Ready-to-run local templates & playbooks"
+                ],
+                [
+                    "License & Updates",
+                    "Personal web trial",
+                    "100% local files + commercial use"
+                ]
+            ],
+            "razorpay_checkout_url": "https://rzp.io/rzp/6nU3Azqg",
+            "dodo_checkout_url": "https://checkout.dodopayments.com/buy/pdt_0NuZySQHis8iR7082h0J2?quantity=1"
+        },
+        "tool_kit_13": {
+            "title": "Nptel Exam Proctor Studio Pro Kit",
+            "usd_price": "$19",
+            "inr_price": "₹1,759",
+            "mvp_folder": "mvp_13_nptel_exam_proctor_studio",
+            "bundle_zip": "Bundle_13_Nptel_Exam_Proctor_Studio_Pro_Kit.zip",
+            "zip": "00 Offline Nptel Exam Proctor Studio Calculator (HTML), automation scripts, and setup guide.",
+            "who": "Developers, founders, and creators automating daily workflows.",
+            "problem": "Manual repetitive calculations and fragmented workflows waste hours every week.",
+            "altGood": "Instant browser calculator + offline automation kit with zero recurring fees.",
+            "altBad": "Manual spreadsheet guesswork or paying $20-$50/mo for bloated SaaS subscriptions.",
+            "comparison": [
+                [
+                    "Interactive Calculator",
+                    "Single browser preview",
+                    "Offline HTML + automation scripts"
+                ],
+                [
+                    "Workflow Automation",
+                    "Manual copy-paste",
+                    "Ready-to-run local templates & playbooks"
+                ],
+                [
+                    "License & Updates",
+                    "Personal web trial",
+                    "100% local files + commercial use"
+                ]
+            ],
+            "razorpay_checkout_url": "https://rzp.io/rzp/PUMacqx",
+            "dodo_checkout_url": "https://checkout.dodopayments.com/buy/pdt_0NuZySXRvmWlejgjYUhwi?quantity=1"
+        },
+        "tool_kit_14": {
+            "title": "Syllabus Reveal Pptx Studio Pro Kit",
+            "usd_price": "$19",
+            "inr_price": "₹1,759",
+            "mvp_folder": "mvp_14_syllabus_reveal_pptx_studio",
+            "bundle_zip": "Bundle_14_Syllabus_Reveal_Pptx_Studio_Pro_Kit.zip",
+            "zip": "00 Offline Syllabus Reveal Pptx Studio Calculator (HTML), automation scripts, and setup guide.",
+            "who": "Developers, founders, and creators automating daily workflows.",
+            "problem": "Manual repetitive calculations and fragmented workflows waste hours every week.",
+            "altGood": "Instant browser calculator + offline automation kit with zero recurring fees.",
+            "altBad": "Manual spreadsheet guesswork or paying $20-$50/mo for bloated SaaS subscriptions.",
+            "comparison": [
+                [
+                    "Interactive Calculator",
+                    "Single browser preview",
+                    "Offline HTML + automation scripts"
+                ],
+                [
+                    "Workflow Automation",
+                    "Manual copy-paste",
+                    "Ready-to-run local templates & playbooks"
+                ],
+                [
+                    "License & Updates",
+                    "Personal web trial",
+                    "100% local files + commercial use"
+                ]
+            ],
+            "razorpay_checkout_url": "https://rzp.io/rzp/mQzZZGG",
+            "dodo_checkout_url": "https://checkout.dodopayments.com/buy/pdt_0NuZySehSnFIhq1YolgdR?quantity=1"
+        },
+        "tool_kit_17": {
+            "title": "Roi-Workflow-Estimator Pro Kit",
+            "usd_price": "$19",
+            "inr_price": "₹1,759",
+            "mvp_folder": "mvp_17_roi-workflow-estimator",
+            "bundle_zip": "Bundle_17_Roi-Workflow-Estimator_Pro_Kit.zip",
+            "zip": "00 Offline Roi-Workflow-Estimator Calculator (HTML), automation scripts, and setup guide.",
+            "who": "Developers, founders, and creators automating daily workflows.",
+            "problem": "Manual repetitive calculations and fragmented workflows waste hours every week.",
+            "altGood": "Instant browser calculator + offline automation kit with zero recurring fees.",
+            "altBad": "Manual spreadsheet guesswork or paying $20-$50/mo for bloated SaaS subscriptions.",
+            "comparison": [
+                [
+                    "Interactive Calculator",
+                    "Single browser preview",
+                    "Offline HTML + automation scripts"
+                ],
+                [
+                    "Workflow Automation",
+                    "Manual copy-paste",
+                    "Ready-to-run local templates & playbooks"
+                ],
+                [
+                    "License & Updates",
+                    "Personal web trial",
+                    "100% local files + commercial use"
+                ]
+            ],
+            "razorpay_checkout_url": "https://rzp.io/rzp/hY7xKU6D",
+            "dodo_checkout_url": "https://checkout.dodopayments.com/buy/pdt_0NuZySlrg9rCynfWUCyX8?quantity=1"
+        },
+        "tool_kit_18": {
+            "title": "Ai-Dev-Learning Pro Kit",
+            "usd_price": "$19",
+            "inr_price": "₹1,759",
+            "mvp_folder": "mvp_18_ai-dev-learning",
+            "bundle_zip": "Bundle_18_Ai-Dev-Learning_Pro_Kit.zip",
+            "zip": "00 Offline Ai-Dev-Learning Calculator (HTML), automation scripts, and setup guide.",
+            "who": "Developers, founders, and creators automating daily workflows.",
+            "problem": "Manual repetitive calculations and fragmented workflows waste hours every week.",
+            "altGood": "Instant browser calculator + offline automation kit with zero recurring fees.",
+            "altBad": "Manual spreadsheet guesswork or paying $20-$50/mo for bloated SaaS subscriptions.",
+            "comparison": [
+                [
+                    "Interactive Calculator",
+                    "Single browser preview",
+                    "Offline HTML + automation scripts"
+                ],
+                [
+                    "Workflow Automation",
+                    "Manual copy-paste",
+                    "Ready-to-run local templates & playbooks"
+                ],
+                [
+                    "License & Updates",
+                    "Personal web trial",
+                    "100% local files + commercial use"
+                ]
+            ],
+            "razorpay_checkout_url": "https://rzp.io/rzp/foMVQgy",
+            "dodo_checkout_url": "https://checkout.dodopayments.com/buy/pdt_0NuZyStYNqVeLfiFHpYwC?quantity=1"
+        },
+        "tool_kit_19": {
+            "title": "Roi-Risk-Calculator Pro Kit",
+            "usd_price": "$19",
+            "inr_price": "₹1,759",
+            "mvp_folder": "mvp_19_roi-risk-calculator",
+            "bundle_zip": "Bundle_19_Roi-Risk-Calculator_Pro_Kit.zip",
+            "zip": "00 Offline Roi-Risk-Calculator Calculator (HTML), automation scripts, and setup guide.",
+            "who": "Developers, founders, and creators automating daily workflows.",
+            "problem": "Manual repetitive calculations and fragmented workflows waste hours every week.",
+            "altGood": "Instant browser calculator + offline automation kit with zero recurring fees.",
+            "altBad": "Manual spreadsheet guesswork or paying $20-$50/mo for bloated SaaS subscriptions.",
+            "comparison": [
+                [
+                    "Interactive Calculator",
+                    "Single browser preview",
+                    "Offline HTML + automation scripts"
+                ],
+                [
+                    "Workflow Automation",
+                    "Manual copy-paste",
+                    "Ready-to-run local templates & playbooks"
+                ],
+                [
+                    "License & Updates",
+                    "Personal web trial",
+                    "100% local files + commercial use"
+                ]
+            ],
+            "razorpay_checkout_url": "https://rzp.io/rzp/xE9Fam7w",
+            "dodo_checkout_url": "https://checkout.dodopayments.com/buy/pdt_0NuZyT1knd1PViVxn0iBK?quantity=1"
         }
     }
 }

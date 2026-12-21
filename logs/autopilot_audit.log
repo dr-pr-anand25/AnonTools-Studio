@@ -2,3 +2,24 @@
 [2026-12-13 14:28:37] [WARN] Option 1 violation in mvp_01_gym_fit_calculator: math calculator has visible button(s).
 [2026-12-13 16:30:14] [OK] All 7 MVPs passed mandatory layout, table & button checks.
 [2026-12-14 15:02:00] [OK] All 10 MVPs passed mandatory layout, table & button checks.
+[2026-12-19 14:46:12] [AUTO-FIXED] Replaced height:100vh with min-height:100vh in mvp_14_syllabus_reveal_pptx_studio.
+[2026-12-19 14:46:12] [WARN] mvp_14_syllabus_reveal_pptx_studio missing checkout.js data-product attribute.
+[2026-12-19 14:46:12] [AUTO-FIXED] Replaced height:100vh with min-height:100vh in mvp_15_dental-derm-no-show-calculator.
+[2026-12-19 14:46:12] [WARN] mvp_15_dental-derm-no-show-calculator missing checkout.js data-product attribute.
+[2026-12-19 14:46:12] [WARN] mvp_16_saas_churn_mrr_calculator missing checkout.js data-product attribute.
+[2026-12-19 14:46:12] [WARN] mvp_17_roi-workflow-estimator references unknown product key 'dailydotdev_roi_workflow'.
+[2026-12-20 08:43:35] [AUTO-FIXED] Replaced height:100vh with min-height:100vh in mvp_14_syllabus_reveal_pptx_studio.
+[2026-12-20 08:43:35] [WARN] mvp_14_syllabus_reveal_pptx_studio missing checkout.js data-product attribute.
+[2026-12-20 08:43:35] [AUTO-FIXED] Replaced height:100vh with min-height:100vh in mvp_15_dental-derm-no-show-calculator.
+[2026-12-20 08:43:35] [WARN] mvp_15_dental-derm-no-show-calculator missing checkout.js data-product attribute.
+[2026-12-20 08:43:35] [WARN] mvp_16_saas_churn_mrr_calculator missing checkout.js data-product attribute.
+[2026-12-20 08:43:35] [WARN] mvp_17_roi-workflow-estimator references unknown product key 'dailydotdev_roi_workflow'.
+[2026-12-20 08:43:35] [WARN] mvp_18_ai-dev-learning references unknown product key 'ROI_WF_Estimator'.
+[2026-12-21 09:01:36] [AUTO-FIXED] Replaced height:100vh with min-height:100vh in mvp_14_syllabus_reveal_pptx_studio.
+[2026-12-21 09:01:36] [WARN] mvp_14_syllabus_reveal_pptx_studio missing checkout.js data-product attribute.
+[2026-12-21 09:01:36] [AUTO-FIXED] Replaced height:100vh with min-height:100vh in mvp_15_dental-derm-no-show-calculator.
+[2026-12-21 09:01:36] [WARN] mvp_15_dental-derm-no-show-calculator missing checkout.js data-product attribute.
+[2026-12-21 09:01:36] [WARN] mvp_16_saas_churn_mrr_calculator missing checkout.js data-product attribute.
+[2026-12-21 09:01:36] [WARN] mvp_17_roi-workflow-estimator references unknown product key 'dailydotdev_roi_workflow'.
+[2026-12-21 09:01:36] [WARN] mvp_18_ai-dev-learning references unknown product key 'ROI_WF_Estimator'.
+[2026-12-21 09:01:36] [WARN] mvp_19_roi-risk-calculator references unknown product key 'Candiru-BadFriend-Exploit-Chain'.
