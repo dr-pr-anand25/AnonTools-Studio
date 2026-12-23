@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Chat &amp; Long-Doc Scroll Checkmarks Time-Savings Calculator | AnonTools Studio</title>
+  <script>window.PRODUCT_KEY = "tool_kit_20";</script>
+  <style>* { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+body { margin: 0; background: #f8fafc; color: #0f172a; }
+.calc-card { background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 20px; box-shadow: 0 4px 12px rgba(15,23,42,0.04); }
+h1 { font-size: 1.28rem; margin: 0 0 6px; color: #0f172a; }
+.sub { font-size: 0.86rem; color: #475569; margin: 0 0 14px; }
+.presets { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+.pill { border: 1px solid #cbd5e1; background: #f1f5f9; color: #1e293b; padding: 6px 12px; border-radius: 999px; font-size: 0.8rem; font-weight: 600; cursor: pointer; }
+.pill.active { background: #0f172a; color: #fff; border-color: #0f172a; }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+label { display: block; font-size: 0.78rem; font-weight: 700; color: #334155; margin-bottom: 4px; }
+input[type="number"] { width: 100%; padding: 8px 10px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 0.92rem; font-weight: 600; }
+.metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 16px; }
+.kpi { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 12px; }
+.kpi span { display: block; font-size: 0.74rem; color: #64748b; font-weight: 600; }
+.kpi strong { font-size: 1.12rem; color: #15803d; }
+.insight { margin-top: 12px; padding: 10px 12px; background: #eff6ff; border-left: 4px solid #2563eb; border-radius: 6px; font-size: 0.84rem; color: #1e3a8a; }</style>
+</head>
+<body>
+  <main id="emo-tool-root">
+    <div class="calc-card">
+      <h1>AI Chat &amp; Long-Doc Context Recovery Savings Calculator</h1>
+      <p class="sub">Calculate hours and dollars wasted manually scrolling through long ChatGPT, Claude, Gemini, and documentation threads without color-coded checkmarks.</p>
+      <div class="presets">
+        <button type="button" class="pill active" onclick="set20(18,7,55,this)">AI Developer (18 threads/wk)</button>
+        <button type="button" class="pill" onclick="set20(12,10,45,this)">PhD Researcher (12 docs/wk)</button>
+        <button type="button" class="pill" onclick="set20(25,6,75,this)">Founder / Analyst (25/wk)</button>
+      </div>
+      <div class="grid">
+        <div><label for="t20">Long AI Threads / Docs Reviewed per Week</label><input id="t20" type="number" value="18" min="1" step="1" oninput="calc20()" /></div>
+        <div><label for="m20">Minutes Lost Scroll-Hunting per Thread</label><input id="m20" type="number" value="7" min="1" step="1" oninput="calc20()" /></div>
+        <div><label for="h20">Your Hourly Value ($ USD / hr)</label><input id="h20" type="number" value="55" min="10" step="5" oninput="calc20()" /></div>
+        <div><label for="s20">Manual Copy-Paste Backups / Week</label><input id="s20" type="number" value="4" min="0" step="1" oninput="calc20()" /></div>
+      </div>
+      <div class="metrics">
+        <div class="kpi"><span>Annual Hours Reclaimed</span><strong id="k20a">109.2 hrs</strong></div>
+        <div class="kpi"><span>Annual Productivity Value</span><strong id="k20b">$6,006/yr</strong></div>
+        <div class="kpi"><span>Threads Archived Offline</span><strong id="k20c">208/yr</strong></div>
+      </div>
+      <div class="insight" id="i20">Instant Alt+M color-coded checkmarks + silent Hybrid HTML/JSON backups eliminate 109.2 hours of scroll-hunting every year.</div>
+    </div>
+  </main>
+  <script>
+    function set20(t,m,h,el){document.querySelectorAll('.pill').forEach(p=>p.classList.remove('active'));if(el)el.classList.add('active');t20.value=t;m20.value=m;h20.value=h;calc20();}
+    function calc20(){
+      var t=Math.max(1,+t20.value||1), m=Math.max(1,+m20.value||1), h=Math.max(0,+h20.value||0), s=Math.max(0,+s20.value||0);
+      var hrs=((t*m)/60)*52, usd=Math.round(hrs*h), arch=Math.round(s*52);
+      k20a.textContent=hrs.toFixed(1)+' hrs';
+      k20b.textContent='$'+usd.toLocaleString()+'/yr';
+      k20c.textContent=arch.toLocaleString()+'/yr';
+      i20.textContent='Instant Alt+M color-coded checkmarks + silent Hybrid HTML/JSON backups eliminate '+hrs.toFixed(1)+' hours ($'+usd.toLocaleString()+'/yr) of scroll-hunting every year.';
+    }
+    calc20();
+  </script>
+  <script src="../assets/checkout.js"></script>
+</body>
+</html>
