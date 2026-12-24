@@ -1,59 +1,81 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Zero-Cost 24/7 AI Ops Stack Savings Calculator | AnonTools Studio</title>
-  <script>window.PRODUCT_KEY = "tool_kit_17";</script>
-  <style>    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
-    body { margin: 0; background: #f8fafc; color: #0f172a; }
-    .calc-card { background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 20px; box-shadow: 0 4px 12px rgba(15,23,42,0.04); }
-    h1 { font-size: 1.28rem; margin: 0 0 6px; color: #0f172a; }
-    .sub { font-size: 0.86rem; color: #475569; margin: 0 0 14px; }
-    .presets { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
-    .pill { border: 1px solid #cbd5e1; background: #f1f5f9; color: #1e293b; padding: 6px 12px; border-radius: 999px; font-size: 0.8rem; font-weight: 600; cursor: pointer; }
-    .pill.active { background: #0f172a; color: #fff; border-color: #0f172a; }
-    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-    label { display: block; font-size: 0.78rem; font-weight: 700; color: #334155; margin-bottom: 4px; }
-    input[type="number"] { width: 100%; padding: 8px 10px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 0.92rem; font-weight: 600; }
-    .metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 16px; }
-    .kpi { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 12px; }
-    .kpi span { display: block; font-size: 0.74rem; color: #64748b; font-weight: 600; }
-    .kpi strong { font-size: 1.12rem; color: #15803d; }
-    .insight { margin-top: 12px; padding: 10px 12px; background: #eff6ff; border-left: 4px solid #2563eb; border-radius: 6px; font-size: 0.84rem; color: #1e3a8a; }</style>
+  <title>Zero-Cost 24/7 Personal AI Ops Calculator | AnonTools Studio</title>
+  <style>
+    :root { --bg:#0b0f19; --card:#131a2a; --border:#23304d; --text:#e2e8f0; --muted:#94a3b8; --accent:#38bdf8; --ok:#22c55e; }
+    * { box-sizing:border-box; margin:0; padding:0; font-family:system-ui,-apple-system,sans-serif; }
+    body { background:var(--bg); color:var(--text); min-height:100vh; display:flex; align-items:center; justify-content:center; padding:16px; }
+    .wrap { width:100%; max-width:1120px; display:grid; grid-template-columns:1.15fr 0.85fr; gap:18px; }
+    .panel { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:20px; }
+    h1 { font-size:1.35rem; margin-bottom:6px; color:#fff; }
+    .sub { color:var(--muted); font-size:0.88rem; margin-bottom:16px; }
+    .grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:14px; }
+    label { display:block; font-size:0.8rem; color:var(--muted); margin-bottom:4px; }
+    input[type="number"], input[type="range"] { width:100%; background:#0b0f19; border:1px solid var(--border); color:#fff; padding:8px 10px; border-radius:8px; font-size:0.92rem; }
+    .val-tag { float:right; color:var(--accent); font-weight:600; }
+    .metrics { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-top:10px; }
+    .m-box { background:#0b0f19; border:1px solid var(--border); border-radius:10px; padding:12px; }
+    .m-lbl { font-size:0.75rem; color:var(--muted); }
+    .m-num { font-size:1.25rem; font-weight:700; color:var(--ok); margin-top:4px; }
+    .note { margin-top:12px; font-size:0.82rem; color:var(--muted); line-height:1.45; }
+    @media (max-width:860px) { .wrap { grid-template-columns:1fr; } }
+  </style>
 </head>
 <body data-product="tool_kit_17">
-  <main id="emo-tool-root">
-    <div class="calc-card">
-      <h1>Zero-Cost 24/7 Personal AI Ops Stack Savings Calculator</h1>
-      <p class="sub">Calculate annual cash saved replacing paid AI bots &amp; cloud automation with GitHub Actions + Task Scheduler + Telegram + Ollama.</p>
-      <div class="presets">
-        <button type="button" class="pill active" onclick="set17(40,20,29,5,this)">Solo Dev ($89/mo)</button>
-        <button type="button" class="pill" onclick="set17(80,49,59,12,this)">Agency Founder ($188/mo)</button>
-        <button type="button" class="pill" onclick="set17(60,30,39,8,this)">Researcher ($129/mo)</button>
-      </div>
+  <div class="wrap">
+    <div class="panel">
+      <h1>Zero-Cost 24/7 Personal AI Ops Calculator</h1>
+      <p class="sub">Compare recurring AI SaaS + cloud automation spend against a local 24/7 Ollama / LM Studio + scheduled agent pipeline.</p>
       <div class="grid">
-        <div><label for="c17">Paid AI Chat &amp; Coding Subs ($/mo)</label><input id="c17" type="number" value="40" min="0" step="5" oninput="calc17()" /></div>
-        <div><label for="b17">AI Morning Brief / Bot Apps ($/mo)</label><input id="b17" type="number" value="20" min="0" step="5" oninput="calc17()" /></div>
-        <div><label for="a17">Cloud Workflow Automation ($/mo)</label><input id="a17" type="number" value="29" min="0" step="5" oninput="calc17()" /></div>
-        <div><label for="h17">Hours Automated / Week</label><input id="h17" type="number" value="5" min="1" step="1" oninput="calc17()" /></div>
+        <div>
+          <label>AI Chat & Coding Subs ($/mo) <span class="val-tag" id="vSub">$60</span></label>
+          <input type="range" id="subCost" min="0" max="300" step="5" value="60" />
+        </div>
+        <div>
+          <label>Zapier / Make / Cloud Cron ($/mo) <span class="val-tag" id="vAuto">$30</span></label>
+          <input type="range" id="autoCost" min="0" max="200" step="5" value="30" />
+        </div>
+        <div>
+          <label>Daily Automated Runs <span class="val-tag" id="vRuns">24</span></label>
+          <input type="range" id="runs" min="1" max="120" step="1" value="24" />
+        </div>
+        <div>
+          <label>Minutes Saved Per Run <span class="val-tag" id="vMins">8</span></label>
+          <input type="range" id="mins" min="1" max="30" step="1" value="8" />
+        </div>
       </div>
       <div class="metrics">
-        <div class="kpi"><span>Annual SaaS Saved</span><strong id="k17a">$1,068/yr</strong></div>
-        <div class="kpi"><span>3-Year Cash Kept</span><strong id="k17b">$3,204</strong></div>
-        <div class="kpi"><span>Hours Reclaimed / Yr</span><strong id="k17c">260 hrs</strong></div>
+        <div class="m-box"><div class="m-lbl">Annual Cash Saved</div><div class="m-num" id="outCash">$1,080</div></div>
+        <div class="m-box"><div class="m-lbl">3-Year SaaS Avoided</div><div class="m-num" id="out3Yr">$3,240</div></div>
+        <div class="m-box"><div class="m-lbl">Hours Reclaimed / Yr</div><div class="m-num" id="outHrs">1,168 hrs</div></div>
       </div>
-      <div class="insight" id="i17">Replacing $89/mo in SaaS subscriptions with a $0 self-hosted stack saves $1,068/yr with 100% local privacy.</div>
+      <p class="note" id="outSummary">Running 24 local scheduled jobs/day via Ollama/LM Studio + Task Scheduler eliminates $90/mo in SaaS lock-in with $0 marginal token fees.</p>
     </div>
-  </main>
+    <div class="panel" id="checkout-mount"></div>
+  </div>
   <script>
-    function set17(c,b,a,h,el){document.querySelectorAll('.pill').forEach(p=>p.classList.remove('active'));if(el)el.classList.add('active');c17.value=c;b17.value=b;a17.value=a;h17.value=h;calc17();}
-    function calc17(){
-      var m=(+c17.value||0)+(+b17.value||0)+(+a17.value||0), h=Math.max(0,+h17.value||0), yr=Math.round(m*12);
-      k17a.textContent='$'+yr.toLocaleString()+'/yr'; k17b.textContent='$'+(yr*3).toLocaleString(); k17c.textContent=Math.round(h*52).toLocaleString()+' hrs';
-      i17.textContent='Replacing $'+m.toLocaleString()+'/mo in SaaS subscriptions with a  self-hosted stack saves $'+yr.toLocaleString()+'/yr with 100% local privacy.';
+    const ids = ['subCost','autoCost','runs','mins'];
+    function calc() {
+      const sub = +document.getElementById('subCost').value;
+      const auto = +document.getElementById('autoCost').value;
+      const runs = +document.getElementById('runs').value;
+      const mins = +document.getElementById('mins').value;
+      document.getElementById('vSub').textContent = '$' + sub;
+      document.getElementById('vAuto').textContent = '$' + auto;
+      document.getElementById('vRuns').textContent = runs;
+      document.getElementById('vMins').textContent = mins;
+      const annual = (sub + auto) * 12;
+      const hrs = Math.round((runs * mins * 365) / 60);
+      document.getElementById('outCash').textContent = '$' + annual.toLocaleString();
+      document.getElementById('out3Yr').textContent = '$' + (annual * 3).toLocaleString();
+      document.getElementById('outHrs').textContent = hrs.toLocaleString() + ' hrs';
+      document.getElementById('outSummary').textContent = `Running ${runs} local scheduled jobs/day via Ollama/LM Studio + Task Scheduler eliminates $${sub+auto}/mo in SaaS lock-in with $0 marginal token fees.`;
     }
-    calc17();
+    ids.forEach(id => document.getElementById(id).addEventListener('input', calc));
+    calc();
   </script>
   <script src="../assets/checkout.js" data-product="tool_kit_17"></script>
 </body>

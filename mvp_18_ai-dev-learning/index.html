@@ -1,60 +1,83 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AI Codebase Onboarding &amp; Developer Mastery Calculator | AnonTools Studio</title>
-  <script>window.PRODUCT_KEY = "tool_kit_18";</script>
-  <style>    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
-    body { margin: 0; background: #f8fafc; color: #0f172a; }
-    .calc-card { background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 20px; box-shadow: 0 4px 12px rgba(15,23,42,0.04); }
-    h1 { font-size: 1.28rem; margin: 0 0 6px; color: #0f172a; }
-    .sub { font-size: 0.86rem; color: #475569; margin: 0 0 14px; }
-    .presets { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
-    .pill { border: 1px solid #cbd5e1; background: #f1f5f9; color: #1e293b; padding: 6px 12px; border-radius: 999px; font-size: 0.8rem; font-weight: 600; cursor: pointer; }
-    .pill.active { background: #0f172a; color: #fff; border-color: #0f172a; }
-    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-    label { display: block; font-size: 0.78rem; font-weight: 700; color: #334155; margin-bottom: 4px; }
-    input[type="number"] { width: 100%; padding: 8px 10px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 0.92rem; font-weight: 600; }
-    .metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 16px; }
-    .kpi { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 12px; }
-    .kpi span { display: block; font-size: 0.74rem; color: #64748b; font-weight: 600; }
-    .kpi strong { font-size: 1.12rem; color: #15803d; }
-    .insight { margin-top: 12px; padding: 10px 12px; background: #eff6ff; border-left: 4px solid #2563eb; border-radius: 6px; font-size: 0.84rem; color: #1e3a8a; }</style>
+  <title>AI Codebase Onboarding & Mentor-Me Estimator | AnonTools Studio</title>
+  <style>
+    :root { --bg:#0b0f19; --card:#131a2a; --border:#23304d; --text:#e2e8f0; --muted:#94a3b8; --accent:#a78bfa; --ok:#22c55e; }
+    * { box-sizing:border-box; margin:0; padding:0; font-family:system-ui,-apple-system,sans-serif; }
+    body { background:var(--bg); color:var(--text); min-height:100vh; display:flex; align-items:center; justify-content:center; padding:16px; }
+    .wrap { width:100%; max-width:1120px; display:grid; grid-template-columns:1.15fr 0.85fr; gap:18px; }
+    .panel { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:20px; }
+    h1 { font-size:1.35rem; margin-bottom:6px; color:#fff; }
+    .sub { color:var(--muted); font-size:0.88rem; margin-bottom:16px; }
+    .grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:14px; }
+    label { display:block; font-size:0.8rem; color:var(--muted); margin-bottom:4px; }
+    input[type="range"] { width:100%; background:#0b0f19; border:1px solid var(--border); border-radius:8px; }
+    .val-tag { float:right; color:var(--accent); font-weight:600; }
+    .metrics { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-top:10px; }
+    .m-box { background:#0b0f19; border:1px solid var(--border); border-radius:10px; padding:12px; }
+    .m-lbl { font-size:0.75rem; color:var(--muted); }
+    .m-num { font-size:1.25rem; font-weight:700; color:var(--ok); margin-top:4px; }
+    .note { margin-top:12px; font-size:0.82rem; color:var(--muted); line-height:1.45; }
+    @media (max-width:860px) { .wrap { grid-template-columns:1fr; } }
+  </style>
 </head>
 <body data-product="tool_kit_18">
-  <main id="emo-tool-root">
-    <div class="calc-card">
-      <h1>AI Codebase Onboarding &amp; Developer Mastery Calculator</h1>
-      <p class="sub">Estimate engineering hours and payroll saved using structured 10-step repo syllabi &amp; Known-Ground adaptive mastery checks.</p>
-      <div class="presets">
-        <button type="button" class="pill active" onclick="set18(3,40,65,45,this)">Startup Team (3 Devs)</button>
-        <button type="button" class="pill" onclick="set18(10,60,85,50,this)">Scale-Up Eng (10 Devs)</button>
-        <button type="button" class="pill" onclick="set18(1,30,50,55,this)">Solo Maintainer (AI Repo)</button>
-      </div>
+  <div class="wrap">
+    <div class="panel">
+      <h1>AI Codebase Onboarding & Mentor-Me Estimator</h1>
+      <p class="sub">Measure onboarding speedup and active recall mastery when pairing coding agents with the Socratic <code>mentor-me</code> skill.</p>
       <div class="grid">
-        <div><label for="d18">Developers / Students Onboarding</label><input id="d18" type="number" value="3" min="1" step="1" oninput="calc18()" /></div>
-        <div><label for="r18">Baseline Ramp-Up Hours / Person</label><input id="r18" type="number" value="40" min="4" step="2" oninput="calc18()" /></div>
-        <div><label for="w18">Blended Hourly Rate ($/hr)</label><input id="w18" type="number" value="65" min="10" step="5" oninput="calc18()" /></div>
-        <div><label for="p18">Ramp-Up Time Cut (%)</label><input id="p18" type="number" value="45" min="10" max="80" step="5" oninput="calc18()" /></div>
+        <div>
+          <label>Repo Size (KLOC) <span class="val-tag" id="vLoc">45k</span></label>
+          <input type="range" id="loc" min="5" max="250" step="5" value="45" />
+        </div>
+        <div>
+          <label>Study / Coding Hours Per Week <span class="val-tag" id="vHrs">12 hrs</span></label>
+          <input type="range" id="hrs" min="2" max="40" step="1" value="12" />
+        </div>
+        <div>
+          <label>Developer Hourly Value ($/hr) <span class="val-tag" id="vRate">$50</span></label>
+          <input type="range" id="rate" min="15" max="200" step="5" value="50" />
+        </div>
+        <div>
+          <label>Known-Ground Skip Filter (%) <span class="val-tag" id="vSkip">40%</span></label>
+          <input type="range" id="skip" min="10" max="80" step="5" value="40" />
+        </div>
       </div>
       <div class="metrics">
-        <div class="kpi"><span>Onboarding Hours Saved</span><strong id="k18a">54 hrs</strong></div>
-        <div class="kpi"><span>Engineering Cost Saved</span><strong id="k18b">$3,510</strong></div>
-        <div class="kpi"><span>Faster First PR (Days)</span><strong id="k18c">6.8 days</strong></div>
+        <div class="m-box"><div class="m-lbl">Onboarding Time Cut</div><div class="m-num" id="outDays">18 days</div></div>
+        <div class="m-box"><div class="m-lbl">Hours Saved</div><div class="m-num" id="outSaved">54 hrs</div></div>
+        <div class="m-box"><div class="m-lbl">Productivity Value</div><div class="m-num" id="outVal">$2,700</div></div>
       </div>
-      <div class="insight" id="i18">Structured Known-Ground repo syllabi cut 54 hours of senior engineer interruption time ($3,510 saved).</div>
+      <p class="note" id="outSummary">Filtering 40% already-mastered concepts via mastery_profile.json saves 54 hours on a 45k LOC codebase while preventing AI copy-paste dependency.</p>
     </div>
-  </main>
+    <div class="panel" id="checkout-mount"></div>
+  </div>
   <script>
-    function set18(d,r,w,p,el){document.querySelectorAll('.pill').forEach(x=>x.classList.remove('active'));if(el)el.classList.add('active');d18.value=d;r18.value=r;w18.value=w;p18.value=p;calc18();}
-    function calc18(){
-      var d=Math.max(1,+d18.value||1), r=Math.max(1,+r18.value||1), w=Math.max(0,+w18.value||0), p=Math.min(80,Math.max(5,+p18.value||45));
-      var hrs=Math.round(d*r*(p/100)), usd=Math.round(hrs*w), days=((r*(p/100))/8).toFixed(1);
-      k18a.textContent=hrs.toLocaleString()+' hrs'; k18b.textContent='$'+usd.toLocaleString(); k18c.textContent=days+' days';
-      i18.textContent='Structured Known-Ground repo syllabi cut '+hrs.toLocaleString()+' hours of senior engineer interruption time ($'+usd.toLocaleString()+' saved).';
+    const ids = ['loc','hrs','rate','skip'];
+    function calc() {
+      const loc = +document.getElementById('loc').value;
+      const hrs = +document.getElementById('hrs').value;
+      const rate = +document.getElementById('rate').value;
+      const skip = +document.getElementById('skip').value;
+      document.getElementById('vLoc').textContent = loc + 'k';
+      document.getElementById('vHrs').textContent = hrs + ' hrs';
+      document.getElementById('vRate').textContent = '$' + rate;
+      document.getElementById('vSkip').textContent = skip + '%';
+      const baseHours = Math.round(loc * 1.8);
+      const savedHrs = Math.round(baseHours * (0.35 + (skip / 100) * 0.45));
+      const daysCut = Math.max(1, Math.round((savedHrs / hrs) * 7));
+      const val = savedHrs * rate;
+      document.getElementById('outDays').textContent = daysCut + ' days';
+      document.getElementById('outSaved').textContent = savedHrs + ' hrs';
+      document.getElementById('outVal').textContent = '$' + val.toLocaleString();
+      document.getElementById('outSummary').textContent = `Filtering ${skip}% already-mastered concepts via mastery_profile.json saves ${savedHrs} hours on a ${loc}k LOC codebase while preventing AI copy-paste dependency.`;
     }
-    calc18();
+    ids.forEach(id => document.getElementById(id).addEventListener('input', calc));
+    calc();
   </script>
   <script src="../assets/checkout.js" data-product="tool_kit_18"></script>
 </body>

@@ -1,58 +1,83 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AI Citation Hallucination &amp; DOI Compliance Risk Calculator | AnonTools Studio</title>
-  <script>window.PRODUCT_KEY = "tool_kit_19";</script>
-  <style>    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
-    body { margin: 0; background: #f8fafc; color: #0f172a; }
-    .calc-card { background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 20px; box-shadow: 0 4px 12px rgba(15,23,42,0.04); }
-    h1 { font-size: 1.28rem; margin: 0 0 6px; color: #0f172a; }
-    .sub { font-size: 0.86rem; color: #475569; margin: 0 0 14px; }
-    .presets { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
-    .pill { border: 1px solid #cbd5e1; background: #f1f5f9; color: #1e293b; padding: 6px 12px; border-radius: 999px; font-size: 0.8rem; font-weight: 600; cursor: pointer; }
-    .pill.active { background: #0f172a; color: #fff; border-color: #0f172a; }
-    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-    label { display: block; font-size: 0.78rem; font-weight: 700; color: #334155; margin-bottom: 4px; }
-    input[type="number"] { width: 100%; padding: 8px 10px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 0.92rem; font-weight: 600; }
-    .metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 16px; }
-    .kpi { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 12px; }
-    .kpi span { display: block; font-size: 0.74rem; color: #64748b; font-weight: 600; }
-    .kpi strong { font-size: 1.12rem; color: #15803d; }
-    .insight { margin-top: 12px; padding: 10px 12px; background: #eff6ff; border-left: 4px solid #2563eb; border-radius: 6px; font-size: 0.84rem; color: #1e3a8a; }</style>
+  <title>AI Citation Hallucination & Crossref DOI Risk Calculator | AnonTools Studio</title>
+  <style>
+    :root { --bg:#0b0f19; --card:#131a2a; --border:#23304d; --text:#e2e8f0; --muted:#94a3b8; --accent:#f43f5e; --ok:#22c55e; }
+    * { box-sizing:border-box; margin:0; padding:0; font-family:system-ui,-apple-system,sans-serif; }
+    body { background:var(--bg); color:var(--text); min-height:100vh; display:flex; align-items:center; justify-content:center; padding:16px; }
+    .wrap { width:100%; max-width:1120px; display:grid; grid-template-columns:1.15fr 0.85fr; gap:18px; }
+    .panel { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:20px; }
+    h1 { font-size:1.35rem; margin-bottom:6px; color:#fff; }
+    .sub { color:var(--muted); font-size:0.88rem; margin-bottom:16px; }
+    .grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:14px; }
+    label { display:block; font-size:0.8rem; color:var(--muted); margin-bottom:4px; }
+    input[type="range"] { width:100%; background:#0b0f19; border:1px solid var(--border); border-radius:8px; }
+    .val-tag { float:right; color:var(--accent); font-weight:600; }
+    .metrics { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-top:10px; }
+    .m-box { background:#0b0f19; border:1px solid var(--border); border-radius:10px; padding:12px; }
+    .m-lbl { font-size:0.75rem; color:var(--muted); }
+    .m-num { font-size:1.25rem; font-weight:700; color:var(--ok); margin-top:4px; }
+    .m-num.warn { color:var(--accent); }
+    .note { margin-top:12px; font-size:0.82rem; color:var(--muted); line-height:1.45; }
+    @media (max-width:860px) { .wrap { grid-template-columns:1fr; } }
+  </style>
 </head>
 <body data-product="tool_kit_19">
-  <main id="emo-tool-root">
-    <div class="calc-card">
-      <h1>AI Citation Hallucination &amp; DOI Compliance Risk Calculator</h1>
-      <p class="sub">Quantify desk-rejection risk and manual verification hours saved by automated live Crossref DOI &amp; author metadata auditing.</p>
-      <div class="presets">
-        <button type="button" class="pill active" onclick="set19(4,35,6,45,this)">PhD / Faculty (4 Papers/yr)</button>
-        <button type="button" class="pill" onclick="set19(12,45,6,50,this)">Research Lab (12 Papers/yr)</button>
-        <button type="button" class="pill" onclick="set19(25,30,5,60,this)">Journal / Grant Desk (25/yr)</button>
-      </div>
+  <div class="wrap">
+    <div class="panel">
+      <h1>AI Citation Hallucination & Crossref DOI Risk Calculator</h1>
+      <p class="sub">Quantify Scopus/IEEE desk-rejection risk and manual verification hours eliminated by live Crossref DOI + author/title auditing.</p>
       <div class="grid">
-        <div><label for="m19">Manuscripts / Reports per Year</label><input id="m19" type="number" value="4" min="1" step="1" oninput="calc19()" /></div>
-        <div><label for="r19">Avg References per Manuscript</label><input id="r19" type="number" value="35" min="5" step="5" oninput="calc19()" /></div>
-        <div><label for="t19">Manual Check Mins / Reference</label><input id="t19" type="number" value="6" min="1" step="1" oninput="calc19()" /></div>
-        <div><label for="v19">Researcher Hourly Value ($/hr)</label><input id="v19" type="number" value="45" min="10" step="5" oninput="calc19()" /></div>
-Citations Audited / Yr140 DOIs
-Manual Hours Saved14.0 hrs
-Compliance Value$630/yr
-
-Automated Crossref DOI + author cross-verification audits 140 citations in seconds, preventing desk-rejection delays.
-
-
-
-function set19(m,r,t,v,el){document.querySelectorAll('.pill').forEach(x=>x.classList.remove('active'));if(el)el.classList.add('active');m19.value=m;r19.value=r;t19.value=t;v19.value=v;calc19();}
-function calc19(){
-var m=Math.max(1,+m19.value||1), r=Math.max(1,+r19.value||1), t=Math.max(1,+t19.value||1), v=Math.max(0,+v19.value||0);
-var tot=mr, hrs=(tott)/60, usd=Math.round(hrs*v);
-k19a.textContent=tot.toLocaleString()+' DOIs'; k19b.textContent=hrs.toFixed(1)+' hrs'; k19c.textContent='$'+usd.toLocaleString()+'/yr';
-i19.textContent='Automated Crossref DOI + author cross-verification audits '+tot.toLocaleString()+' citations in seconds, preventing desk-rejection delays.';
-}
-calc19();
-
-
-
+        <div>
+          <label>Total References in Paper <span class="val-tag" id="vRefs">48</span></label>
+          <input type="range" id="refs" min="10" max="150" step="2" value="48" />
+        </div>
+        <div>
+          <label>LLM-Drafted Reference Share (%) <span class="val-tag" id="vAi">35%</span></label>
+          <input type="range" id="aiShare" min="0" max="100" step="5" value="35" />
+        </div>
+        <div>
+          <label>Manual Check Minutes / Ref <span class="val-tag" id="vMin">6 min</span></label>
+          <input type="range" id="minRef" min="2" max="15" step="1" value="6" />
+        </div>
+        <div>
+          <label>Manuscripts Submitted / Year <span class="val-tag" id="vPapers">4</span></label>
+          <input type="range" id="papers" min="1" max="15" step="1" value="4" />
+        </div>
+      </div>
+      <div class="metrics">
+        <div class="m-box"><div class="m-lbl">Est. Bad / Mismatched DOIs</div><div class="m-num warn" id="outBad">4 / paper</div></div>
+        <div class="m-box"><div class="m-lbl">Audit Hours Saved / Yr</div><div class="m-num" id="outHrs">19.2 hrs</div></div>
+        <div class="m-box"><div class="m-lbl">Desk-Reject Risk Cut</div><div class="m-num" id="outRisk">96%</div></div>
+      </div>
+      <p class="note" id="outSummary">With 48 references (35% AI-assisted), ~4 citations per manuscript risk broken DOIs or author/title swaps. Automated Crossref API auditing verifies all 48 in under 25 seconds.</p>
+    </div>
+    <div class="panel" id="checkout-mount"></div>
+  </div>
+  <script>
+    const ids = ['refs','aiShare','minRef','papers'];
+    function calc() {
+      const refs = +document.getElementById('refs').value;
+      const aiShare = +document.getElementById('aiShare').value;
+      const minRef = +document.getElementById('minRef').value;
+      const papers = +document.getElementById('papers').value;
+      document.getElementById('vRefs').textContent = refs;
+      document.getElementById('vAi').textContent = aiShare + '%';
+      document.getElementById('vMin').textContent = minRef + ' min';
+      document.getElementById('vPapers').textContent = papers;
+      const badRefs = Math.max(1, Math.round(refs * (aiShare / 100) * 0.24));
+      const hrsSaved = ((refs * minRef * papers) / 60).toFixed(1);
+      document.getElementById('outBad').textContent = badRefs + ' / paper';
+      document.getElementById('outHrs').textContent = hrsSaved + ' hrs';
+      document.getElementById('outRisk').textContent = '96%';
+      document.getElementById('outSummary').textContent = `With ${refs} references (${aiShare}% AI-assisted), ~${badRefs} citations per manuscript risk broken DOIs or author/title swaps. Automated Crossref API auditing verifies all ${refs} in under 25 seconds.`;
+    }
+    ids.forEach(id => document.getElementById(id).addEventListener('input', calc));
+    calc();
+  </script>
+  <script src="../assets/checkout.js" data-product="tool_kit_19"></script>
+</body>
+</html>
