@@ -1,0 +1,63 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Video Editor Cost &amp; Time Savings Calculator | AnonTools Studio</title>
+  <script>window.PRODUCT_KEY = "tool_kit_21";</script>
+  <style>* { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+body { margin: 0; background: #f8fafc; color: #0f172a; }
+.calc-card { background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 20px; box-shadow: 0 4px 12px rgba(15,23,42,0.04); }
+h1 { font-size: 1.28rem; margin: 0 0 6px; color: #0f172a; }
+.sub { font-size: 0.86rem; color: #475569; margin: 0 0 14px; }
+.presets { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+.pill { border: 1px solid #cbd5e1; background: #f1f5f9; color: #1e293b; padding: 6px 12px; border-radius: 999px; font-size: 0.8rem; font-weight: 600; cursor: pointer; }
+.pill.active { background: #0f172a; color: #fff; border-color: #0f172a; }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+label { display: block; font-size: 0.78rem; font-weight: 700; color: #334155; margin-bottom: 4px; }
+input[type="number"] { width: 100%; padding: 8px 10px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 0.92rem; font-weight: 600; }
+.metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 16px; }
+.kpi { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 12px; }
+.kpi span { display: block; font-size: 0.74rem; color: #64748b; font-weight: 600; }
+.kpi strong { font-size: 1.12rem; color: #15803d; }
+.insight { margin-top: 12px; padding: 10px 12px; background: #eff6ff; border-left: 4px solid #2563eb; border-radius: 6px; font-size: 0.84rem; color: #1e3a8a; }</style>
+</head>
+<body data-product="tool_kit_21">
+  <main id="emo-tool-root">
+    <div class="calc-card">
+      <h1>Local AI Video Editor Cost &amp; Time Savings Calculator</h1>
+      <p class="sub">Calculate SaaS + freelance editing spend and manual timeline hours eliminated by a local Claude Code + FFmpeg + Whisper + Remotion pipeline.</p>
+      <div class="presets">
+        <button type="button" class="pill active" onclick="set21(5,45,35,40,this)">Shorts Creator (5/wk)</button>
+        <button type="button" class="pill" onclick="set21(14,90,45,60,this)">Daily Reels Agency (14/wk)</button>
+        <button type="button" class="pill" onclick="set21(3,30,50,35,this)">Weekend Faceless Channel (3/wk)</button>
+      </div>
+      <div class="grid">
+        <div><label for="v21">Shorts / Reels Edited per Week</label><input id="v21" type="number" value="5" min="1" step="1" oninput="calc21()" /></div>
+        <div><label for="s21">Editing SaaS / Freelancer Spend ($ USD / mo)</label><input id="s21" type="number" value="45" min="0" step="5" oninput="calc21()" /></div>
+        <div><label for="m21">Manual Cutting &amp; Caption Minutes / Video</label><input id="m21" type="number" value="35" min="5" step="5" oninput="calc21()" /></div>
+        <div><label for="h21">Your Hourly Value ($ USD / hr)</label><input id="h21" type="number" value="40" min="10" step="5" oninput="calc21()" /></div>
+      </div>
+      <div class="metrics">
+        <div class="kpi"><span>Annual Cash Saved</span><strong id="k21a">$540/yr</strong></div>
+        <div class="kpi"><span>Editing Hours Reclaimed</span><strong id="k21b">121.3 hrs</strong></div>
+        <div class="kpi"><span>Total Annual ROI Value</span><strong id="k21c">$5,393/yr</strong></div>
+      </div>
+      <div class="insight" id="i21">Automating dead-air cuts, Whisper captions, and 9:16 1080p exports via local CLI tools saves $540/yr in SaaS fees and reclaims 121.3 editing hours every year.</div>
+    </div>
+  </main>
+  <script>
+    function set21(v,s,m,h,el){document.querySelectorAll('.pill').forEach(p=>p.classList.remove('active'));if(el)el.classList.add('active');v21.value=v;s21.value=s;m21.value=m;h21.value=h;calc21();}
+    function calc21(){
+      var v=Math.max(1,+v21.value||1), s=Math.max(0,+s21.value||0), m=Math.max(1,+m21.value||1), h=Math.max(0,+h21.value||0);
+      var cash=s*12, hrs=(((v*m)*0.8)/60)*52, total=Math.round(cash+(hrs*h));
+      k21a.textContent='$'+cash.toLocaleString()+'/yr';
+      k21b.textContent=hrs.toFixed(1)+' hrs';
+      k21c.textContent='$'+total.toLocaleString()+'/yr';
+      i21.textContent='Automating dead-air cuts, Whisper captions, and 9:16 1080p exports via local CLI tools saves $'+cash.toLocaleString()+'/yr in SaaS fees and reclaims '+hrs.toFixed(1)+' editing hours every year.';
+    }
+    calc21();
+  </script>
+  <script src="../assets/checkout.js" data-product="tool_kit_21"></script>
+</body>
+</html>
