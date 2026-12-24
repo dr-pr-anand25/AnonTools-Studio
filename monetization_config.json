@@ -525,93 +525,93 @@
                                          "dodo_checkout_url":  "https://checkout.dodopayments.com/buy/pdt_0NuPIWsiduSdhUC6kjUxr?quantity=1"
                                      },
                      "tool_kit_17":  {
-                                         "title":  "Roi-Workflow-Estimator Pro Kit",
+                                         "title":  "Zero-Cost 24/7 Personal AI Ops Kit (Local Ollama / LM Studio + Task Scheduler)",
                                          "usd_price":  "$19",
                                          "inr_price":  "â‚¹1,764",
                                          "mvp_folder":  "mvp_17_roi-workflow-estimator",
-                                         "bundle_zip":  "Bundle_17_Roi-Workflow-Estimator_Pro_Kit.zip",
-                                         "zip":  "00 Offline Roi-Workflow-Estimator Calculator (HTML), automation scripts, and setup guide.",
-                                         "who":  "Developers, founders, and creators automating daily workflows.",
-                                         "problem":  "Manual repetitive calculations and fragmented workflows waste hours every week.",
-                                         "altGood":  "Instant browser calculator + offline automation kit with zero recurring fees.",
-                                         "altBad":  "Manual spreadsheet guesswork or paying $20-$50/mo for bloated SaaS subscriptions.",
+                                         "bundle_zip":  "Bundle_17_Personal_AI_Ops_24x7_Kit.zip",
+                                         "zip":  "01_Register_24x7_Agent_Task.ps1 (Windows Task Scheduler setup), 02_Local_LLM_Heartbeat.ps1 (Ollama \u0026 LM Studio health/cron runner), and 00_START_HERE.md zero-cost local ops playbook.",
+                                         "who":  "Solo founders, AI developers, and researchers running recurring daily briefings, file watchers, and local LLM jobs.",
+                                         "problem":  "Paying -/mo for recurring AI chat subs and Zapier/Make/cloud cron runs when your local machine sits idle.",
+                                         "altGood":  "24/7 automated PowerShell + Task Scheduler pipelines wired to local Ollama or LM Studio with  marginal token fees.",
+                                         "altBad":  "Recurring cloud cron bills, Zapier task limits, and monthly SaaS subscription lock-in.",
                                          "comparison":  [
                                                             [
-                                                                "Interactive Calculator",
-                                                                "Single browser preview",
-                                                                "Offline HTML + automation scripts"
+                                                                "Recurring Monthly Cost",
+                                                                "-/mo SaaS + cloud cron fees",
+                                                                "/mo local Ollama / LM Studio execution"
                                                             ],
                                                             [
-                                                                "Workflow Automation",
-                                                                "Manual copy-paste",
-                                                                "Ready-to-run local templates \u0026 playbooks"
+                                                                "Automation Scheduling",
+                                                                "Cloud rate limits \u0026 webhook quotas",
+                                                                "Native Windows Task Scheduler 24/7 heartbeat"
                                                             ],
                                                             [
-                                                                "License \u0026 Updates",
-                                                                "Personal web trial",
-                                                                "100% local files + commercial use"
+                                                                "Data Privacy",
+                                                                "Prompts \u0026 logs sent to third-party servers",
+                                                                "100% local execution \u0026 audit log on your drive"
                                                             ]
                                                         ],
                                          "razorpay_checkout_url":  "https://rzp.io/rzp/hY7xKU6D",
                                          "dodo_checkout_url":  "https://checkout.dodopayments.com/buy/pdt_0NuZySlrg9rCynfWUCyX8?quantity=1"
                                      },
                      "tool_kit_18":  {
-                                         "title":  "Ai-Dev-Learning Pro Kit",
+                                         "title":  "AI Codebase Onboarding \u0026 Mentor-Me Adaptive Skill Kit (Socratic Mastery System)",
                                          "usd_price":  "$19",
                                          "inr_price":  "â‚¹1,764",
                                          "mvp_folder":  "mvp_18_ai-dev-learning",
-                                         "bundle_zip":  "Bundle_18_Ai-Dev-Learning_Pro_Kit.zip",
-                                         "zip":  "00 Offline Ai-Dev-Learning Calculator (HTML), automation scripts, and setup guide.",
-                                         "who":  "Developers, founders, and creators automating daily workflows.",
-                                         "problem":  "Manual repetitive calculations and fragmented workflows waste hours every week.",
-                                         "altGood":  "Instant browser calculator + offline automation kit with zero recurring fees.",
-                                         "altBad":  "Manual spreadsheet guesswork or paying $20-$50/mo for bloated SaaS subscriptions.",
+                                         "bundle_zip":  "Bundle_18_AI_Codebase_Mentor_Me_Kit.zip",
+                                         "zip":  "SKILL.md (Socratic mentor-me agent protocol), mastery_profile.json (Solid vs. Shaky Known-Ground skip memory), 01_Install_Mentor_Skill.ps1 one-click installer, and setup guide.",
+                                         "who":  "Software engineers, students, and AI-assisted builders onboarding onto unfamiliar repositories or frameworks.",
+                                         "problem":  "Blindly copy-pasting AI-generated diffs without understanding architecture, or wasting time re-reading basics you already know.",
+                                         "altGood":  "Socratic diagnostic checkpoints before code edits + Known-Ground filtering via mastery_profile.json.",
+                                         "altBad":  "Passive AI code generation that leaves you stuck when debugging production edge cases.",
                                          "comparison":  [
                                                             [
-                                                                "Interactive Calculator",
-                                                                "Single browser preview",
-                                                                "Offline HTML + automation scripts"
+                                                                "Codebase Comprehension",
+                                                                "Passive copy-paste with shallow retention",
+                                                                "Targeted 1-question architectural checkpoints"
                                                             ],
                                                             [
-                                                                "Workflow Automation",
-                                                                "Manual copy-paste",
-                                                                "Ready-to-run local templates \u0026 playbooks"
+                                                                "Adaptive Quiz Memory",
+                                                                "Repeats basic concepts you already know",
+                                                                "Skips Solid topics via mastery_profile.json"
                                                             ],
                                                             [
-                                                                "License \u0026 Updates",
-                                                                "Personal web trial",
-                                                                "100% local files + commercial use"
+                                                                "Agent Compatibility",
+                                                                "Locked to one web chat UI",
+                                                                "Works in Claude Code, Cursor, Codex \u0026 Gemini CLI"
                                                             ]
                                                         ],
                                          "razorpay_checkout_url":  "https://rzp.io/rzp/foMVQgy",
                                          "dodo_checkout_url":  "https://checkout.dodopayments.com/buy/pdt_0NuZyStYNqVeLfiFHpYwC?quantity=1"
                                      },
                      "tool_kit_19":  {
-                                         "title":  "Roi-Risk-Calculator Pro Kit",
+                                         "title":  "AI Citation Hallucination \u0026 Crossref DOI Auditor Pro (IEEE / Scopus Pre-Flight Kit)",
                                          "usd_price":  "$19",
                                          "inr_price":  "â‚¹1,764",
                                          "mvp_folder":  "mvp_19_roi-risk-calculator",
-                                         "bundle_zip":  "Bundle_19_Roi-Risk-Calculator_Pro_Kit.zip",
-                                         "zip":  "00 Offline Roi-Risk-Calculator Calculator (HTML), automation scripts, and setup guide.",
-                                         "who":  "Developers, founders, and creators automating daily workflows.",
-                                         "problem":  "Manual repetitive calculations and fragmented workflows waste hours every week.",
-                                         "altGood":  "Instant browser calculator + offline automation kit with zero recurring fees.",
-                                         "altBad":  "Manual spreadsheet guesswork or paying $20-$50/mo for bloated SaaS subscriptions.",
+                                         "bundle_zip":  "Bundle_19_AI_Citation_DOI_Auditor_Pro.zip",
+                                         "zip":  "01_Audit_Crossref_DOIs.ps1 (live Crossref REST API DOI, first-author \u0026 title verifier with CSV report export) + 00_START_HERE.md IEEE/Scopus audit guide.",
+                                         "who":  "PhD scholars, academic authors, and researchers submitting manuscripts to IEEE, Springer, Elsevier, or Scopus Q1 journals.",
+                                         "problem":  "LLM-drafted bibliographies often contain broken DOIs, wrong years, or swapped author surnames that trigger instant desk rejection.",
+                                         "altGood":  "Automated batch Crossref API verification exporting a line-by-line doi_audit_report.csv in seconds.",
+                                         "altBad":  "Spending 5+ hours manually clicking DOIs in Google Scholar or risking desk rejection over a single bad citation.",
                                          "comparison":  [
                                                             [
-                                                                "Interactive Calculator",
-                                                                "Single browser preview",
-                                                                "Offline HTML + automation scripts"
+                                                                "Verification Speed",
+                                                                "5-7 minutes per reference manually",
+                                                                "Audits 50+ DOIs against Crossref API in \u003c25 sec"
                                                             ],
                                                             [
-                                                                "Workflow Automation",
-                                                                "Manual copy-paste",
-                                                                "Ready-to-run local templates \u0026 playbooks"
+                                                                "Metadata Accuracy",
+                                                                "Broken links \u0026 swapped author surnames",
+                                                                "Live Crossref first-author \u0026 title cross-check"
                                                             ],
                                                             [
-                                                                "License \u0026 Updates",
-                                                                "Personal web trial",
-                                                                "100% local files + commercial use"
+                                                                "Audit Trail",
+                                                                "No submission verification record",
+                                                                "Exports timestamped doi_audit_report.csv"
                                                             ]
                                                         ],
                                          "razorpay_checkout_url":  "https://rzp.io/rzp/xE9Fam7w",

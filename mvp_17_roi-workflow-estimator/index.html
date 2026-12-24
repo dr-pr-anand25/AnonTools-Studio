@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -33,8 +33,8 @@ input[type="number"] { width: 100%; padding: 8px 10px; border: 1px solid #cbd5e1
         <button type="button" class="pill" onclick="set17(40,20,12,10,this)">Research Lab (\/mo)</button>
       </div>
       <div class="grid">
-        <div><label for="s17">AI Chat &amp; Coding Subs (\$ USD / mo)</label><input id="s17" type="number" value="60" min="0" step="5" oninput="calc17()" /></div>
-        <div><label for="a17">Zapier / Make / Cloud Cron (\$ USD / mo)</label><input id="a17" type="number" value="30" min="0" step="5" oninput="calc17()" /></div>
+        <div><label for="s17">AI Chat &amp; Coding Subs ($ USD / mo)</label><input id="s17" type="number" value="60" min="0" step="5" oninput="calc17()" /></div>
+        <div><label for="a17">Zapier / Make / Cloud Cron ($ USD / mo)</label><input id="a17" type="number" value="30" min="0" step="5" oninput="calc17()" /></div>
         <div><label for="r17">Daily Automated Local Runs</label><input id="r17" type="number" value="24" min="1" step="1" oninput="calc17()" /></div>
         <div><label for="m17">Minutes Saved per Automated Run</label><input id="m17" type="number" value="8" min="1" step="1" oninput="calc17()" /></div>
       </div>
@@ -51,10 +51,10 @@ input[type="number"] { width: 100%; padding: 8px 10px; border: 1px solid #cbd5e1
     function calc17(){
       var s=Math.max(0,+s17.value||0), a=Math.max(0,+a17.value||0), r=Math.max(1,+r17.value||1), m=Math.max(1,+m17.value||1);
       var yr=(s+a)*12, hrs=Math.round((r*m*365)/60);
-      k17a.textContent='\$'+yr.toLocaleString()+'/yr';
-      k17b.textContent='\$'+(yr*3).toLocaleString();
+      k17a.textContent='$'+yr.toLocaleString()+'/yr';
+      k17b.textContent='$'+(yr*3).toLocaleString();
       k17c.textContent=hrs.toLocaleString()+' hrs';
-      i17.textContent='Running '+r+' local scheduled jobs/day via Ollama/LM Studio + Task Scheduler eliminates \$'+(s+a)+'/mo in SaaS lock-in with \ marginal token fees.';
+      i17.textContent='Running '+r+' local scheduled jobs/day via Ollama/LM Studio + Task Scheduler eliminates $'+(s+a)+'/mo in SaaS lock-in with \ marginal token fees.';
     }
     calc17();
   </script>

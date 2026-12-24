@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -35,7 +35,7 @@ input[type="number"] { width: 100%; padding: 8px 10px; border: 1px solid #cbd5e1
       <div class="grid">
         <div><label for="l18">Repository Size (KLOC)</label><input id="l18" type="number" value="45" min="5" step="5" oninput="calc18()" /></div>
         <div><label for="w18">Study / Coding Hours per Week</label><input id="w18" type="number" value="12" min="2" step="1" oninput="calc18()" /></div>
-        <div><label for="r18">Developer Hourly Value (\$ USD / hr)</label><input id="r18" type="number" value="50" min="10" step="5" oninput="calc18()" /></div>
+        <div><label for="r18">Developer Hourly Value ($ USD / hr)</label><input id="r18" type="number" value="50" min="10" step="5" oninput="calc18()" /></div>
         <div><label for="k18">Known-Ground Skip Filter (%)</label><input id="k18" type="number" value="40" min="0" max="90" step="5" oninput="calc18()" /></div>
       </div>
       <div class="metrics">
@@ -53,7 +53,7 @@ input[type="number"] { width: 100%; padding: 8px 10px; border: 1px solid #cbd5e1
       var baseHrs=l*1.8, saved=Math.round(baseHrs*(0.35+(k/100)*0.45)), days=Math.max(1,Math.round((saved/w)*7)), val=saved*r;
       k18a.textContent=days+' days';
       k18b.textContent=saved+' hrs';
-      k18c.textContent='\$'+val.toLocaleString();
+      k18c.textContent='$'+val.toLocaleString();
       i18.textContent='Filtering '+k+'% already-mastered concepts via mastery_profile.json saves '+saved+' hours on a '+l+'k LOC codebase while preventing AI copy-paste dependency.';
     }
     calc18();
