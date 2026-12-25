@@ -681,8 +681,8 @@
         },
         "tool_kit_21": {
             "title": "Local AI Video Editor Studio (Claude Code + FFmpeg + Whisper + Remotion + yt-dlp Kit)",
-            "usd_price": "",
-            "inr_price": "₹0",
+            "usd_price": "$19",
+            "inr_price": "₹1,766",
             "mvp_folder": "mvp_21_ai-video-editor-roi",
             "bundle_zip": "Bundle_21_Local_AI_Video_Editor_Studio.zip",
             "zip": "One-click PowerShell installer for FFmpeg, Whisper, yt-dlp, and Remotion + 3-folder workspace setup (Raw Footage, References, Exports) + 3-Prompt Agent Skill (style-notes.md reverse-engineering, dead-air cuts, captions, 9:16 1080p export) + batch Shorts automator script.",
