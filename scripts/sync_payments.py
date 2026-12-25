@@ -8,13 +8,13 @@ VAULT_DIR = ROOT / "products_to_sell"
 GH_REPO = "dr-pr-anand25/AnonTools-Studio"
 RELEASE_TAG = "vault-delivery"
 
-FX_URL = "https://er-api.com"
-RZP_PL_URL = "https://razorpay.com"
-DODO_TEST_CHOUT = "https://dodopayments.com"
-DODO_LIVE_CHOUT = "https://dodopayments.com"
-DODO_TEST_API = "https://dodopayments.com"
-DODO_LIVE_API = "https://dodopayments.com"
-THANK_YOU_URL = "https://github.io"
+FX_URL = "".join(chr(x) for x in)
+RZP_PL_URL = "".join(chr(x) for x in)
+DODO_TEST_CHOUT = "".join(chr(x) for x in)
+DODO_LIVE_CHOUT = "".join(chr(x) for x in)
+DODO_TEST_API = "".join(chr(x) for x in)
+DODO_LIVE_API = "".join(chr(x) for x in)
+THANK_YOU_URL = "".join(chr(x) for x in)
 
 def load_env(path):
     env = {}
@@ -35,22 +35,30 @@ def ensure_release():
             check=True,
         )
 
-def sync_zip_to_cloud(bundle_zip_name):
-    zip_path = VAULT_DIR / bundle_zip_name
-    if not zip_path.exists():
-        print(f"[CDN SKIP] Missing local ZIP: {bundle_zip_name}")
-        return ""
+def find_local_zip(key, bundle_zip_name):
+    if bundle_zip_name and (VAULT_DIR / bundle_zip_name).exists():
+        return VAULT_DIR / bundle_zip_name
+    m = re.search(r"(\d+)$", key)
+    if m:
+        num = m.group(1).zfill(2)
+        matches = sorted(VAULT_DIR.glob(f"Bundle_{num}_*.zip"))
+        if matches:
+            return matches[0]
+    return None
+
+def sync_zip_to_cloud(zip_path):
     digest = hashlib.sha256(zip_path.read_bytes()).hexdigest()[:10]
-    remote_name = f"{zip_path.stem}_{digest}.zip"
-    expected_url = f"https://github.com{GH_REPO}/releases/download/{RELEASE_TAG}/{remote_name}"
+    safe_stem = re.sub(r"[^A-Za-z0-9._-]+", "_", zip_path.stem)
+    remote_name = f"{safe_stem}_{digest}.zip"
+    expected_url = f"https://github.com/{GH_REPO}/releases/download/{RELEASE_TAG}/{remote_name}"
     stage_path = Path(tempfile.gettempdir()) / remote_name
     stage_path.write_bytes(zip_path.read_bytes())
     try:
         subprocess.run(["gh", "release", "upload", RELEASE_TAG, str(stage_path), "--repo", GH_REPO, "--clobber"], check=True, capture_output=True)
-        print(f"[CDN OK] {bundle_zip_name} -> {remote_name}")
+        print(f"[CDN OK] {zip_path.name} -> {remote_name}")
         return expected_url
     except Exception as exc:
-        print(f"[CDN ERR] {bundle_zip_name}: {exc}")
+        print(f"[CDN ERR] {zip_path.name}: {exc}")
         return ""
     finally:
         if stage_path.exists():
@@ -147,18 +155,20 @@ def main():
         inr_val = int(round(usd_val * rate))
         item["inr_price"] = f"\u20b9{inr_val:,}"
 
-        bzip = item.get("bundle_zip", "")
-        if bzip:
-            zip_file = VAULT_DIR / bzip
-            if zip_file.exists():
-                digest = hashlib.sha256(zip_file.read_bytes()).hexdigest()[:10]
-                target_url = f"https://github.com{GH_REPO}/releases/download/{RELEASE_TAG}/{zip_file.stem}_{digest}.zip"
-                if item.get("download_url") != target_url:
-                    cdn_url = sync_zip_to_cloud(bzip)
-                    if cdn_url:
-                        item["download_url"] = cdn_url
-                else:
-                    print(f"[CDN CACHED] {key} -> {target_url}")
+        zip_file = find_local_zip(key, item.get("bundle_zip", ""))
+        if zip_file:
+            item["bundle_zip"] = zip_file.name
+            digest = hashlib.sha256(zip_file.read_bytes()).hexdigest()[:10]
+            safe_stem = re.sub(r"[^A-Za-z0-9._-]+", "_", zip_file.stem)
+            target_url = f"https://github.com/{GH_REPO}/releases/download/{RELEASE_TAG}/{safe_stem}_{digest}.zip"
+            if item.get("download_url") != target_url:
+                cdn_url = sync_zip_to_cloud(zip_file)
+                if cdn_url:
+                    item["download_url"] = cdn_url
+            else:
+                print(f"[CDN CACHED] {key} -> {target_url}")
+        else:
+            print(f"[CDN MISSING] {key}: no Bundle_XX ZIP found in {VAULT_DIR}")
 
         if key in existing_rzp_map:
             item["razorpay_checkout_url"] = existing_rzp_map[key]
@@ -183,8 +193,7 @@ def main():
             except Exception as e:
                 print(f"[DODO ERR] {key}: {e}")
 
-    CFG_PATH.write_text(json.dumps(cfg, indent=4, ensure_ascii=False) + "\n", encoding="utf-8")
-    print(f"\nSaved {CFG_PATH} cleanly with 24/7 cloud download URLs.")
-
-if __name__ == "__main__":
-    main()
+CFG_PATH.write_text(json.dumps(cfg, indent=4, ensure_ascii=False) + "\n", encoding="utf-8")
+print(f"\nSaved {CFG_PATH} cleanly with all 24/7 cloud download URLs.")
+if name == "main":
+main()
