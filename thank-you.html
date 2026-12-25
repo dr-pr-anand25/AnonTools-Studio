@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -6,10 +6,12 @@
   <title>Payment Confirmed — AnonTools Studio</title>
   <style>
     body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #0f172a; color: #f8fafc; display: flex; align-items: center; justify-content: center; min-height: 100vh; margin: 0; padding: 20px; }
-    .card { max-width: 620px; background: #1e293b; border: 1px solid #334155; border-radius: 14px; padding: 36px; box-shadow: 0 20px 40px rgba(0,0,0,0.4); }
+    .card { max-width: 640px; background: #1e293b; border: 1px solid #334155; border-radius: 14px; padding: 36px; box-shadow: 0 20px 40px rgba(0,0,0,0.4); }
     .badge { display: inline-block; background: #16a34a; color: #fff; font-weight: 700; font-size: 13px; padding: 5px 12px; border-radius: 999px; margin-bottom: 16px; }
     h1 { margin: 0 0 12px; font-size: 26px; }
     p { color: #cbd5e1; line-height: 1.6; }
+    .dl-box { background: #052e16; border: 1px solid #16a34a; border-radius: 10px; padding: 18px 20px; margin: 18px 0; display: none; }
+    .dl-btn { display: inline-block; background: #22c55e; color: #052e16; font-weight: 800; text-decoration: none; padding: 13px 22px; border-radius: 8px; margin-top: 8px; font-size: 15px; }
     .steps { background: #0f172a; border-radius: 10px; padding: 18px 22px; margin: 20px 0; border-left: 4px solid #38bdf8; }
     .steps li { margin-bottom: 10px; color: #e2e8f0; }
     .btn { display: inline-block; background: #38bdf8; color: #0f172a; font-weight: 700; text-decoration: none; padding: 12px 22px; border-radius: 8px; margin-top: 8px; }
@@ -19,16 +21,44 @@
   <div class="card">
     <div class="badge">&#10003; PAYMENT RECEIVED</div>
     <h1>Thank You for Your Order!</h1>
-    <p>Your license and bundle delivery for <strong>AnonTools Studio</strong> is confirmed.</p>
+    <p>Your license and instant 24/7 cloud download for <strong>AnonTools Studio</strong> is confirmed.</p>
+
+    <div class="dl-box" id="dlBox">
+      <div style="font-size:13px;color:#86efac;font-weight:700;">INSTANT CLOUD DELIVERY READY</div>
+      <div id="dlTitle" style="font-size:17px;font-weight:700;color:#fff;margin-top:4px;"></div>
+      <a class="dl-btn" id="dlLink" href="#" download>&#11015; Download Your ZIP Bundle Now</a>
+    </div>
+
     <div class="steps">
       <strong>Next Steps to Launch Your Bundle:</strong>
       <ol>
-        <li>Check your email inbox (and spam/promotions folder) for your official payment receipt and bundle download link.</li>
-        <li>Unzip your bundle folder and open <code>00_START_HERE_Visual_User_Manual.html</code> in any browser for 1-click setup.</li>
-        <li>Need priority delivery or custom institutional onboarding? Reply directly to your receipt email with your Payment ID.</li>
+        <li>Click the green download button above (or check your email receipt for your backup download link).</li>
+        <li>Unzip your bundle folder and open <code>00_START_HERE_Setup_Guide.md</code> or <code>00_START_HERE_Visual_User_Manual.html</code> for 1-click setup.</li>
+        <li>Need support? Reply to your receipt email with your Payment ID.</li>
       </ol>
     </div>
     <a class="btn" href="https://dr-pr-anand25.github.io/AnonTools-Studio/index.html">&larr; Return to AnonTools Studio</a>
   </div>
+  <script>
+    (async function() {
+      const params = new URLSearchParams(window.location.search);
+      const refId = params.get("razorpay_payment_link_reference_id") || "";
+      const match = refId.match(/(tool_kit_\d+)/);
+      const pkey = params.get("product") || (match ? match[1] : "");
+      if (!pkey) return;
+      try {
+        const res = await fetch("./monetization_config.json?v=" + Date.now());
+        const cfg = await res.json();
+        const item = cfg.products && cfg.products[pkey];
+        if (item && item.download_url) {
+          document.getElementById("dlTitle").textContent = item.title;
+          const link = document.getElementById("dlLink");
+          link.href = item.download_url;
+          link.textContent = "\u2B07 Download " + (item.bundle_zip || "Pro Bundle ZIP");
+          document.getElementById("dlBox").style.display = "block";
+        }
+      } catch (e) {}
+    })();
+  </script>
 </body>
 </html>
