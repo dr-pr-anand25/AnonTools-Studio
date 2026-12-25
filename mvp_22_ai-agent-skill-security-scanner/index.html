@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Agent Skill &amp; Repo Security Risk Calculator — AnonTools Studio</title>
+  <link rel="stylesheet" href="../assets/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="../index.html">&larr; AnonTools Studio</a>
+      <span class="badge">FREE SECURITY AUDIT CALCULATOR</span>
+    </div>
+  </header>
+
+  <main id="emo-tool-root" class="container tool-grid" data-product-key="tool_kit_22">
+    <section class="calc-card">
+      <h1>AI Agent Skill &amp; Repo Security Risk Estimator</h1>
+      <p class="subtitle">Quantify credential-theft exposure from third-party <code>SKILL.md</code> files, MCP servers, and cloned repos—and calculate hours saved with deterministic pre-flight scanning.</p>
+
+      <div class="form-grid">
+        <label>Installed Agent Skills &amp; MCP Servers
+          <input type="number" id="skillsCount" value="18" min="1" max="500" />
+        </label>
+        <label>External GitHub Repos Cloned / Month
+          <input type="number" id="reposMonth" value="12" min="0" max="500" />
+        </label>
+        <label>API Keys &amp; Cloud Secrets on Machine
+          <input type="number" id="secretsCount" value="9" min="1" max="200" />
+        </label>
+        <label>Developer Hourly Rate (USD)
+          <input type="number" id="hourlyRate" value="65" min="10" max="500" />
+        </label>
+      </div>
+
+      <div class="results-grid" id="resultsBox">
+        <div class="metric-box">
+          <span class="metric-label">Attack Surface Score</span>
+          <strong class="metric-val" id="riskScore">High (78/100)</strong>
+        </div>
+        <div class="metric-box">
+          <span class="metric-label">Manual Audit Time / Mo</span>
+          <strong class="metric-val" id="manualHours">9.0 hrs</strong>
+        </div>
+        <div class="metric-box">
+          <span class="metric-label">Automated Scan Savings / Yr</span>
+          <strong class="metric-val" id="annualSavings">$6,630</strong>
+        </div>
+        <div class="metric-box">
+          <span class="metric-label">Breach Remediation Risk</span>
+          <strong class="metric-val" id="breachCost">$4,500</strong>
+        </div>
+      </div>
+
+      <div class="info-note">
+        <strong>Why It Matters:</strong> Security researchers uncovered nearly 5,000 malicious AI agent skills and repo worms targeting <code>.env</code> tokens, SSH keys, and coding agent credentials via hidden prompt injections and obfuscated shell commands.
+      </div>
+    </section>
+
+    <aside class="checkout-card" id="pro-bundle-card">
+      <div class="pro-badge">OFFLINE SECURITY SCANNER KIT</div>
+      <h2>AI Agent Skill &amp; Repo Security Scanner Pro</h2>
+      <p class="pro-desc">Scan every <code>SKILL.md</code>, <code>.cursorrules</code>, MCP config, and cloned GitHub repo locally in 2 seconds before your coding agent executes it.</p>
+      <ul class="pro-features">
+        <li><code>01_Audit_Agent_Skills.ps1</code> — Local PowerShell scanner for hidden prompt injections, base64 payloads, and exfiltration URLs</li>
+        <li><code>02_Install_Git_Clone_Guard.ps1</code> — Automatic pre-execution repo &amp; <code>.env</code> secret exposure checker</li>
+        <li><code>03_Suspicious_Patterns_Ruleset.json</code> — Updatable signature rules for infostealers, webhook leaks, and encoded commands</li>
+        <li><code>00_START_HERE_Security_Guide.md</code> — 3-step zero-trust workflow for Claude Code, Cursor &amp; local agents</li>
+      </ul>
+      <div class="price-row">
+        <span class="price-usd" data-usd-price>$12</span>
+        <span class="price-inr" data-inr-price>&#8377;1,115</span>
+        <span class="price-note">One-time &bull; Instant 24/7 Cloud ZIP</span>
+      </div>
+      <div class="cta-stack">
+        <a class="btn-primary" data-razorpay-btn href="#">Buy with UPI / Card (India)</a>
+        <a class="btn-secondary" data-dodo-btn href="#">Buy International (USD)</a>
+      </div>
+    </aside>
+  </main>
+
+  <script>
+    function recalc() {
+      const skills = Math.max(0, Number(document.getElementById("skillsCount").value) || 0);
+      const repos = Math.max(0, Number(document.getElementById("reposMonth").value) || 0);
+      const secrets = Math.max(0, Number(document.getElementById("secretsCount").value) || 0);
+      const rate = Math.max(10, Number(document.getElementById("hourlyRate").value) || 65);
+
+      const rawRisk = Math.min(100, Math.round(skills * 2.1 + repos * 2.4 + secrets * 3.0));
+      const tier = rawRisk >= 70 ? "High" : (rawRisk >= 40 ? "Moderate" : "Low");
+      const hrs = ((skills * 0.25) + (repos * 0.38));
+      const savedHrs = hrs * 0.94;
+      const annual = Math.round(savedHrs * rate * 12);
+      const breach = Math.round(secrets * 500 + rawRisk * 15);
+
+      document.getElementById("riskScore").textContent = `${tier} (${rawRisk}/100)`;
+      document.getElementById("manualHours").textContent = `${hrs.toFixed(1)} hrs`;
+      document.getElementById("annualSavings").textContent = `$${annual.toLocaleString()}`;
+      document.getElementById("breachCost").textContent = `$${breach.toLocaleString()}`;
+    }
+    document.querySelectorAll("input").forEach(el => el.addEventListener("input", recalc));
+    recalc();
+  </script>
+  <script src="../assets/checkout.js"></script>
+</body>
+</html>

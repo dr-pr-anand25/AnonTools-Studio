@@ -710,6 +710,16 @@
             "razorpay_checkout_url": "https://rzp.io/rzp/c92cL5DY",
             "dodo_checkout_url": "https://checkout.dodopayments.com/buy/pdt_0NuqlUNnUSAGBTnH6HG9C?quantity=1",
             "download_url": "https://github.com/dr-pr-anand25/AnonTools-Studio/releases/download/vault-delivery/Bundle_21_Local_AI_Video_Editor_Studio_1217390260.zip"
+        },
+        "tool_kit_22": {
+            "title": "AI Agent Skill & Repo Security Scanner Pro",
+            "slug": "mvp_22_ai-agent-skill-security-scanner",
+            "usd_price": "$12",
+            "inr_price": "₹1,115",
+            "problem": "Malicious SKILL.md files, MCP configs, and cloned repos can hide prompt injections or infostealer commands that steal .env API keys.",
+            "bundle_zip": "Bundle_22_AI_Agent_Skill_Security_Scanner.zip",
+            "razorpay_checkout_url": "https://rzp.io/rzp/XIU1L7E",
+            "dodo_checkout_url": "https://checkout.dodopayments.com/buy/pdt_0NurONM1SI1VY1soUOwPL?quantity=1"
         }
     }
 }
