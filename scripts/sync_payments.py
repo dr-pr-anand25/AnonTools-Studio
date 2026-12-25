@@ -133,5 +133,6 @@ def main():
 
 if __name__ == "__main__":
     main()
+    import subprocess, sys; subprocess.run([sys.executable, str(Path(__file__).resolve().parent / 'sync_cloud_vault.py')], check=True)
 
-import subprocess, sys; subprocess.run([sys.executable, str(Path(__file__).resolve().parent / 'sync_cloud_vault.py')], check=True)
+
