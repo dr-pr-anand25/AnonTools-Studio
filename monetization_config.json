@@ -33,7 +33,9 @@
                     "Single calculator page",
                     "04 Curated Free Fitness Websites + offline ownership"
                 ]
-            ]
+            ],
+            "bundle_zip": "Bundle_01_Home_Gym_Pro_Kit.zip",
+            "download_url": "https://github.com/dr-pr-anand25/AnonTools-Studio/releases/download/vault-delivery/Bundle_01_Home_Gym_Pro_Kit_9c0bde0f6d.zip"
         },
         "business_ai": {
             "title": "AI Agency & SaaS Proposal + Pricing Toolkit",
@@ -67,7 +69,9 @@
                     "Manual vendor research",
                     "04 Curated AI Agency Tools + commercial client-use rights"
                 ]
-            ]
+            ],
+            "bundle_zip": "Bundle_02_AI_Agency_Proposal_Kit.zip",
+            "download_url": "https://github.com/dr-pr-anand25/AnonTools-Studio/releases/download/vault-delivery/Bundle_02_AI_Agency_Proposal_Kit_ebd996ae82.zip"
         },
         "open_source_playbook": {
             "title": "Zero-Subscription Open-Source AI Automation Playbook",
@@ -101,7 +105,9 @@
                     "Manual GitHub & web searching",
                     "04 Curated Open-Source Websites Directory + zero seat fees"
                 ]
-            ]
+            ],
+            "bundle_zip": "Bundle_03_Open_Source_Automation_Kit.zip",
+            "download_url": "https://github.com/dr-pr-anand25/AnonTools-Studio/releases/download/vault-delivery/Bundle_03_Open_Source_Automation_Kit_b4f18140d8.zip"
         },
         "yt_archiver": {
             "title": "YouTube Markdown Archiver Pro & Auto-Rotating AI Summarizer Extension",
@@ -130,7 +136,9 @@
                     "Cloud SaaS lock-in (-/mo)",
                     "100% local Chrome extension + BYO free Gemini API key"
                 ]
-            ]
+            ],
+            "bundle_zip": "Bundle_04_YT_Markdown_Archiver_Pro.zip",
+            "download_url": "https://github.com/dr-pr-anand25/AnonTools-Studio/releases/download/vault-delivery/Bundle_04_YT_Markdown_Archiver_Pro_0527dbf8d8.zip"
         },
         "syllabus_factory": {
             "title": "Data Science & Python Syllabus Tutor + Quiz Factory",
@@ -164,7 +172,9 @@
                     "Personal web trial",
                     "Single-Educator License for unlimited course & department generation"
                 ]
-            ]
+            ],
+            "bundle_zip": "Bundle_05_Syllabus_Tutor_Quiz_Factory.zip",
+            "download_url": "https://github.com/dr-pr-anand25/AnonTools-Studio/releases/download/vault-delivery/Bundle_05_Syllabus_Tutor_Quiz_Factory_4fd0a075a2.zip"
         },
         "parent_notifier": {
             "title": "Multi-Language Automated Parent Absentee Notifier (Desktop + ADB)",
@@ -198,7 +208,9 @@
                     "Online savings calculator",
                     "Zero per-call/SMS cloud IVR fees (uses your Android SIM) + Institutional License"
                 ]
-            ]
+            ],
+            "bundle_zip": "Bundle_06_Parent_Absent_Notifier_Pro.zip",
+            "download_url": "https://github.com/dr-pr-anand25/AnonTools-Studio/releases/download/vault-delivery/Bundle_06_Parent_Absent_Notifier_Pro_3a2edd46b8.zip"
         },
         "daily_briefing": {
             "title": "Multi-Niche AI Executive Daily Briefing Engine (Python + RSS)",
@@ -232,7 +244,9 @@
                     "Temporary browser view",
                     "Auto-saved dated Markdown archive"
                 ]
-            ]
+            ],
+            "bundle_zip": "Bundle_07_AI_Executive_Briefing_Engine.zip",
+            "download_url": "https://github.com/dr-pr-anand25/AnonTools-Studio/releases/download/vault-delivery/Bundle_07_AI_Executive_Briefing_Engine_a2149b230f.zip"
         },
         "niche_engine": {
             "title": "Viral Content & Micro-SaaS Idea Engine Kit",
@@ -266,7 +280,9 @@
                     "Single screen generator",
                     "00 Visual Funnel Guide + 04 Curated Growth Stack"
                 ]
-            ]
+            ],
+            "bundle_zip": "Bundle_08_Niche_Content_Engine_Pro.zip",
+            "download_url": "https://github.com/dr-pr-anand25/AnonTools-Studio/releases/download/vault-delivery/Bundle_08_Niche_Content_Engine_Pro_90a2e03b74.zip"
         },
         "tool_kit_09": {
             "title": "Freelance Hourly Rate & Retainer Pricing Pro Kit",
@@ -399,7 +415,9 @@
             ],
             "inr_price": "₹3,625",
             "razorpay_checkout_url": "https://rzp.io/rzp/BEJXvqv",
-            "dodo_checkout_url": "https://checkout.dodopayments.com/buy/pdt_0Nu97nN3RfPOVOwq4wxKv?quantity=1"
+            "dodo_checkout_url": "https://checkout.dodopayments.com/buy/pdt_0Nu97nN3RfPOVOwq4wxKv?quantity=1",
+            "bundle_zip": "Bundle_12_Web_Tech_Tutor_Quiz_Factory.zip",
+            "download_url": "https://github.com/dr-pr-anand25/AnonTools-Studio/releases/download/vault-delivery/Bundle_12_Web_Tech_Tutor_Quiz_Factory_0a89a09f5f.zip"
         },
         "nptel_exam_factory": {
             "title": "NPTEL-Style Anti-Cheat Exam & Viva-Voce Studio (+ Excel Gradebook)",
@@ -433,7 +451,9 @@
             ],
             "inr_price": "₹4,555",
             "razorpay_checkout_url": "https://rzp.io/rzp/9wuWNFcU",
-            "dodo_checkout_url": "https://checkout.dodopayments.com/buy/pdt_0Nu97nOeOFfC7IqthJgDu?quantity=1"
+            "dodo_checkout_url": "https://checkout.dodopayments.com/buy/pdt_0Nu97nOeOFfC7IqthJgDu?quantity=1",
+            "bundle_zip": "Bundle_13_NPTEL_Exam_Proctor_Studio.zip",
+            "download_url": "https://github.com/dr-pr-anand25/AnonTools-Studio/releases/download/vault-delivery/Bundle_13_NPTEL_Exam_Proctor_Studio_583d9b77b9.zip"
         },
         "syllabus_reveal_pptx_studio": {
             "title": "Syllabus-to-Classroom Reveal PPTX Studio (Unit-Wise 16:9 Decks)",
@@ -462,7 +482,9 @@
                 ]
             ],
             "razorpay_checkout_url": "https://rzp.io/rzp/1BHQuIjO",
-            "dodo_checkout_url": "https://checkout.dodopayments.com/buy/pdt_0NuE2Ox20CiXIqBn12GVe?quantity=1"
+            "dodo_checkout_url": "https://checkout.dodopayments.com/buy/pdt_0NuE2Ox20CiXIqBn12GVe?quantity=1",
+            "bundle_zip": "Bundle_14_Syllabus_Reveal_PPTX_Studio.zip",
+            "download_url": "https://github.com/dr-pr-anand25/AnonTools-Studio/releases/download/vault-delivery/Bundle_14_Syllabus_Reveal_PPTX_Studio_7cf4d87c03.zip"
         },
         "DDC_NSR_Calculator": {
             "title": "Dental & Dermatology Clinic No-Show Slot Recovery & Chair Utilization Revenue Calculator Pro Kit",
@@ -495,7 +517,7 @@
             "inr_price": "₹465",
             "razorpay_checkout_url": "https://rzp.io/rzp/1lfrw2v",
             "dodo_checkout_url": "https://checkout.dodopayments.com/buy/pdt_0NuFxFsDA2m3dKRuZK4Ej?quantity=1",
-            "download_url": "https://github.comdr-pr-anand25/AnonTools-Studio/releases/download/vault-delivery/Bundle_15_Dental & Dermatology Clinic Tools_6d3e02831a.zip"
+            "download_url": "https://github.com/dr-pr-anand25/AnonTools-Studio/releases/download/vault-delivery/Bundle_15_Dental_Dermatology_Clinic_Tools_6d3e02831a.zip"
         },
         "tool_kit_16": {
             "title": "SaaS Net Revenue Retention (NRR) & Churn Runway Pro Kit",

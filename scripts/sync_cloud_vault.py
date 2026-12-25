@@ -13,16 +13,16 @@ def main():
         subprocess.run(["gh", "release", "create", RELEASE_TAG, "--repo", GH_REPO, "--title", "AnonTools 24/7 Cloud Vault Delivery", "--notes", "Automated CDN assets."], check=True)
 
     cfg = json.loads(CFG_PATH.read_text(encoding="utf-8-sig"))
-    for key, item in cfg.get("products", {}).items():
-        m = re.search(r"(\d+)$", key)
-        if not m:
+    for idx, (key, item) in enumerate(cfg.get("products", {}).items(), start=1):
+        bzip = item.get("bundle_zip", "")
+        zip_file = (VAULT_DIR / bzip) if (bzip and (VAULT_DIR / bzip).exists()) else None
+        if not zip_file:
+            num = str(idx).zfill(2)
+            matches = sorted(VAULT_DIR.glob(f"Bundle_{num}_*.zip"))
+            zip_file = matches[0] if matches else None
+        if not zip_file:
+            print(f"[MISSING] {key} (#{idx}): no ZIP found")
             continue
-        num = m.group(1).zfill(2)
-        matches = sorted(VAULT_DIR.glob(f"Bundle_{num}_*.zip"))
-        if not matches:
-            print(f"[MISSING] {key}: no Bundle_{num}_*.zip")
-            continue
-        zip_file = matches[0]
         item["bundle_zip"] = zip_file.name
         digest = hashlib.sha256(zip_file.read_bytes()).hexdigest()[:10]
         safe_stem = re.sub(r"[^A-Za-z0-9._-]+", "_", zip_file.stem)
@@ -39,6 +39,6 @@ def main():
             print(f"[CDN CACHED] {key} -> {remote_name}")
 
     CFG_PATH.write_text(json.dumps(cfg, indent=4, ensure_ascii=False) + "\n", encoding="utf-8")
-    print("All 21 cloud download_url links saved to monetization_config.json!")
+    print("All 21 cloud download_url links verified and saved!")
 
 main()

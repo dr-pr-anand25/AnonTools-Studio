@@ -43,7 +43,7 @@
     (async function() {
       const params = new URLSearchParams(window.location.search);
       const refId = params.get("razorpay_payment_link_reference_id") || "";
-      const match = refId.match(/(tool_kit_\d+)/);
+      const match = refId.match(/^anontools_(.+)_\d+$/);
       const pkey = params.get("product") || (match ? match[1] : "");
       if (!pkey) return;
       try {
