@@ -131,6 +131,11 @@
       <h3>AI VIDEO EDITOR ROI</h3>
       <p>Launch interactive calculator &rarr;</p>
     </a>
+    <a class="card" href="./mvp_22_ai-agent-skill-security-scanner/">
+      <span class="badge">FREE TOOL</span>
+      <h3>AI AGENT SKILL &amp; REPO SECURITY SCANNER</h3>
+      <p>Launch interactive calculator &rarr;</p>
+    </a>
   </main>
   <footer style="margin-top:48px;padding-top:20px;border-top:1px solid #e2e8f0;text-align:center;font-size:0.9rem;color:#64748b;">
     <a href="./terms.html" style="color:#475569;margin:0 10px;">Terms</a> |
@@ -154,7 +159,7 @@
           Object.entries(cfg.products).forEach(([key, p]) => {
             const card = document.createElement("div");
             card.style.cssText = "background:#0f172a;border:1px solid #334155;border-radius:10px;padding:16px;";
-            const slug = p.slug || "";
+            const slug = p.mvp_folder || p.slug || "";
             const href = slug ? `./${slug}/index.html` : "#";
             const includes = p.zip || p.problem || "Complete offline HTML/PowerShell/Python scripts, setup manual, and templates.";
             card.innerHTML = `
