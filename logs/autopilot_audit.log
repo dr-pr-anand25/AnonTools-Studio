@@ -29,3 +29,8 @@
 [2026-12-26 13:49:59] [AUTO-FIXED] Replaced height:100vh with min-height:100vh in mvp_15_dental-derm-no-show-calculator.
 [2026-12-26 13:49:59] [WARN] mvp_15_dental-derm-no-show-calculator missing checkout.js data-product attribute.
 [2026-12-26 13:49:59] [WARN] mvp_16_saas_churn_mrr_calculator missing checkout.js data-product attribute.
+[2026-12-26 13:58:06] [AUTO-FIXED] Replaced height:100vh with min-height:100vh in mvp_14_syllabus_reveal_pptx_studio.
+[2026-12-26 13:58:06] [WARN] mvp_14_syllabus_reveal_pptx_studio missing checkout.js data-product attribute.
+[2026-12-26 13:58:06] [AUTO-FIXED] Replaced height:100vh with min-height:100vh in mvp_15_dental-derm-no-show-calculator.
+[2026-12-26 13:58:06] [WARN] mvp_15_dental-derm-no-show-calculator missing checkout.js data-product attribute.
+[2026-12-26 13:58:06] [WARN] mvp_16_saas_churn_mrr_calculator missing checkout.js data-product attribute.
