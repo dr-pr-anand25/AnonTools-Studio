@@ -1,4 +1,4 @@
-﻿(function () {
+(function () {
   var scriptEl = document.currentScript || document.querySelector('script[src*="checkout.js"]');
   var explicitKey = scriptEl && scriptEl.getAttribute("data-product");
 
@@ -79,11 +79,11 @@
 
     rightPane.innerHTML =
       '<div style="background:#fff;border:1px solid #e2e8f0;border-radius:8px;padding:9px;margin-bottom:9px;">' +
-        '<div style="font-weight:700;font-size:0.86rem;margin-bottom:5px;text-align:center;color:#0f172a;">Free Web Tool vs. Paid Pro Toolkit (' + item.usd_price + ' / ' + item.inr_price + ')</div>' +
+        '<div style="font-weight:700;font-size:0.86rem;margin-bottom:5px;text-align:center;color:#0f172a;">Free Web Tool [Left] vs. Paid Pro Toolkit (' + item.usd_price + ' / ' + item.inr_price + ')</div>' +
         '<table style="width:100%;border-collapse:collapse;font-size:0.76rem;line-height:1.3;"><thead><tr style="background:#f1f5f9;">' +
           '<th style="padding:5px 7px;border:1px solid #e2e8f0;color:#0f172a;text-align:left;">Feature</th>' +
-          '<th style="padding:5px 7px;border:1px solid #e2e8f0;color:#0f172a;text-align:left;">Free Web Tool</th>' +
-          '<th style="padding:5px 7px;border:1px solid #e2e8f0;color:#16a34a;text-align:left;">Paid Pro ZIP</th></tr></thead><tbody>' + trHtml + '</tbody></table></div>' +
+          '<th style="padding:5px 7px;border:1px solid #e2e8f0;color:#0f172a;text-align:left;">Free Web Tool [Left]</th>' +
+          '<th style="padding:5px 7px;border:1px solid #e2e8f0;color:#16a34a;text-align:left;">Paid Pro ZIP [Bottom]</th></tr></thead><tbody>' + trHtml + '</tbody></table></div>' +
       '<div style="text-align:center;font-weight:800;font-size:0.98rem;color:#0f172a;margin-bottom:2px;">Optional Pro Toolkit: ' + item.title + '</div>' +
       '<div style="text-align:center;font-size:0.76rem;color:#475569;margin-bottom:8px;">The web tool on the left is 100% free forever. Unlock the full offline ZIP bundle below:</div>' +
       ((item.title && item.title.toLowerCase().indexOf('python') !== -1) ? '<div style="background-color:#fffbeb;border:1px solid #f59e0b;padding:6px 10px;margin-bottom:8px;font-size:0.78rem;color:#92400e;border-radius:6px;text-align:center;">&#9888;&#65039; <strong>Compatibility Notice: Built specifically for Data Science Using Python (Pandas, NumPy &amp; Core Python) courses.</strong></div>' : '') +

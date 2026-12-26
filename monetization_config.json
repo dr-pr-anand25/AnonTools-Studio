@@ -36,7 +36,8 @@
                                                     ],
                                      "bundle_zip":  "Bundle_01_Home_Gym_Pro_Kit.zip",
                                      "download_url":  "https://https://github.com/AnonTools-Studio/releases/download/vault-delivery/Bundle_01_Home_Gym_Pro_Kit_9c0bde0f6d.zip",
-                                     "dodo_return_url":  "https://dr-pr-anand25.github.io/AnonTools-Studio/thank-you.html?product=fitness"
+                                     "dodo_return_url":  "https://dr-pr-anand25.github.io/AnonTools-Studio/thank-you.html?product=fitness",
+                                     "mvp_folder":  "mvp_01_gym_fit_calculator"
                                  },
                      "business_ai":  {
                                          "title":  "AI Agency \u0026 SaaS Proposal + Pricing Toolkit",
@@ -73,7 +74,8 @@
                                                         ],
                                          "bundle_zip":  "Bundle_02_AI_Agency_Proposal_Kit.zip",
                                          "download_url":  "https://https://github.com/AnonTools-Studio/releases/download/vault-delivery/Bundle_02_AI_Agency_Proposal_Kit_ebd996ae82.zip",
-                                         "dodo_return_url":  "https://dr-pr-anand25.github.io/AnonTools-Studio/thank-you.html?product=business_ai"
+                                         "dodo_return_url":  "https://dr-pr-anand25.github.io/AnonTools-Studio/thank-you.html?product=business_ai",
+                                         "mvp_folder":  "mvp_02_ai_prompt_roi_estimator"
                                      },
                      "open_source_playbook":  {
                                                   "title":  "Zero-Subscription Open-Source AI Automation Playbook",
@@ -85,7 +87,7 @@
                                                   "altGood":  "Complete 7-tool replacement matrix, VPS security hardening checklist, and ready-to-run Docker stack.",
                                                   "who":  "SaaS founders, agency owners, and operators looking to reduce recurring SaaS churn \u0026 per-seat subscription costs ($1,500+/month).",
                                                   "altBad":  "paying $1,500+/month in recurring SaaS seat fees or piecing together outdated server tutorials.",
-                                                  "problem":  "Knowing your SaaS churn and recurring tool burn is only step oneÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Âmigrating off expensive per-seat SaaS subscriptions requires battle-tested Docker \u0026 VPS blueprints.",
+                                                  "problem":  "Knowing your SaaS churn and recurring tool burn is only step oneÃƒÆ’Ã†\u0027Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†\u0027Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†\u0027Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Âmigrating off expensive per-seat SaaS subscriptions requires battle-tested Docker \u0026 VPS blueprints.",
                                                   "comparison":  [
                                                                      [
                                                                          "Retention \u0026 Cost Math",
@@ -110,7 +112,8 @@
                                                                  ],
                                                   "bundle_zip":  "Bundle_03_Open_Source_Automation_Kit.zip",
                                                   "download_url":  "https://https://github.com/AnonTools-Studio/releases/download/vault-delivery/Bundle_03_Open_Source_Automation_Kit_b4f18140d8.zip",
-                                                  "dodo_return_url":  "https://dr-pr-anand25.github.io/AnonTools-Studio/thank-you.html?product=open_source_playbook"
+                                                  "dodo_return_url":  "https://dr-pr-anand25.github.io/AnonTools-Studio/thank-you.html?product=open_source_playbook",
+                                                  "mvp_folder":  "mvp_03_saas_monthly_churn_customer_lifetim"
                                               },
                      "yt_archiver":  {
                                          "title":  "YouTube Markdown Archiver Pro \u0026 Auto-Rotating AI Summarizer Extension",
@@ -142,7 +145,8 @@
                                                         ],
                                          "bundle_zip":  "Bundle_04_YT_Markdown_Archiver_Pro.zip",
                                          "download_url":  "https://https://github.com/AnonTools-Studio/releases/download/vault-delivery/Bundle_04_YT_Markdown_Archiver_Pro_0527dbf8d8.zip",
-                                         "dodo_return_url":  "https://dr-pr-anand25.github.io/AnonTools-Studio/thank-you.html?product=yt_archiver"
+                                         "dodo_return_url":  "https://dr-pr-anand25.github.io/AnonTools-Studio/thank-you.html?product=yt_archiver",
+                                         "mvp_folder":  "mvp_04_youtube_research_time_calculator"
                                      },
                      "syllabus_factory":  {
                                               "title":  "Data Science \u0026 Python Syllabus Tutor + Quiz Factory",
@@ -179,7 +183,8 @@
                                                              ],
                                               "bundle_zip":  "Bundle_05_Syllabus_Tutor_Quiz_Factory.zip",
                                               "download_url":  "https://https://github.com/AnonTools-Studio/releases/download/vault-delivery/Bundle_05_Syllabus_Tutor_Quiz_Factory_4fd0a075a2.zip",
-                                              "dodo_return_url":  "https://dr-pr-anand25.github.io/AnonTools-Studio/thank-you.html?product=syllabus_factory"
+                                              "dodo_return_url":  "https://dr-pr-anand25.github.io/AnonTools-Studio/thank-you.html?product=syllabus_factory",
+                                              "mvp_folder":  "mvp_05_syllabus_prep_time_calculator"
                                           },
                      "parent_notifier":  {
                                              "title":  "Multi-Language Automated Parent Absentee Notifier (Desktop + ADB)",
@@ -216,7 +221,8 @@
                                                             ],
                                              "bundle_zip":  "Bundle_06_Parent_Absent_Notifier_Pro.zip",
                                              "download_url":  "https://https://github.com/AnonTools-Studio/releases/download/vault-delivery/Bundle_06_Parent_Absent_Notifier_Pro_3a2edd46b8.zip",
-                                             "dodo_return_url":  "https://dr-pr-anand25.github.io/AnonTools-Studio/thank-you.html?product=parent_notifier"
+                                             "dodo_return_url":  "https://dr-pr-anand25.github.io/AnonTools-Studio/thank-you.html?product=parent_notifier",
+                                             "mvp_folder":  "mvp_06_school_absentee_ivr_savings_calculator"
                                          },
                      "daily_briefing":  {
                                             "title":  "Multi-Niche AI Executive Daily Briefing Engine (Python + RSS)",
@@ -225,7 +231,7 @@
                                             "dodo_checkout_url":  "https://checkout.dodopayments.com/buy/pdt_0Nu97nACQzfElEJRGDTUX?quantity=1",
                                             "razorpay_checkout_url":  "https://rzp.io/rzp/GpzjI7X",
                                             "who":  "Founders, researchers, analysts, and operators who want automated morning Markdown briefings from any industry or website URL.",
-                                            "problem":  "The free tool above only gives you headline linksÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Âyou still have to click and read 12+ articles manually every morning.",
+                                            "problem":  "The free tool above only gives you headline linksÃƒÆ’Ã†\u0027Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†\u0027Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†\u0027Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Âyou still have to click and read 12+ articles manually every morning.",
                                             "zip":  "00 Visual User Manual (HTML), briefing_engine.py (Python Engine), feeds_catalog.json, run_briefing.bat (1-Click Launcher), prompt_templates.md (CEO/Finance/AI Prompts), source_presets.csv, and Commercial License, + 10 Pro AI Prompts Vault \u0026 Product FAQ.",
                                             "altBad":  "Clicking 15 links every morning to read articles yourself or paying /mo for AI news apps.",
                                             "altGood":  "7-file automated briefing suite: Python engine, 1-click launcher, multi-vertical RSS presets, and executive LLM prompts.",
@@ -253,7 +259,8 @@
                                                            ],
                                             "bundle_zip":  "Bundle_07_AI_Executive_Briefing_Engine.zip",
                                             "download_url":  "https://https://github.com/AnonTools-Studio/releases/download/vault-delivery/Bundle_07_AI_Executive_Briefing_Engine_a2149b230f.zip",
-                                            "dodo_return_url":  "https://dr-pr-anand25.github.io/AnonTools-Studio/thank-you.html?product=daily_briefing"
+                                            "dodo_return_url":  "https://dr-pr-anand25.github.io/AnonTools-Studio/thank-you.html?product=daily_briefing",
+                                            "mvp_folder":  "mvp_07_daily_briefing_generator"
                                         },
                      "niche_engine":  {
                                           "title":  "Viral Content \u0026 Micro-SaaS Idea Engine Kit",
@@ -265,7 +272,7 @@
                                           "altGood":  "50 copy-paste Shorts hooks, 30-day content calendar CSV, and ready-to-deploy calculator HTML starter.",
                                           "who":  "Creators, solo founders, and developers turning niche YouTube Shorts and tutorials into paid digital toolkits.",
                                           "altBad":  "Staring at a blank screen for video hooks or spending weeks coding landing pages from scratch.",
-                                          "problem":  "Generating ideas is step oneÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Âturning views into buyers requires proven 3-second hooks, tutorial structures, and instant checkout templates.",
+                                          "problem":  "Generating ideas is step oneÃƒÆ’Ã†\u0027Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†\u0027Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†\u0027Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Âturning views into buyers requires proven 3-second hooks, tutorial structures, and instant checkout templates.",
                                           "comparison":  [
                                                              [
                                                                  "Idea Output",
@@ -290,12 +297,12 @@
                                                          ],
                                           "bundle_zip":  "Bundle_08_Niche_Content_Engine_Pro.zip",
                                           "download_url":  "https://https://github.com/AnonTools-Studio/releases/download/vault-delivery/Bundle_08_Niche_Content_Engine_Pro_90a2e03b74.zip",
-                                          "dodo_return_url":  "https://dr-pr-anand25.github.io/AnonTools-Studio/thank-you.html?product=niche_engine"
+                                          "dodo_return_url":  "https://dr-pr-anand25.github.io/AnonTools-Studio/thank-you.html?product=niche_engine",
+                                          "mvp_folder":  "mvp_08_niche_idea_generator"
                                       },
                      "tool_kit_09":  {
                                          "title":  "Freelance Hourly Rate \u0026 Retainer Pricing Pro Kit",
                                          "usd_price":  "$9",
-                                         "mvp_folder":  "mvp_09_freelance_hourly_rate_retain",
                                          "bundle_zip":  "Bundle_09_Pro_Workflow_Kit_09.zip",
                                          "cover_png":  "cover_09_tool_kit_09.png",
                                          "zip":  "README Quickstart Guide, Offline Rate \u0026 Retainer Calculator (HTML), Python Batch Pricing CLI, and Client Proposal Templates, + 10 Pro AI Prompts Vault \u0026 Product FAQ, + 06 Curated Remote \u0026 Agency Platforms Directory.",
@@ -324,12 +331,12 @@
                                          "razorpay_checkout_url":  "https://rzp.io/rzp/W0UhrXb",
                                          "dodo_checkout_url":  "https://checkout.dodopayments.com/buy/pdt_0Nu97nFbqUImlM1msWEvQ?quantity=1",
                                          "download_url":  "https://https://github.com/AnonTools-Studio/releases/download/vault-delivery/Bundle_09_Pro_Workflow_Kit_09_4935aae997.zip",
-                                         "dodo_return_url":  "https://dr-pr-anand25.github.io/AnonTools-Studio/thank-you.html?product=tool_kit_09"
+                                         "dodo_return_url":  "https://dr-pr-anand25.github.io/AnonTools-Studio/thank-you.html?product=tool_kit_09",
+                                         "mvp_folder":  "mvp_09_freelance_hourly_rate_retain"
                                      },
                      "tool_kit_10":  {
                                          "title":  "YouTube Shorts \u0026 Long-Form RPM Revenue Pro Kit",
                                          "usd_price":  "$19",
-                                         "mvp_folder":  "mvp_10_youtube_shorts_long_form_rpm",
                                          "bundle_zip":  "Bundle_10_Pro_Workflow_Kit_10.zip",
                                          "cover_png":  "cover_10_tool_kit_10.png",
                                          "zip":  "00 YouTube RPM Playbook (HTML), 01 Sponsor Pitch \u0026 Rate Card Templates, 02 Niche RPM \u0026 CPM Matrix (CSV), 03 Offline RPM Calculator, and 04 Channel Revenue CLI, + 10 Pro AI Prompts Vault \u0026 Product FAQ.",
@@ -358,12 +365,12 @@
                                          "razorpay_checkout_url":  "https://rzp.io/rzp/khx4oiMZ",
                                          "dodo_checkout_url":  "https://checkout.dodopayments.com/buy/pdt_0Nu97nHRwrTiB83WLZUpr?quantity=1",
                                          "download_url":  "https://https://github.com/AnonTools-Studio/releases/download/vault-delivery/Bundle_10_Pro_Workflow_Kit_10_5d094a52a8.zip",
-                                         "dodo_return_url":  "https://dr-pr-anand25.github.io/AnonTools-Studio/thank-you.html?product=tool_kit_10"
+                                         "dodo_return_url":  "https://dr-pr-anand25.github.io/AnonTools-Studio/thank-you.html?product=tool_kit_10",
+                                         "mvp_folder":  "mvp_10_youtube_shorts_long_form_rpm"
                                      },
                      "tool_kit_11":  {
                                          "title":  "Amazon FBA Profit Margin \u0026 Break-Even ACOS Pro Kit",
                                          "usd_price":  "$15",
-                                         "mvp_folder":  "mvp_11_amazon_fba_profit_margin_bre",
                                          "bundle_zip":  "Bundle_11_Pro_Workflow_Kit_11.zip",
                                          "cover_png":  "cover_11_tool_kit_11.png",
                                          "zip":  "00 Amazon FBA Playbook (HTML), 01 Launch \u0026 PPC Bid SOP, 02 FBA Fee \u0026 ACOS Matrix (CSV), 03 Offline FBA Calculator, and 04 SKU Batch Analyzer CLI, + 10 Pro AI Prompts Vault \u0026 Product FAQ.",
@@ -392,7 +399,8 @@
                                          "razorpay_checkout_url":  "https://rzp.io/rzp/jLDM6aD",
                                          "dodo_checkout_url":  "https://checkout.dodopayments.com/buy/pdt_0Nu97nKDPHEExzExtlO8m?quantity=1",
                                          "download_url":  "https://https://github.com/AnonTools-Studio/releases/download/vault-delivery/Bundle_11_Pro_Workflow_Kit_11_bfdaf4b522.zip",
-                                         "dodo_return_url":  "https://dr-pr-anand25.github.io/AnonTools-Studio/thank-you.html?product=tool_kit_11"
+                                         "dodo_return_url":  "https://dr-pr-anand25.github.io/AnonTools-Studio/thank-you.html?product=tool_kit_11",
+                                         "mvp_folder":  "mvp_11_amazon_fba_profit_margin_bre"
                                      },
                      "web_syllabus_factory":  {
                                                   "title":  "Web Technologies Syllabus Tutor + Quiz Factory (HTML, CSS, JS)",
@@ -429,7 +437,8 @@
                                                   "dodo_checkout_url":  "https://checkout.dodopayments.com/buy/pdt_0Nu97nN3RfPOVOwq4wxKv?quantity=1",
                                                   "bundle_zip":  "Bundle_12_Web_Tech_Tutor_Quiz_Factory.zip",
                                                   "download_url":  "https://https://github.com/AnonTools-Studio/releases/download/vault-delivery/Bundle_12_Web_Tech_Tutor_Quiz_Factory_0a89a09f5f.zip",
-                                                  "dodo_return_url":  "https://dr-pr-anand25.github.io/AnonTools-Studio/thank-you.html?product=web_syllabus_factory"
+                                                  "dodo_return_url":  "https://dr-pr-anand25.github.io/AnonTools-Studio/thank-you.html?product=web_syllabus_factory",
+                                                  "mvp_folder":  "mvp_12_web_tech_syllabus_tutor"
                                               },
                      "nptel_exam_factory":  {
                                                 "title":  "NPTEL-Style Anti-Cheat Exam \u0026 Viva-Voce Studio (+ Excel Gradebook)",
@@ -466,7 +475,8 @@
                                                 "dodo_checkout_url":  "https://checkout.dodopayments.com/buy/pdt_0Nu97nOeOFfC7IqthJgDu?quantity=1",
                                                 "bundle_zip":  "Bundle_13_NPTEL_Exam_Proctor_Studio.zip",
                                                 "download_url":  "https://https://github.com/AnonTools-Studio/releases/download/vault-delivery/Bundle_13_NPTEL_Exam_Proctor_Studio_583d9b77b9.zip",
-                                                "dodo_return_url":  "https://dr-pr-anand25.github.io/AnonTools-Studio/thank-you.html?product=nptel_exam_factory"
+                                                "dodo_return_url":  "https://dr-pr-anand25.github.io/AnonTools-Studio/thank-you.html?product=nptel_exam_factory",
+                                                "mvp_folder":  "mvp_13_nptel_exam_proctor_studio"
                                             },
                      "syllabus_reveal_pptx_studio":  {
                                                          "title":  "Syllabus-to-Classroom Reveal PPTX Studio (Unit-Wise 16:9 Decks)",
@@ -498,12 +508,12 @@
                                                          "dodo_checkout_url":  "https://checkout.dodopayments.com/buy/pdt_0NuE2Ox20CiXIqBn12GVe?quantity=1",
                                                          "bundle_zip":  "Bundle_14_Syllabus_Reveal_PPTX_Studio.zip",
                                                          "download_url":  "https://https://github.com/AnonTools-Studio/releases/download/vault-delivery/Bundle_14_Syllabus_Reveal_PPTX_Studio_7cf4d87c03.zip",
-                                                         "dodo_return_url":  "https://dr-pr-anand25.github.io/AnonTools-Studio/thank-you.html?product=syllabus_reveal_pptx_studio"
+                                                         "dodo_return_url":  "https://dr-pr-anand25.github.io/AnonTools-Studio/thank-you.html?product=syllabus_reveal_pptx_studio",
+                                                         "mvp_folder":  "mvp_14_syllabus_reveal_pptx_studio"
                                                      },
                      "DDC_NSR_Calculator":  {
                                                 "title":  "Dental \u0026 Dermatology Clinic No-Show Slot Recovery \u0026 Chair Utilization Revenue Calculator Pro Kit",
                                                 "usd_price":  "$5",
-                                                "mvp_folder":  "mvp_15_dental-derm-no-show-calculator",
                                                 "bundle_zip":  "Bundle_15_Dental \u0026 Dermatology Clinic Tools.zip",
                                                 "cover_png":  "cover_15_DDC_NSR_Calculator.png",
                                                 "zip":  "README Quickstart Guide, Offline Calculator (HTML), Python Batch Estimator CLI, and Client Proposal Templates.",
@@ -532,13 +542,13 @@
                                                 "razorpay_checkout_url":  "https://rzp.io/rzp/1lfrw2v",
                                                 "dodo_checkout_url":  "https://checkout.dodopayments.com/buy/pdt_0NuFxFsDA2m3dKRuZK4Ej?quantity=1",
                                                 "download_url":  "https://https://github.com/AnonTools-Studio/releases/download/vault-delivery/Bundle_15_Dental_Dermatology_Clinic_Tools_6d3e02831a.zip",
-                                                "dodo_return_url":  "https://dr-pr-anand25.github.io/AnonTools-Studio/thank-you.html?product=DDC_NSR_Calculator"
+                                                "dodo_return_url":  "https://dr-pr-anand25.github.io/AnonTools-Studio/thank-you.html?product=DDC_NSR_Calculator",
+                                                "mvp_folder":  "mvp_15_dental-derm-no-show-calculator"
                                             },
                      "tool_kit_16":  {
                                          "title":  "SaaS Net Revenue Retention (NRR) \u0026 Churn Runway Pro Kit",
                                          "usd_price":  "$9",
                                          "inr_price":  "₹837",
-                                         "mvp_folder":  "mvp_16_saas_churn_mrr_calculator",
                                          "bundle_zip":  "Bundle_16_SaaS_Churn_MRR_Retention_Pro_Kit.zip",
                                          "zip":  "00 Offline SaaS NRR \u0026 ARR Calculator (HTML), 01 SaaS Cohort Batch Analyzer CLI (Python), 02 Sample MRR Cohorts (CSV), and 03 SaaS Retention Playbook.",
                                          "who":  "SaaS founders, indie hackers, RevOps leads, and subscription product managers tracking NRR and churn.",
@@ -565,13 +575,13 @@
                                          "razorpay_checkout_url":  "https://rzp.io/rzp/uzYAs09w",
                                          "dodo_checkout_url":  "https://checkout.dodopayments.com/buy/pdt_0NuPIWsiduSdhUC6kjUxr?quantity=1",
                                          "download_url":  "https://https://github.com/AnonTools-Studio/releases/download/vault-delivery/Bundle_16_SaaS_Churn_MRR_Retention_Pro_Kit_04a83b3bc5.zip",
-                                         "dodo_return_url":  "https://dr-pr-anand25.github.io/AnonTools-Studio/thank-you.html?product=tool_kit_16"
+                                         "dodo_return_url":  "https://dr-pr-anand25.github.io/AnonTools-Studio/thank-you.html?product=tool_kit_16",
+                                         "mvp_folder":  "mvp_16_saas_churn_mrr_calculator"
                                      },
                      "tool_kit_17":  {
                                          "title":  "Zero-Cost 24/7 Personal AI Ops Kit (Local Ollama / LM Studio + Task Scheduler)",
                                          "usd_price":  "$9",
                                          "inr_price":  "₹837",
-                                         "mvp_folder":  "mvp_17_roi-workflow-estimator",
                                          "bundle_zip":  "Bundle_17_Personal_AI_Ops_24x7_Kit.zip",
                                          "zip":  "01_Register_24x7_Agent_Task.ps1 (Windows Task Scheduler setup), 02_Local_LLM_Heartbeat.ps1 (Ollama \u0026 LM Studio health/cron runner), and 00_START_HERE.md zero-cost local ops playbook.",
                                          "who":  "Solo founders, AI developers, and researchers running recurring daily briefings, file watchers, and local LLM jobs.",
@@ -598,13 +608,13 @@
                                          "razorpay_checkout_url":  "https://rzp.io/rzp/hY7xKU6D",
                                          "dodo_checkout_url":  "https://checkout.dodopayments.com/buy/pdt_0NuZySlrg9rCynfWUCyX8?quantity=1",
                                          "download_url":  "https://https://github.com/AnonTools-Studio/releases/download/vault-delivery/Bundle_17_Personal_AI_Ops_24x7_Kit_58c073a9d2.zip",
-                                         "dodo_return_url":  "https://dr-pr-anand25.github.io/AnonTools-Studio/thank-you.html?product=tool_kit_17"
+                                         "dodo_return_url":  "https://dr-pr-anand25.github.io/AnonTools-Studio/thank-you.html?product=tool_kit_17",
+                                         "mvp_folder":  "mvp_17_roi-workflow-estimator"
                                      },
                      "tool_kit_18":  {
                                          "title":  "AI Codebase Onboarding \u0026 Mentor-Me Adaptive Skill Kit (Socratic Mastery System)",
                                          "usd_price":  "$9",
                                          "inr_price":  "₹837",
-                                         "mvp_folder":  "mvp_18_ai-dev-learning",
                                          "bundle_zip":  "Bundle_18_AI_Codebase_Mentor_Me_Kit.zip",
                                          "zip":  "SKILL.md (Socratic mentor-me agent protocol), mastery_profile.json (Solid vs. Shaky Known-Ground skip memory), 01_Install_Mentor_Skill.ps1 one-click installer, and setup guide.",
                                          "who":  "Software engineers, students, and AI-assisted builders onboarding onto unfamiliar repositories or frameworks.",
@@ -631,13 +641,13 @@
                                          "razorpay_checkout_url":  "https://rzp.io/rzp/foMVQgy",
                                          "dodo_checkout_url":  "https://checkout.dodopayments.com/buy/pdt_0NuZyStYNqVeLfiFHpYwC?quantity=1",
                                          "download_url":  "https://https://github.com/AnonTools-Studio/releases/download/vault-delivery/Bundle_18_AI_Codebase_Mentor_Me_Kit_f0eb161c8c.zip",
-                                         "dodo_return_url":  "https://dr-pr-anand25.github.io/AnonTools-Studio/thank-you.html?product=tool_kit_18"
+                                         "dodo_return_url":  "https://dr-pr-anand25.github.io/AnonTools-Studio/thank-you.html?product=tool_kit_18",
+                                         "mvp_folder":  "mvp_18_ai-dev-learning"
                                      },
                      "tool_kit_19":  {
                                          "title":  "AI Citation Hallucination \u0026 Crossref DOI Auditor Pro (IEEE / Scopus Pre-Flight Kit)",
                                          "usd_price":  "$12",
                                          "inr_price":  "₹1,115",
-                                         "mvp_folder":  "mvp_19_roi-risk-calculator",
                                          "bundle_zip":  "Bundle_19_AI_Citation_DOI_Auditor_Pro.zip",
                                          "zip":  "01_Audit_Crossref_DOIs.ps1 (live Crossref REST API DOI, first-author \u0026 title verifier with CSV report export) + 00_START_HERE.md IEEE/Scopus audit guide.",
                                          "who":  "PhD scholars, academic authors, and researchers submitting manuscripts to IEEE, Springer, Elsevier, or Scopus Q1 journals.",
@@ -664,13 +674,13 @@
                                          "razorpay_checkout_url":  "https://rzp.io/rzp/xE9Fam7w",
                                          "dodo_checkout_url":  "https://checkout.dodopayments.com/buy/pdt_0NuZyT1knd1PViVxn0iBK?quantity=1",
                                          "download_url":  "https://https://github.com/AnonTools-Studio/releases/download/vault-delivery/Bundle_19_AI_Citation_DOI_Auditor_Pro_5cd5a88969.zip",
-                                         "dodo_return_url":  "https://dr-pr-anand25.github.io/AnonTools-Studio/thank-you.html?product=tool_kit_19"
+                                         "dodo_return_url":  "https://dr-pr-anand25.github.io/AnonTools-Studio/thank-you.html?product=tool_kit_19",
+                                         "mvp_folder":  "mvp_19_roi-risk-calculator"
                                      },
                      "tool_kit_20":  {
                                          "title":  "Universal Scroll Checkmarks v1.3 ? AI Chat \u0026 Long-Doc Navigator (Chrome/Edge Extension)",
                                          "usd_price":  "$19",
                                          "inr_price":  "₹1,766",
-                                         "mvp_folder":  "mvp_20_ai_thread_scroll_marks",
                                          "bundle_zip":  "Bundle_20_Universal_Scroll_Checkmarks_Pro.zip",
                                          "zip":  "UniversalScrollMarks v1.3 Manifest V3 Extension (inner-scroll container detection, 5 customizable color tags, Alt+M shortcut, cross-thread All Saved search, deletion-proof Offline HTML snapshotter, silent Hybrid JSON+HTML auto-backup) + Offline Calculator.",
                                          "who":  "AI developers, PhD researchers, students, and analysts working in long ChatGPT, Claude, Gemini, or documentation threads.",
@@ -697,13 +707,13 @@
                                          "razorpay_checkout_url":  "https://rzp.io/rzp/ZYezGdb",
                                          "dodo_checkout_url":  "https://checkout.dodopayments.com/buy/pdt_0NuilbvJHbr3xfRPRpo0A?quantity=1",
                                          "download_url":  "https://https://github.com/AnonTools-Studio/releases/download/vault-delivery/Bundle_20_Universal_Scroll_Checkmarks_Pro_917ce10d94.zip",
-                                         "dodo_return_url":  "https://dr-pr-anand25.github.io/AnonTools-Studio/thank-you.html?product=tool_kit_20"
+                                         "dodo_return_url":  "https://dr-pr-anand25.github.io/AnonTools-Studio/thank-you.html?product=tool_kit_20",
+                                         "mvp_folder":  "mvp_20_ai_thread_scroll_marks"
                                      },
                      "tool_kit_21":  {
                                          "title":  "Local AI Video Editor Studio (Claude Code + FFmpeg + Whisper + Remotion + yt-dlp Kit)",
                                          "usd_price":  "$19",
                                          "inr_price":  "₹1,766",
-                                         "mvp_folder":  "mvp_21_ai-video-editor-roi",
                                          "bundle_zip":  "Bundle_21_Local_AI_Video_Editor_Studio.zip",
                                          "zip":  "One-click PowerShell installer for FFmpeg, Whisper, yt-dlp, and Remotion + 3-folder workspace setup (Raw Footage, References, Exports) + 3-Prompt Agent Skill (style-notes.md reverse-engineering, dead-air cuts, captions, 9:16 1080p export) + batch Shorts automator script.",
                                          "who":  "YouTube Shorts creators, Instagram Reels editors, faceless channel operators, and AI builders tired of recurring CapCut/OpusClip subscriptions.",
@@ -730,7 +740,8 @@
                                          "razorpay_checkout_url":  "https://rzp.io/rzp/c92cL5DY",
                                          "dodo_checkout_url":  "https://checkout.dodopayments.com/buy/pdt_0NuqlUNnUSAGBTnH6HG9C?quantity=1",
                                          "download_url":  "https://https://github.com/AnonTools-Studio/releases/download/vault-delivery/Bundle_21_Local_AI_Video_Editor_Studio_1217390260.zip",
-                                         "dodo_return_url":  "https://dr-pr-anand25.github.io/AnonTools-Studio/thank-you.html?product=tool_kit_21"
+                                         "dodo_return_url":  "https://dr-pr-anand25.github.io/AnonTools-Studio/thank-you.html?product=tool_kit_21",
+                                         "mvp_folder":  "mvp_21_ai-video-editor-roi"
                                      },
                      "tool_kit_22":  {
                                          "title":  "AI Agent Skill \u0026 Repo Security Scanner Pro",

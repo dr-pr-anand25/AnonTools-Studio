@@ -23,8 +23,7 @@
   <header>
     <h1>Free Business, AI &amp; Fitness Calculators</h1>
     <p class="sub">Instant, no-signup tools to calculate ROI, margins, and growth metrics.</p>
-      <div style="margin-top:16px;"><a href="#pricing-catalog" style="display:inline-block;padding:11px 20px;background:#0f172a;color:#fff;font-weight:700;font-size:0.92rem;border-radius:999px;text-decoration:none;box-shadow:0 4px 12px rgba(15,23,42,0.12);">View All 22 Paid Toolkits &amp; Transparent Pricing &darr;</a></div>
-  </header>
+      </header>
   <section id="pricing-catalog" style="max-width:960px;margin:0 auto 36px;padding:24px;background:#1e293b;border:1px solid #334155;border-radius:14px;color:#f8fafc;">
     <h2 style="margin-top:0;font-size:1.35rem;color:#38bdf8;">Transparent One-Time Pricing &amp; What Each Pro Bundle Includes</h2>
     <p style="color:#cbd5e1;margin-bottom:18px;font-size:0.92rem;">All interactive web calculators below are <strong>100% free</strong>. Optional offline Pro ZIP Bundles are <strong>one-time purchases (zero recurring subscriptions)</strong> with instant 24/7 cloud download after checkout:</p>
@@ -42,7 +41,7 @@
           const card = document.createElement("div");
           card.style.cssText = "background:#0f172a;border:1px solid #334155;border-radius:10px;padding:15px;";
           const slug = p.mvp_folder || p.slug || "";
-          const href = topLinks[idx] || (slug ? `./${slug}/` : "#");
+          const href = slug ? `./${slug}/` : "#";
           const includes = p.zip || p.problem || "Complete offline HTML/PowerShell/Python scripts, setup manual, and templates.";
           card.innerHTML = `
             <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
