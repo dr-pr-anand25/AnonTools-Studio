@@ -8,8 +8,8 @@
 
 - [x] **[daily.dev/tags] ROI & Workflow Estimator (agentic ai, agentic commerce, ai agents, ai coding)** *(Score: 5)*
 - [x] **[daily.dev/sources] ROI & Workflow Estimator (aicodeking, ailabs 393, dailydoseofds, devto)** *(Score: 5)*
-- [ ] **[daily.dev/users] ROI & Workflow Estimator (dailydotdev)** *(Score: 5)*
-- [ ] **[daily.dev/blog] ROI & Workflow Estimator (ai code bugs most common, ai code review ten minute routine, ai coding habits, ai keeps using old code fixes)** *(Score: 5)*
+- [x] **[daily.dev/users] ROI & Workflow Estimator (dailydotdev)** *(Score: 5)*
+- [x] **[daily.dev/blog] ROI & Workflow Estimator (ai code bugs most common, ai code review ten minute routine, ai coding habits, ai keeps using old code fixes)** *(Score: 5)*
 - [ ] **[daily.dev/highlights] ROI & Risk Estimator: GPT-6.3-Astra writes chip layout tools from scratch that beat commercial EDA software** *(Score: 5)*
 - [ ] **[daily.dev/highlights] ROI & Risk Estimator: AI Hulud worm spreads through GitHub repos targeting coding agent credentials** *(Score: 5)*
 - [ ] **[daily.dev/highlights] ROI & Risk Estimator: JFrog finds nearly 5,000 malicious AI agent skills on skills.sh pushing a Windows infostealer** *(Score: 5)*

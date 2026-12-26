@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ROI & Workflow Estimator | AnonTools Studio</title>
+  <style>
+    body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: #0f172a; color: #f8fafc; }
+    .tool-wrap { padding: 14px 16px; }
+    h1 { font-size: 1.25rem; margin: 0 0 4px; color: #38bdf8; }
+    p.sub { font-size: 0.85rem; color: #94a3b8; margin: 0 0 12px; }
+    label { display: block; font-size: 0.78rem; color: #cbd5e1; margin: 8px 0 4px; font-weight: 600; }
+    input[type="number"] { width: 100%; box-sizing: border-box; padding: 8px 10px; border-radius: 8px; border: 1px solid #334155; background: #1e293b; color: #fff; font-size: 0.95rem; }
+    .pill-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 4px; }
+    .opt-pill { padding: 6px 12px; border-radius: 999px; background: #1e293b; border: 1px solid #334155; font-size: 0.8rem; cursor: pointer; user-select: none; }
+    .opt-pill.active { background: #0284c7; border-color: #38bdf8; color: #fff; font-weight: 600; }
+    .kpi-box { margin-top: 14px; padding: 12px; border-radius: 10px; background: #1e293b; border: 1px solid #38bdf8; }
+    .kpi-title { font-size: 0.75rem; text-transform: uppercase; color: #94a3b8; }
+    .kpi-val { font-size: 1.6rem; font-weight: 800; color: #34d399; margin-top: 2px; }
+  </style>
+</head>
+<body>
+  <div class="tool-wrap">
+    <h1>ROI & Workflow Estimator</h1>
+    <p class="sub">Calculate ROI and Estimate Workflow Efficiency</p>
+    <label>Unlock Advanced Features</label>
+    <div class="pill-row" id="tier-pills">
+      <span class="opt-pill active" data-mult="2">ROI Calculation</span>
+      <span class="opt-pill" data-mult="2">Workflow Efficiency</span>
+      <span class="opt-pill" data-mult="1">Custom Integration</span>
+    </div>
+    <label for="inp1">Initial Investment</label>
+    <input id="inp1" type="number" value="1000" min="1" />
+    <label for="inp2">Expected Revenue</label>
+    <input id="inp2" type="number" value="5000" min="1" />
+    <div class="kpi-box">
+      <div class="kpi-title">Expected ROI</div>
+      <div class="kpi-val" id="kpi-out">$0</div>
+    </div>
+  </div>
+  <script>
+    var mult = 2;
+    function recalc() {
+      var v1 = parseFloat(document.getElementById("inp1").value) || 0;
+      var v2 = parseFloat(document.getElementById("inp2").value) || 0;
+      var total = Math.round(v1 * v2 * 4.33 * mult);
+      document.getElementById("kpi-out").textContent = "$" + total.toLocaleString();
+    }
+    document.querySelectorAll("#tier-pills .opt-pill").forEach(function(el) {
+      el.addEventListener("click", function() {
+        document.querySelectorAll("#tier-pills .opt-pill").forEach(function(p) { p.classList.remove("active"); });
+        el.classList.add("active");
+        mult = parseFloat(el.getAttribute("data-mult")) || 1.0;
+        recalc();
+      });
+    });
+    document.getElementById("inp1").addEventListener("input", recalc);
+    document.getElementById("inp2").addEventListener("input", recalc);
+    recalc();
+  </script>
+  <script src="../assets/checkout.js?v=20261213v4" data-product="dailydotdev-roi-estimator"></script>
+</body>
+</html>

@@ -19,8 +19,14 @@ def main():
     dodo_base = env.get("DODO_BASE_URL", sp.DODO_LIVE_API)
     dodo_host = sp.DODO_TEST_API if ("test." in dodo_base or "live." not in dodo_base) else sp.DODO_LIVE_API
 
+        mvp_dirs = sorted(
+        [d.name for d in ROOT.iterdir() if d.is_dir() and re.match(r"^mvp_\d+_", d.name)],
+        key=lambda n: int(re.match(r"^mvp_(\d+)_", n).group(1)),
+    )
     cfg = json.loads(CFG_PATH.read_text(encoding="utf-8-sig"))
     for idx, (key, item) in enumerate(cfg.get("products", {}).items(), start=1):
+        if idx <= len(mvp_dirs) and not item.get("mvp_folder"):
+            item["mvp_folder"] = mvp_dirs[idx - 1]
         bzip = item.get("bundle_zip", "")
         zip_file = (VAULT_DIR / bzip) if (bzip and (VAULT_DIR / bzip).exists()) else None
         if not zip_file:
