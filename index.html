@@ -160,7 +160,7 @@
             const card = document.createElement("div");
             card.style.cssText = "background:#0f172a;border:1px solid #334155;border-radius:10px;padding:16px;";
             const slug = p.mvp_folder || p.slug || "";
-            const href = slug ? `./${slug}/index.html` : "#";
+            const href = slug ? `./${slug}/` : "#pricing-catalog";
             const includes = p.zip || p.problem || "Complete offline HTML/PowerShell/Python scripts, setup manual, and templates.";
             card.innerHTML = `
               <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
