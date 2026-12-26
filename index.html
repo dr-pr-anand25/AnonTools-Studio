@@ -25,6 +25,11 @@
     <p class="sub">Instant, no-signup tools to calculate ROI, margins, and growth metrics.</p>
       <div style="margin-top:16px;"><a href="#pricing-catalog" style="display:inline-block;padding:11px 20px;background:#0f172a;color:#fff;font-weight:700;font-size:0.92rem;border-radius:999px;text-decoration:none;box-shadow:0 4px 12px rgba(15,23,42,0.12);">View All 22 Paid Toolkits &amp; Transparent Pricing &darr;</a></div>
   </header>
+  <section id="pricing-catalog" style="max-width:960px;margin:0 auto 36px;padding:24px;background:#1e293b;border:1px solid #334155;border-radius:14px;color:#f8fafc;">
+    <h2 style="margin-top:0;font-size:1.35rem;color:#38bdf8;">Transparent One-Time Pricing &amp; What Each Pro Bundle Includes</h2>
+    <p style="color:#cbd5e1;margin-bottom:18px;font-size:0.92rem;">All interactive web calculators below are <strong>100% free</strong>. Optional offline Pro ZIP Bundles are <strong>one-time purchases (zero recurring subscriptions)</strong> with instant 24/7 cloud download after checkout:</p>
+    <div id="compliancePricingGrid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;"></div>
+  </section>
   <main class="grid">
     <a class="card" href="./mvp_01_gym_fit_calculator/">
       <span class="badge">FREE TOOL</span>
@@ -144,39 +149,34 @@
     <a href="./contact.html" style="color:#475569;margin:0 10px;">Contact</a>
   </footer>
 <div id="dodo-ownership-footer" style="margin:24px auto 12px;max-width:960px;padding:14px 18px;background:#f8fafc;border:1px solid #cbd5e1;border-radius:10px;font-size:0.85rem;color:#334155;text-align:center;"><strong>AnonTools Studio</strong> ? Owned &amp; Operated by <strong>Podury Rameswara Anand</strong> (Secunderabad, Telangana, India) | Support: <a href="mailto:ravisri.sunny@gmail.com">ravisri.sunny@gmail.com</a></div>
-    <section id="pricing-catalog" style="max-width:1180px;margin:40px auto;padding:28px;background:#1e293b;border:1px solid #334155;border-radius:14px;color:#f8fafc;">
-      <h2 style="margin-top:0;font-size:24px;color:#38bdf8;">Transparent One-Time Pricing &amp; What Each Pro Bundle Includes</h2>
-      <p style="color:#cbd5e1;margin-bottom:20px;">All interactive web calculators on AnonTools Studio are <strong>100% free</strong>. Optional offline Pro ZIP Bundles are sold as <strong>one-time purchases (zero recurring subscriptions)</strong> with instant 24/7 cloud download after checkout:</p>
-      <div id="compliancePricingGrid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:16px;"></div>
-    </section>
-    <script>
-      (async function() {
-        try {
-          const res = await fetch("./monetization_config.json?v=" + Date.now());
-          const cfg = await res.json();
-          const grid = document.getElementById("compliancePricingGrid");
-          const topLinks = Array.from(document.querySelectorAll("main.grid a.card")).map(a => a.getAttribute("href"));
-          if (!grid || !cfg.products) return;
-          Object.entries(cfg.products).forEach(([key, p], idx) => {
-            const card = document.createElement("div");
-            card.style.cssText = "background:#0f172a;border:1px solid #334155;border-radius:10px;padding:16px;";
-            const slug = p.mvp_folder || p.slug || "";
-            const href = topLinks[idx] || (slug ? `./${slug}/` : "#pricing-catalog");
-            const includes = p.zip || p.problem || "Complete offline HTML/PowerShell/Python scripts, setup manual, and templates.";
-            card.innerHTML = `
-              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-                <span style="font-size:12px;font-weight:700;color:#22c55e;">ONE-TIME LICENSE</span>
-                <span style="font-size:16px;font-weight:800;color:#38bdf8;">${p.usd_price || "$9"} USD <span style="font-size:12px;color:#94a3b8;">(${p.inr_price || ""})</span></span>
-              </div>
-              <h3 style="margin:0 0 8px;font-size:16px;color:#f8fafc;">${p.title}</h3>
-              <p style="margin:0 0 12px;font-size:13px;color:#cbd5e1;line-height:1.5;"><strong>What's Included:</strong> ${includes}</p>
-              <a href="${href}" style="display:inline-block;padding:8px 14px;background:#38bdf8;color:#0f172a;font-weight:700;font-size:13px;border-radius:6px;text-decoration:none;">View Tool &amp; Checkout &rarr;</a>
-            `;
-            grid.appendChild(card);
-          });
-        } catch (e) {}
-      })();
-    </script>
+      <script>
+    (async function() {
+      try {
+        const res = await fetch("./monetization_config.json?v=" + Date.now());
+        const cfg = await res.json();
+        const grid = document.getElementById("compliancePricingGrid");
+        const topLinks = Array.from(document.querySelectorAll("main.grid a.card")).map(a => a.getAttribute("href"));
+        if (!grid || !cfg.products) return;
+        Object.entries(cfg.products).forEach(([key, p], idx) => {
+          const card = document.createElement("div");
+          card.style.cssText = "background:#0f172a;border:1px solid #334155;border-radius:10px;padding:15px;";
+          const slug = p.mvp_folder || p.slug || "";
+          const href = topLinks[idx] || (slug ? `./${slug}/` : "#");
+          const includes = p.zip || p.problem || "Complete offline HTML/PowerShell/Python scripts, setup manual, and templates.";
+          card.innerHTML = `
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+              <span style="font-size:11px;font-weight:700;color:#22c55e;">ONE-TIME LICENSE</span>
+              <span style="font-size:15px;font-weight:800;color:#38bdf8;">${p.usd_price || "$9"} USD <span style="font-size:11px;color:#94a3b8;">(${p.inr_price || ""})</span></span>
+            </div>
+            <h3 style="margin:0 0 6px;font-size:15px;color:#f8fafc;">${p.title}</h3>
+            <p style="margin:0 0 10px;font-size:12.5px;color:#cbd5e1;line-height:1.45;"><strong>What's Included:</strong> ${includes}</p>
+            <a href="${href}" style="display:inline-block;padding:7px 13px;background:#38bdf8;color:#0f172a;font-weight:700;font-size:12.5px;border-radius:6px;text-decoration:none;">View Tool &amp; Checkout &rarr;</a>
+          `;
+          grid.appendChild(card);
+        });
+      } catch (e) {}
+    })();
+  </script>
 </body>
 </html>
 
