@@ -155,12 +155,13 @@
           const res = await fetch("./monetization_config.json?v=" + Date.now());
           const cfg = await res.json();
           const grid = document.getElementById("compliancePricingGrid");
+          const topLinks = Array.from(document.querySelectorAll("main.grid a.card")).map(a => a.getAttribute("href"));
           if (!grid || !cfg.products) return;
-          Object.entries(cfg.products).forEach(([key, p]) => {
+          Object.entries(cfg.products).forEach(([key, p], idx) => {
             const card = document.createElement("div");
             card.style.cssText = "background:#0f172a;border:1px solid #334155;border-radius:10px;padding:16px;";
             const slug = p.mvp_folder || p.slug || "";
-            const href = slug ? `./${slug}/` : "#pricing-catalog";
+            const href = topLinks[idx] || (slug ? `./${slug}/` : "#pricing-catalog");
             const includes = p.zip || p.problem || "Complete offline HTML/PowerShell/Python scripts, setup manual, and templates.";
             card.innerHTML = `
               <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
