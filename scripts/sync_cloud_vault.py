@@ -39,7 +39,7 @@ def main():
             digest = hashlib.sha256(zip_file.read_bytes()).hexdigest()[:10]
             safe_stem = re.sub(r"[^A-Za-z0-9._-]+", "_", zip_file.stem)
             remote_name = f"{safe_stem}_{digest}.zip"
-            target_url = f"https://github.com{GH_REPO}/releases/download/{RELEASE_TAG}/{remote_name}"
+            target_url = f"https://https://github.com{GH_REPO}/releases/download/{RELEASE_TAG}/{remote_name}"
             if item.get("download_url") != target_url:
                 stage = Path(tempfile.gettempdir()) / remote_name
                 stage.write_bytes(zip_file.read_bytes())
