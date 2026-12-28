@@ -19,10 +19,11 @@ def main():
     dodo_base = env.get("DODO_BASE_URL", sp.DODO_LIVE_API)
     dodo_host = sp.DODO_TEST_API if ("test." in dodo_base or "live." not in dodo_base) else sp.DODO_LIVE_API
 
-        mvp_dirs = sorted(
+    mvp_dirs = sorted(
         [d.name for d in ROOT.iterdir() if d.is_dir() and re.match(r"^mvp_\d+_", d.name)],
         key=lambda n: int(re.match(r"^mvp_(\d+)_", n).group(1)),
     )
+
     cfg = json.loads(CFG_PATH.read_text(encoding="utf-8-sig"))
     for idx, (key, item) in enumerate(cfg.get("products", {}).items(), start=1):
         if idx <= len(mvp_dirs) and not item.get("mvp_folder"):
@@ -38,7 +39,7 @@ def main():
             digest = hashlib.sha256(zip_file.read_bytes()).hexdigest()[:10]
             safe_stem = re.sub(r"[^A-Za-z0-9._-]+", "_", zip_file.stem)
             remote_name = f"{safe_stem}_{digest}.zip"
-            target_url = f"https://https://github.com{GH_REPO}/releases/download/{RELEASE_TAG}/{remote_name}"
+            target_url = f"https://github.com{GH_REPO}/releases/download/{RELEASE_TAG}/{remote_name}"
             if item.get("download_url") != target_url:
                 stage = Path(tempfile.gettempdir()) / remote_name
                 stage.write_bytes(zip_file.read_bytes())
@@ -47,7 +48,6 @@ def main():
                 item["download_url"] = target_url
                 print(f"[CDN OK] {key} -> {remote_name}")
 
-        # Ensure Dodo product return_url points to thank-you.html?product=<key>
         m = re.search(r"/buy/(pdt_[A-Za-z0-9]+)", str(item.get("dodo_checkout_url", "")))
         desired_ret = f"{TY_URL}?product={key}"
         if dodo_key and m and item.get("dodo_return_url") != desired_ret:
@@ -68,4 +68,5 @@ def main():
     CFG_PATH.write_text(json.dumps(cfg, indent=4, ensure_ascii=False) + "\n", encoding="utf-8")
     print("Zero-intervention cloud CDN + Razorpay + Dodo redirect sync complete!")
 
-main()
+if __name__ == "__main__":
+    main()
